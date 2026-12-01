@@ -1,0 +1,927 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Psy360 — Conformidade Psicossocial</title>
+<script>document.documentElement.classList.add('js')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans:ital,wght@0,400;0,500;0,700;1,400&family=Yrsa:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<style>
+/* Psy360 — diretrizes do Brand Kit (Psy360 — Marca): paleta de 3 cores, Yrsa + Google Sans, logotipo oficial em SVG, cápsula como motivo */
+:root{
+  color-scheme:light; /* versão de teste: sempre no tema Positivo (Off-white) do design system */
+  /* Paleta oficial Psy360: Navy #21385A · Off-white #FFF5E6 · Laranja Little Box #D1662A */
+  --navy:#21385A;--off:#FFF5E6;--orange:#D1662A;
+  --bg:#FFF5E6;
+  --ink:#21385A;
+  --body:color-mix(in srgb,#21385A 82%,#FFF5E6);
+  --muted:color-mix(in srgb,#21385A 60%,#FFF5E6);
+  --rust:#D1662A;
+  --rust-soft:color-mix(in srgb,#D1662A 70%,#FFF5E6);
+  --line:color-mix(in srgb,#21385A 16%,#FFF5E6);
+  --btn:#21385A;
+  --btn-ink:#FFF5E6;
+  --tint:#FFF5E6; /* teste: fundo sempre Off-white puro do manual, sem bege mais escuro */
+  --tint2:rgba(33,56,90,.16); /* trilhos de barras = token line do design system */
+  --serif:"Yrsa",Georgia,"Times New Roman",serif;
+  --sans:"Google Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"Google Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+:root,:root[data-theme]{color-scheme:light!important}
+html,body{background:#FFF5E6!important;color:#21385A}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--rust);outline-offset:3px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(5vw,24px)}
+
+/* ---------- Cabeçalho ---------- */
+header{border-bottom:1px solid var(--line);box-shadow:none}
+.top{display:flex;flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:14px 32px;padding-top:28px;padding-bottom:20px}
+.brand{text-decoration:none;display:block;min-width:0}
+.logo{display:block;line-height:0}
+.logo-svg{display:block;height:clamp(40px,5.6vw,52px);width:auto}
+.la{fill:var(--ink)}.lb{fill:var(--bg)}
+.tag{margin-top:8px;font:500 13px/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.cta-top{flex:none;display:inline-flex;justify-content:center;flex-direction:column;gap:4px;background:var(--btn);color:var(--btn-ink);text-decoration:none;padding:14px 26px;min-height:44px;border-radius:999px;transition:transform .2s ease}
+.cta-top small{font:400 14px/1.2 var(--sans);color:var(--rust-soft)}
+.cta-top span{font:500 16px/1.3 var(--sans)}
+.cta-top:hover{transform:translateY(-2px)}
+nav{display:flex;flex-wrap:wrap;gap:0 clamp(24px,5vw,56px)}
+nav a{display:inline-block;padding:12px 0 14px;font:400 15px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);text-decoration:none;border-bottom:2px solid transparent;transition:color .2s,border-color .2s}
+nav a:hover{color:var(--ink)}
+nav a[aria-current=true]{color:var(--ink);border-bottom-color:var(--rust)}
+
+/* ---------- Hero ---------- */
+.hero{position:relative;overflow:hidden;padding-top:clamp(56px,9vw,112px);padding-bottom:clamp(40px,5vw,64px)}
+.hero-grid{position:relative;display:grid;gap:28px}
+@media (min-width:960px){.hero-grid{grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:72px;align-items:start}}
+.ring{position:absolute;width:min(720px,120vw);right:-22%;top:-12%;fill:none;stroke:var(--line);stroke-width:1;pointer-events:none;animation:spin 140s linear infinite}
+.ring .t{stroke-dasharray:1 7.1;stroke-width:9;opacity:.8}
+.ring .i{stroke:var(--rust);opacity:.18;stroke-dasharray:240 500}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (max-width:959px){.ring{right:-55%;top:-4%;opacity:.45}}
+.eyebrow{display:flex;align-items:flex-start;gap:16px;margin:0 0 32px;font:400 15px/1.7 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--rust);max-width:30em}
+.eyebrow::before{content:"";flex:none;width:48px;height:2px;margin-top:.8em;background:var(--rust)}
+h1{margin:0;font:600 clamp(48px,8.4vw,104px)/.98 var(--serif);letter-spacing:-.02em;text-wrap:balance;max-width:20ch}
+.hero-top{position:relative}
+.hero-grid{margin-top:clamp(36px,5vw,64px)}
+h1 em{font-style:italic;font-weight:500;color:var(--rust)}
+.lead{max-width:34em;margin-top:32px;padding-top:28px;border-top:1px solid var(--line);color:var(--body);font-size:17px;line-height:1.65}
+.lead p{margin:0 0 16px}
+.dept{position:relative;margin-top:28px;padding:22px 24px 24px;background:var(--bg);border:1px solid var(--line);border-left:3px solid var(--rust);border-radius:0 12px 12px 0;}
+.dept p{margin:0}
+.lead .lead-k{margin:0 0 14px;font:500 clamp(16px,1.8vw,18px)/1.45 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--rust)}
+.lead .lead-1 strong{font-weight:500;color:var(--ink)}
+.lead .lead-1 strong.fin{color:var(--off);background:var(--rust);padding:.02em .22em .06em;border-radius:6px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.lead .lead-1{font:400 clamp(24px,2.8vw,30px)/1.4 var(--sans);letter-spacing:-.005em;color:var(--ink)}
+.ui-head{padding:16px 22px 14px;border-bottom:1px solid var(--line)}
+.ui-k{display:block;margin-bottom:0;font:500 12.5px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.pp{list-style:none;display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 0;padding:0}
+.pp li{display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border:1px solid var(--line);border-radius:999px;font:400 14px/1.2 var(--sans);color:var(--body);background:var(--tint)}
+.pp .pp-main svg{stroke:var(--rust-soft)}
+.pp .pp-main{border-radius:16px;line-height:1.35;background:var(--btn);border-color:var(--btn);color:var(--btn-ink);font:500 15px/1.2 var(--mono);letter-spacing:.02em;padding:10px 16px}
+.pp svg{flex:none;width:18px;height:18px;fill:none;stroke:var(--rust);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.warn{margin:-.18em 0 0;font:italic 500 clamp(26px,3.2vw,34px)/1.2 var(--serif);color:var(--body);text-wrap:balance}
+.hero-card .ui{background:var(--bg);border-left:3px solid var(--rust);border-radius:0 12px 12px 0;box-shadow:none;}
+.hero-card .ui-body{min-height:0;padding:8px 22px 22px;gap:0}
+.hero-card .task{align-items:center;background:transparent;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:14px 0}
+.hero-card .ok{margin-top:16px}
+.ok{display:flex;align-items:center;gap:10px;margin-top:6px;padding:12px 14px;border-radius:10px;background:color-mix(in srgb,var(--rust) 10%,transparent);color:var(--rust);font:500 15px/1.2 var(--mono)}
+.ok svg{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+@media (prefers-reduced-motion:reduce){.ring{animation:none}}
+.actions{display:flex;flex-direction:column;align-items:flex-start;gap:16px;margin-top:32px}
+.btn{display:inline-flex;align-items:center;gap:18px;min-height:56px;padding:16px 32px;border-radius:999px;font:500 17px/1.2 var(--sans);letter-spacing:0;text-decoration:none;border:1.5px solid var(--btn);transition:transform .2s ease,background .2s,color .2s}
+.btn.solid{background:var(--btn);color:var(--btn-ink)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--muted)}
+.btn:hover{transform:translateY(-2px)}
+.btn.ghost:hover{border-color:var(--ink)}
+.btn .arr{transition:transform .2s ease}
+.btn:hover .arr{transform:translateX(4px)}
+@media (prefers-reduced-motion:reduce){.btn,.cta-top,.btn .arr{transition:none}.btn:hover,.cta-top:hover,.btn:hover .arr{transform:none}}
+
+/* ---------- Como funciona ---------- */
+.how{border-top:1px solid var(--line);padding:clamp(40px,5vw,64px) 0}
+.how .eyebrow{margin-bottom:24px}
+.how h2{margin:0;font:600 clamp(34px,5vw,52px)/1.08 var(--serif);text-wrap:balance}
+.how-lead{margin:20px 0 0;max-width:34em;color:var(--body);font-size:clamp(17px,1.8vw,19px)}
+.rows{display:grid;gap:clamp(64px,9vw,104px);margin-top:clamp(48px,7vw,80px)}
+.row{display:grid;gap:28px}
+@media (min-width:900px){.row{grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:72px;align-items:start}}
+.dot{display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:var(--rust);color:var(--off);margin-bottom:20px}
+.dot svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.rh{display:flex;align-items:center;gap:16px;margin-bottom:12px}
+.rh .dot{flex:none;margin:0}
+.rh h3{margin:0!important}
+.row h3{margin:0 0 10px;font:600 clamp(38px,4.6vw,50px)/1.05 var(--serif)}
+.rh .dot{width:64px;height:64px}.rh .dot svg{width:30px;height:30px}
+.row p strong.hl{font-weight:500;color:var(--rust)}
+.row p{margin:0;color:var(--body);max-width:30em;font-size:clamp(19px,2vw,22px);line-height:1.55}
+
+/* Janela de exemplo */
+.ui{--card:var(--tint);--soft:var(--tint2);background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:none;overflow:hidden;font-size:15px;color:var(--ink)}
+.ui-top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 18px;border-bottom:1px solid var(--line);font:500 12.5px/1.3 var(--mono);letter-spacing:.04em;color:var(--muted)}
+.ui-top b{font-weight:500;color:var(--ink)}
+.ui-body{padding:20px 18px;min-height:300px;display:flex;flex-direction:column;gap:14px}
+.row .ex{font:400 12px/1 var(--mono);color:var(--muted);margin-top:12px}
+.a{opacity:0;transform:translateY(8px);transition:opacity .5s ease,transform .5s ease}
+.a.show{opacity:1;transform:none}
+
+/* Avalia: mapa de riscos */
+.risk{display:grid;grid-template-columns:minmax(0,1fr) auto 64px;gap:6px 12px;align-items:center}
+.risk span{font-size:14.5px}
+.risk em{grid-column:1/-1;display:block;height:8px;border-radius:4px;background:var(--soft);overflow:hidden;order:3}
+.risk em i{display:block;height:100%;width:0;border-radius:4px;background:var(--c);transition:width 1.2s cubic-bezier(.2,.7,.2,1)}
+.risk.show em i{width:var(--w)}
+.risk small{justify-self:end;font:500 11.5px/1 var(--mono);text-transform:uppercase;letter-spacing:.06em;padding:5px 7px;border-radius:4px;color:var(--c);background:color-mix(in srgb,var(--c) 14%,transparent);opacity:0;transition:opacity .4s ease .9s}
+.risk.show small{opacity:1}
+.tr{font:500 11.5px/1 var(--mono);white-space:nowrap;opacity:0;transition:opacity .4s ease 1.3s}
+.risk.show .tr{opacity:1}
+.tr.up{color:var(--ink)}.tr.at{color:var(--rust)}.tr.st{color:var(--muted)}
+.imp{flex-basis:100%;margin-top:4px;padding:14px 16px;border-radius:10px;background:var(--btn);color:var(--btn-ink)}
+.imp-k{display:block;font:500 11.5px/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase;opacity:.7}
+.imp-v{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 12px;margin-top:6px}
+.ui-foot .imp b{font:600 clamp(28px,3.4vw,34px)/1 var(--serif);color:var(--btn-ink);white-space:nowrap}
+.imp b small{font:400 15px/1 var(--sans);opacity:.75;margin-left:2px}
+.imp i{font-style:normal;font:500 12.5px/1.2 var(--mono);padding:5px 8px;border-radius:4px;background:color-mix(in srgb,var(--btn-ink) 14%,transparent);color:var(--btn-ink);white-space:nowrap}
+.eff{font-size:13.5px;color:var(--muted)}.ui-foot .eff b,.ui-foot .dir b{font-weight:500;color:var(--ink)}
+.pred{border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.pred-h,.pred-r{display:grid;grid-template-columns:minmax(0,1fr) 92px 84px;gap:8px;align-items:center;padding:9px 12px}
+.pred-h{background:var(--soft);font:500 10.5px/1.2 var(--mono);letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.pred-h span+span,.pred-r b{text-align:right}
+.pred-r{border-top:1px solid var(--line);font-size:14.5px}
+.pred-r b{font:600 15px/1 var(--sans);font-variant-numeric:tabular-nums;color:var(--c);white-space:nowrap}
+.hi{--c:var(--orange)}.md{--c:color-mix(in srgb,#D1662A 55%,#21385A)}.lo{--c:var(--muted)}
+.ui-foot{margin-top:auto;padding-top:14px;border-top:1px dashed var(--line);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13.5px;color:var(--muted)}
+.ui-foot b{color:var(--ink);font-weight:500}
+
+/* Escuta: conversa */
+.msg{max-width:84%;padding:10px 14px;border-radius:14px;line-height:1.45;font-size:14.5px}
+.bot{align-self:flex-start;background:var(--soft);border-bottom-left-radius:4px}
+.me{align-self:flex-end;background:var(--btn);color:var(--btn-ink);border-bottom-right-radius:4px}
+.typing{align-self:flex-start;display:none;gap:4px;padding:12px 14px;background:var(--soft);border-radius:14px;border-bottom-left-radius:4px}
+.typing.show{display:flex}
+.typing i{width:6px;height:6px;border-radius:50%;background:var(--muted);animation:blink 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes blink{0%,60%,100%{opacity:.25}30%{opacity:1}}
+.chip{align-self:center;display:flex;align-items:center;gap:8px;padding:8px 12px;border-radius:999px;border:1px solid var(--line);font-size:12.5px;color:var(--muted);text-align:center}
+.chip svg{flex:none;width:14px;height:14px;fill:none;stroke:var(--rust);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* Orienta: plano de ação */
+.pri{align-self:center;font:500 11px/1 var(--mono);font-style:normal;text-transform:uppercase;letter-spacing:.06em;padding:5px 7px;border-radius:4px;color:var(--c);background:color-mix(in srgb,var(--c) 14%,transparent)}
+.task{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:12px;align-items:start;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+.box{width:22px;height:22px;border-radius:6px;border:1.5px solid var(--muted);display:grid;place-items:center;transition:background .3s,border-color .3s}
+.box svg{width:14px;height:14px;fill:none;stroke:var(--off);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .4s ease .15s}
+.task.done .box{background:var(--rust);border-color:var(--rust)}
+.task.done .box svg{stroke-dashoffset:0}
+.task strong{display:block;font-weight:500;font-size:14.5px}
+.task div span{font:400 12.5px/1.5 var(--mono);color:var(--muted)}
+.prog{height:6px;border-radius:3px;background:var(--soft);overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:var(--rust);transition:width .6s ease}
+
+@media (prefers-reduced-motion:reduce){
+  .a,.risk em i,.risk small,.box,.box svg,.prog i{transition:none}
+  .typing i{animation:none}
+}
+
+/* ---------- Por onde começar ---------- */
+.start{border-top:1px solid var(--line);background:var(--tint);padding:clamp(40px,5vw,64px) 0}
+.start .eyebrow{margin-bottom:24px}
+.start h2{margin:0;font:600 clamp(34px,5vw,52px)/1.1 var(--serif);text-wrap:balance}
+.start-lead{margin:20px 0 0;max-width:34em;color:var(--body);font-size:clamp(17px,1.8vw,19px)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:20px;margin-top:clamp(40px,6vw,64px)}
+.card{display:flex;flex-direction:column;background:var(--bg);border:1.5px solid var(--line);padding:clamp(24px,4vw,34px);cursor:pointer;transition:border-color .25s,transform .25s,box-shadow .25s}
+.card:hover{transform:translateY(-3px);box-shadow:none}
+.card.sel,.card:hover{border-color:var(--rust)}
+.card .k{font:400 14px/1.5 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--rust)}
+.card h3{margin:14px 0 14px;font:600 clamp(28px,3.4vw,34px)/1.1 var(--serif)}
+.card p{margin:0;color:var(--body)}
+.card .prods{margin-top:auto;padding:16px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:16px}
+.card .go{display:inline-flex;align-self:flex-start;align-items:center;gap:8px;margin-top:20px;min-height:44px;font:400 16px/1.3 var(--mono);letter-spacing:.03em;color:var(--rust);text-decoration:none}
+.card .go span{transition:transform .2s}
+.card:hover .go span{transform:translateX(4px)}
+@media (prefers-reduced-motion:reduce){.card,.card .go span{transition:none}.card:hover{transform:none}}
+
+/* ---------- Diferencial ---------- */
+.diff-lead{margin:20px 0 0;}
+.diff-lead+.diff-lead{margin-top:14px}
+.diff-lead.lb{color:var(--ink)}
+.diff-lead.lb strong{font-weight:500;color:var(--rust)}
+.diff-lead{max-width:36em;color:var(--body);font-size:clamp(18px,2vw,21px);line-height:1.6}
+.pils{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:0 48px;margin-top:clamp(40px,6vw,64px);border-top:1px solid var(--line)}
+.pil{padding:32px 0;border-bottom:1px solid var(--line)}
+@media (min-width:900px){.pil{border-bottom:0}}
+.pil-ic{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;border:1.5px solid var(--rust);color:var(--rust);margin-bottom:18px}
+.pil-ic svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.pil h3{margin:0 0 10px;font:600 clamp(26px,3vw,30px)/1.15 var(--serif)}
+.pil p{margin:0;color:var(--body)}
+
+.combo{border-radius:14px;overflow:hidden;border:1px solid var(--line);box-shadow:none}
+.hero-card .split{margin:0;grid-template-columns:minmax(0,1fr);border-radius:0;box-shadow:none}
+.combo .ui{border:0!important;border-radius:0!important;box-shadow:none!important}
+.hero-card .sp{min-height:0;justify-content:flex-start;gap:14px;padding:24px 26px}
+.hero-card .sp p{font-size:clamp(26px,2.6vw,32px)}
+.split{display:grid;grid-template-columns:minmax(0,1fr);margin-top:clamp(40px,6vw,64px);border-radius:14px;overflow:hidden;box-shadow:none}
+@media (min-width:760px){.split{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}}
+.sp{position:relative;padding:clamp(28px,4vw,48px);display:flex;flex-direction:column;gap:20px}
+@media (min-width:760px){.sp{min-height:200px;justify-content:space-between;gap:28px}}
+.sp p{margin:0;font:600 clamp(28px,3.6vw,40px)/1.12 var(--serif);text-wrap:balance}
+.sl{display:flex;align-items:center;gap:10px;font:500 12.5px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;opacity:.75}
+.sl::before{content:"";width:28px;height:1.5px;background:currentColor}
+.us{background:var(--navy);color:var(--off)}
+.you{background:var(--orange);color:var(--off)}
+.you p{font-style:italic;font-weight:500}
+
+.rt{display:grid;grid-template-columns:120px minmax(0,1fr);gap:24px;align-items:start;margin-top:36px;padding:26px;border:1px solid var(--line);border-radius:14px;background:var(--bg);max-width:760px}
+.rt-ph{width:120px;height:120px;border-radius:50%;object-fit:cover;border:3px solid var(--bg);box-shadow:0 0 0 2px var(--rust)}
+.rt-k{display:block;font:500 12px/1.3 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--rust)}
+.rt-n{margin:8px 0 2px;font:600 clamp(26px,3vw,30px)/1.1 var(--serif);color:var(--ink)}
+.rt-r{margin:0 0 12px;font-size:15px;color:var(--muted)}
+.rt-cv{margin:0;color:var(--body);font-size:16px;line-height:1.6}
+@media (max-width:560px){.rt{grid-template-columns:minmax(0,1fr);gap:16px;padding:22px}.rt-ph{width:104px;height:104px}}
+
+.lb-btn{margin-top:32px}
+.demo-btn{margin-top:28px}
+
+/* Ciclo 360 */
+.cycle{width:min(380px,100%);margin:36px auto 8px}
+@media (min-width:900px){.how-top{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:72px;align-items:center}.how-top .cycle{margin:0 0 0 auto;width:min(420px,100%)}}
+.cycle svg{display:block;width:100%;height:auto;overflow:visible}
+.cy-ring{fill:none;stroke:var(--line);stroke-width:2;stroke-dasharray:2 6}
+.cy-prog{fill:none;stroke:var(--rust);stroke-width:2.5;stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:100;animation:cyprog 9s linear infinite}
+@keyframes cyprog{0%{stroke-dashoffset:100}92%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}}
+.cy-chev path{fill:none;stroke:var(--muted);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.cy-runner{transform-box:view-box;transform-origin:180px 180px;animation:cyrun 9s linear infinite}
+.cy-runner circle{fill:var(--rust);filter:drop-shadow(0 0 6px color-mix(in srgb,var(--rust) 60%,transparent))}
+@keyframes cyrun{to{transform:rotate(360deg)}}
+.cy-node circle{fill:var(--bg);stroke:var(--rust);stroke-width:2}
+.cy-node text{font:600 17px var(--serif);fill:var(--ink);text-anchor:middle}
+.cy-node circle,.cy-node text{animation:9s linear infinite}
+.cy-node circle{animation-name:cyon}.cy-node text{animation-name:cyont}
+.n2 circle,.n2 text{animation-delay:-6s}.n3 circle,.n3 text{animation-delay:-3s}
+@keyframes cyon{0%,26%{fill:var(--rust)}33%,95%{fill:var(--bg)}100%{fill:var(--rust)}}
+@keyframes cyont{0%,26%{fill:var(--off)}33%,95%{fill:var(--ink)}100%{fill:var(--off)}}
+.cy-core{fill:var(--tint)}
+.cy-psy{font:600 22px var(--serif);fill:var(--btn-ink);text-anchor:middle}
+.cy-360{font:500 34px var(--mono);fill:var(--rust-soft);text-anchor:middle}
+@media (prefers-reduced-motion:reduce){.cy-prog,.cy-runner,.cy-node circle,.cy-node text{animation:none}.cy-prog{stroke-dashoffset:0}}
+
+/* WhatsApp e rodapé */
+.foot{padding:28px 0 96px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+.wa{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:60;display:inline-flex;align-items:center;gap:10px;height:56px;padding:0 20px 0 16px;border-radius:999px;background:var(--btn);color:var(--btn-ink);text-decoration:none;font:500 15px/1 var(--sans);box-shadow:none;transition:transform .2s ease}
+.wa svg{width:28px;height:28px;fill:currentColor}
+.wa:hover{transform:translateY(-2px)}
+@media (max-width:600px){.wa{width:58px;height:58px;padding:0;justify-content:center}.wa span{display:none}.wa svg{width:30px;height:30px}}
+@media (prefers-reduced-motion:reduce){.wa{transition:none}.wa:hover{transform:none}}
+
+/* Seções seguintes (a preencher) */
+.next{padding-top:72px;padding-bottom:72px;border-top:1px solid var(--line)}
+.next h2{margin:0 0 8px;font:600 clamp(30px,4vw,44px)/1.1 var(--serif)}
+.next p{margin:0;color:var(--muted)}
+
+/* Desktop: cabeçalho em linha, navegação ao lado */
+@media (min-width:960px){
+  .top{align-items:center}
+  .actions{flex-direction:row;flex-wrap:wrap;align-items:center}
+}
+@media (max-width:420px){
+  .cta-top{padding:11px 14px}
+  .cta-top span{font-size:14px}
+  .tag{font-size:10.5px;letter-spacing:.04em}
+  .btn{width:100%;justify-content:space-between}
+  nav{gap:0 22px}
+  nav a{font-size:13px}
+}
+/* ---------- Possibilidades (Psy Cuida) ---------- */
+.poss-btn,.esc-btn{margin-top:24px}
+.poss{border-top:1px solid var(--line);padding:clamp(40px,5vw,64px) 0}
+.poss .eyebrow{margin-bottom:24px}
+.poss h2{margin:0;font:600 clamp(34px,5vw,52px)/1.08 var(--serif);text-wrap:balance}
+.poss-lead{margin:20px 0 0;max-width:34em;color:var(--body);font-size:clamp(17px,1.8vw,19px)}
+.pg{margin-top:clamp(48px,7vw,72px)}
+.pg-h{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:8px 24px;padding-bottom:16px;border-bottom:1.5px solid var(--ink)}
+.pg-h h3{margin:0;font:600 clamp(28px,3.4vw,36px)/1.1 var(--serif)}
+.camps{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;margin-top:28px}
+@media (min-width:640px){.camps{grid-template-columns:repeat(2,minmax(0,1fr))}.camp.custom{grid-column:span 2}}
+@media (min-width:1000px){.camps{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.camp{display:flex;flex-direction:column;gap:14px;padding:clamp(22px,3vw,30px);border:1px solid var(--line);border-radius:16px;background:var(--tint)}
+.camp h4{margin:0;font:600 clamp(24px,2.6vw,28px)/1.15 var(--serif)}
+.camp p{margin:0;color:var(--body);font-size:16px;line-height:1.6}
+.camp .prat{margin-top:auto;padding-top:14px;border-top:1px solid var(--line);font-size:15px;color:var(--ink)}
+.camp .prat b{display:block;margin-bottom:4px;font:500 13px/1.3 var(--sans);color:var(--rust)}
+.camp.custom{background:transparent;border:1.5px dashed color-mix(in srgb,var(--rust) 60%,transparent)}
+@media (min-width:640px){.camp.custom{justify-content:center;padding-inline:clamp(28px,4vw,48px)}.camp.custom p{max-width:36em}}
+.offers{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:20px}
+.offers .pg{display:flex;flex-direction:column}
+.offers .offer{flex:1;margin-top:28px}
+.offer{display:flex;flex-direction:column;padding:clamp(26px,4vw,40px);border-radius:16px;border:1px solid var(--line);background:var(--tint)}
+.offer.dark{background:var(--navy);border-color:transparent;color:var(--off)}
+.offer .cap{align-self:flex-start;margin-bottom:18px;display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:999px;background:var(--rust);color:var(--off);font:500 14px/1.2 var(--sans)}
+.offer h4{margin:0 0 4px;font:600 clamp(28px,3.2vw,34px)/1.1 var(--serif)}
+.offer .sub{margin:0 0 14px;font:italic 500 clamp(20px,2.2vw,23px)/1.3 var(--serif);color:var(--rust)}
+.offer.dark .sub{color:var(--rust-soft)}
+.offer>p{margin:0;font-size:16px;line-height:1.6;color:var(--body)}
+.offer.dark>p{color:color-mix(in srgb,var(--off) 84%,var(--navy))}
+.offer ul{list-style:none;margin:22px 0 0;padding:20px 0 0;border-top:1px solid color-mix(in srgb,currentColor 18%,transparent);display:grid;gap:12px}
+.offer li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:12px;align-items:start;font-size:16px;line-height:1.5}
+.offer li svg{width:22px;height:22px;fill:none;stroke:var(--rust);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.offer li.no{color:var(--muted)}
+.offer li.no svg{stroke:var(--muted)}
+/* Psy Cuida: serviços independentes em cards deslizantes */
+.more{grid-column:1/-1;min-width:0}
+.more-h{display:flex;justify-content:space-between;align-items:flex-end;gap:16px 24px;flex-wrap:wrap;padding-bottom:18px;border-bottom:1px solid var(--line)}
+.more-h h4{margin:0;font:600 clamp(24px,2.8vw,30px)/1.15 var(--serif)}
+.more-h p{margin:6px 0 0;color:var(--body);font-size:17px;max-width:40em}
+.sc-nav{display:flex;gap:10px}
+.sc-nav button{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;border:1.5px solid var(--muted);background:transparent;color:var(--ink);font:500 20px/1 var(--sans);cursor:pointer}
+.sc-nav button:hover{border-color:var(--ink)}
+.sc-nav button:disabled{opacity:.35;cursor:default}
+.sc{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding:24px 2px 18px;overscroll-behavior-x:contain;scrollbar-width:thin}
+.svc{flex:0 0 min(360px,86%);scroll-snap-align:start;display:flex;flex-direction:column;gap:12px;padding:26px;border:1px solid var(--line);border-radius:16px;background:var(--tint)}
+.svc-k{align-self:flex-start;padding:6px 12px;border-radius:999px;background:var(--rust);color:var(--off);font:500 13px/1.2 var(--sans)}
+.svc h5{margin:6px 0 0;font:600 26px/1.15 var(--serif)}
+.svc .sub{margin:-6px 0 0;font:italic 500 20px/1.3 var(--serif);color:var(--rust)}
+.svc>p{margin:0;font-size:15.5px;line-height:1.6;color:var(--body)}
+.svc-l{padding-top:14px;border-top:1px solid var(--line);font-size:15px;line-height:1.5;color:var(--ink)}
+.svc-l b{display:block;margin-bottom:6px;font:500 13px/1.3 var(--sans);color:var(--rust)}
+.more .svc p{max-width:none}
+.more .svc-l p{margin:0;font-size:15px;line-height:1.5;color:var(--ink)}
+.more .svc>p{font-size:15.5px;line-height:1.6}
+.more .svc .sub{font-size:20px;color:var(--rust)}
+.svc-l ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.svc-l li{display:grid;grid-template-columns:18px minmax(0,1fr);gap:10px}
+.svc-l li svg{width:18px;height:18px;margin-top:2px;fill:none;stroke:var(--rust);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.svc-l li.no{color:var(--muted)}
+.svc-l li.no svg{stroke:var(--muted)}
+.svc-f{align-self:flex-start;margin-top:auto;padding:6px 12px;border:1.5px solid var(--line);border-radius:999px;font:500 13px/1.2 var(--sans);color:var(--ink)}
+.offer li b{font-weight:500;color:inherit}
+.poss-top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px 24px;flex-wrap:wrap}
+.poss-close{flex:none;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 20px;border-radius:999px;border:1.5px solid var(--muted);background:transparent;color:var(--ink);font:500 15px/1.2 var(--sans);cursor:pointer}
+.poss-close:hover{border-color:var(--ink)}
+.offer.wide{margin-top:28px}
+@media (min-width:900px){.offer.wide{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:56px;align-items:start}.offer.wide ul{margin:0;padding:0;border:0}}
+/* ---------- Simulador ---------- */
+.sim{border-top:1px solid var(--line);padding:clamp(40px,5vw,64px) 0}
+.sim .eyebrow{margin-bottom:24px}
+.sim h2{margin:0;font:600 clamp(34px,5vw,52px)/1.08 var(--serif);text-wrap:balance}
+.sim-lead{margin:20px 0 0;max-width:36em;color:var(--body);font-size:clamp(17px,1.8vw,19px)}
+.sim-grid{display:grid;gap:28px;margin-top:clamp(36px,5vw,56px)}
+@media (min-width:960px){.sim-grid{grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:40px;align-items:start}.sim-out{position:sticky;top:24px}}
+.sim-box{margin:0 0 24px;padding:clamp(20px,3vw,28px);border:1px solid var(--line);border-radius:16px;background:var(--tint);min-width:0}
+.sim-box legend{float:left;width:100%;margin:0 0 18px;padding:0;font:600 clamp(24px,2.6vw,28px)/1.15 var(--serif);color:var(--ink)}
+.sim-box legend+*{clear:both}
+.fld+.fld{margin-top:22px;padding-top:22px;border-top:1px solid var(--line)}
+.fld label,.fld .lbl{display:block;font:500 16px/1.3 var(--sans);color:var(--ink)}
+.hint{margin:4px 0 0;font-size:14.5px;line-height:1.5;color:var(--muted)}
+.fld-row{display:flex;align-items:center;gap:16px;margin-top:12px}
+.fld-row input[type=range]{flex:1;accent-color:var(--rust);height:28px;min-width:0}
+.num{width:104px;height:44px;padding:0 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:500 16px/1 var(--sans);text-align:right;font-variant-numeric:tabular-nums}
+.num:focus{border-color:var(--rust);outline:none}
+.step{display:inline-flex;align-items:center;gap:8px;margin-top:12px}
+.step button{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--muted);background:transparent;color:var(--ink);font:500 20px/1 var(--sans);cursor:pointer}
+.step button:hover{border-color:var(--ink)}
+.step .num{width:76px;text-align:center}
+.prods{display:grid;gap:12px}
+.prod{padding:16px 18px;border:1.5px solid var(--line);border-radius:14px;background:var(--bg);transition:border-color .2s}
+.prod:hover{border-color:var(--muted)}
+.prod:has(.prod-h input:checked){border-color:var(--rust)}
+.prod-h{display:grid;grid-template-columns:24px minmax(0,1fr) auto;gap:4px 14px;align-items:start;cursor:pointer}
+.prod-h>input{width:22px;height:22px;margin:2px 0 0;accent-color:var(--rust);cursor:pointer}
+.prod-b b{display:block;font:600 22px/1.2 var(--serif);color:var(--ink)}
+.prod-b span{display:block;margin-top:2px;font-size:15px;line-height:1.45;color:var(--body)}
+.bill{align-self:start;padding:5px 10px;border-radius:999px;font:500 12.5px/1.2 var(--sans);font-style:normal;white-space:nowrap;border:1.5px solid var(--line);color:var(--ink)}
+.bill.m{background:var(--btn);border-color:var(--btn);color:var(--btn-ink)}
+.prod-x{margin:12px 0 0 38px;padding-top:12px;border-top:1px dashed var(--line)}
+.prod-x .lbl{display:block;font:500 15px/1.3 var(--sans);color:var(--ink)}
+.prod-x .step{margin-top:6px}
+.cks{display:grid;gap:8px;margin-top:4px}
+.ck{display:flex;align-items:center;gap:10px;min-height:36px;font-size:15.5px;color:var(--ink);cursor:pointer}
+.ck input{width:20px;height:20px;accent-color:var(--rust);flex:none}
+.sim-out{padding:clamp(22px,3vw,30px);border-radius:16px;background:var(--navy);color:var(--off)}
+.sim-out h3{margin:0 0 14px;font:600 clamp(26px,3vw,30px)/1.15 var(--serif)}
+.lines{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.lines li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;padding-bottom:12px;border-bottom:1px solid color-mix(in srgb,var(--off) 16%,transparent);font-size:15.5px}
+.lines li small{grid-column:1;font-size:13.5px;color:color-mix(in srgb,var(--off) 68%,transparent)}
+.lines li b{grid-row:1/span 2;grid-column:2;align-self:center;font-weight:500;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.lines li b i{display:block;font-style:normal;font-size:12.5px;font-weight:400;color:color-mix(in srgb,var(--off) 68%,transparent)}
+.lines .empty{display:block;border:0;color:color-mix(in srgb,var(--off) 75%,transparent)}
+.disc{margin-top:16px;padding:14px 16px;border-radius:12px;background:color-mix(in srgb,var(--off) 9%,transparent)}
+.disc-t{display:flex;justify-content:space-between;gap:12px;font-size:15px}
+.disc-t b{color:var(--rust-soft);font-weight:500;white-space:nowrap}
+.disc-bar{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin-top:10px}
+.disc-bar i{height:6px;border-radius:3px;background:color-mix(in srgb,var(--off) 18%,transparent)}
+.disc-bar i.on{background:var(--rust)}
+.disc-n{margin:8px 0 0;font-size:13.5px;color:color-mix(in srgb,var(--off) 72%,transparent)}
+.tot{margin:18px 0 0;display:grid;gap:8px}
+.tot div{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.tot dt{font-size:15.5px}
+.tot dd{margin:0;font:600 clamp(24px,2.8vw,28px)/1.1 var(--sans);white-space:nowrap;font-variant-numeric:tabular-nums}
+.tot dd small{font-size:14px;font-weight:400;opacity:.75}
+.tot .y1{margin-top:6px;padding-top:12px;border-top:1px solid color-mix(in srgb,var(--off) 20%,transparent)}
+.tot .y1 dd{color:var(--rust-soft)}
+.pv{margin:10px 0 0;font-size:14.5px;color:color-mix(in srgb,var(--off) 80%,transparent)}
+.sim-out .btn{margin-top:20px;width:100%;justify-content:center;background:var(--orange);border-color:var(--orange);color:var(--off)}
+.sim-note{margin:14px 0 0;font-size:13px;line-height:1.5;color:color-mix(in srgb,var(--off) 66%,transparent)}
+.consult{margin:16px 0 0;padding:14px 16px;border-radius:12px;background:color-mix(in srgb,var(--orange) 22%,transparent);font-size:15px}
+@media (max-width:600px){.prod-h{grid-template-columns:24px minmax(0,1fr)}.prod-h .bill{grid-column:2;justify-self:start;margin-top:6px}.prod-x{margin-left:0}}
+
+/* ---------- Subprodutos: cards empilhados na rolagem (teste) ---------- */
+.stack{display:flex;flex-direction:column;gap:28px}
+.stack>.row{--i:0;margin:0;transform-origin:50% 0;padding:clamp(24px,4vw,56px);background:var(--bg);border:1px solid color-mix(in srgb,var(--ink) 22%,var(--bg));border-radius:28px;transform-origin:50% 0;will-change:transform}
+.stack>.row:nth-child(2){--i:1}.stack>.row:nth-child(3){--i:2}
+.stack>.row .ui{background:var(--bg)}
+:root{--shadow-soft:0 1px 2px rgba(33,56,90,.04),0 12px 32px -12px rgba(33,56,90,.14),0 32px 64px -32px rgba(33,56,90,.12)}
+.stack>.row{box-shadow:var(--shadow-soft)}
+.hero-card .combo{box-shadow:var(--shadow-soft)}
+.rt{box-shadow:var(--shadow-soft)}
+/* Responsável técnica: mesmo padrão dos cards de subprodutos */
+.rt{grid-template-columns:168px minmax(0,1fr);gap:clamp(24px,4vw,48px);padding:clamp(24px,4vw,56px);border-radius:28px;border-color:color-mix(in srgb,var(--ink) 22%,var(--bg));max-width:1040px}
+.rt-ph{width:168px;height:168px}
+.rt-k{font:500 13px/1 var(--sans);letter-spacing:.14em}
+.rt-n{margin:14px 0 6px;font:600 clamp(38px,4.6vw,50px)/1.05 var(--serif)}
+.rt-r{margin:0 0 18px;font-size:clamp(17px,1.8vw,19px)}
+.rt-cv{font-size:clamp(19px,2vw,22px);line-height:1.55;max-width:34em}
+@media (max-width:560px){.rt{grid-template-columns:minmax(0,1fr)}.rt-ph{width:128px;height:128px}}
+.sc .svc{transition:transform .35s cubic-bezier(.2,.7,.2,1),border-color .35s,box-shadow .35s}
+.sc .svc:hover{box-shadow:var(--shadow-soft)}
+.stack .sp-num{display:block;margin-bottom:18px;font:500 13px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.stack .sp-num b{font-weight:500;color:var(--rust)}
+@media (min-width:900px){
+  .stack{gap:clamp(40px,8vh,96px);padding-bottom:24px}
+  .stack>.row{position:sticky;top:calc(96px + var(--i) * 22px);min-height:min(620px,calc(100vh - 160px));align-items:start}
+}
+.more-wrap{margin-top:clamp(48px,7vw,80px)}
+@media (prefers-reduced-motion:reduce){.stack>.row{transform:none!important}}
+
+/* Também no Psy Cuida: tipografia maior e mais leve (teste) */
+.more-h h4{font:500 clamp(32px,4vw,46px)/1.1 var(--serif)}
+.more-h p{font-size:clamp(18px,1.9vw,20px);line-height:1.55;margin-top:10px}
+.svc{flex-basis:min(420px,88%);gap:14px;padding:clamp(26px,3vw,34px)}
+.svc-k{font:400 14px/1.2 var(--sans);padding:7px 14px}
+.svc h5{font:500 clamp(28px,2.8vw,32px)/1.15 var(--serif)}
+.more .svc .sub{font:italic 400 clamp(21px,2vw,23px)/1.3 var(--serif)}
+.more .svc>p{font-size:17px;line-height:1.6}
+.more .svc-l p,.svc-l{font-size:16.5px;line-height:1.55}
+.svc-l b{font:500 14px/1.3 var(--sans);letter-spacing:.06em;text-transform:uppercase}
+.svc-f{font:400 14px/1.2 var(--sans);padding:8px 14px}
+
+/* Também no Psy Cuida: tudo aberto em grade, sem rolagem lateral (teste) */
+.sc-nav{display:none}
+.sc{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;overflow:visible;scroll-snap-type:none;padding:28px 0 0}
+@media (min-width:700px){.sc{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:1040px){.sc{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.sc .svc{flex:none;width:auto}
+.sc .svc:last-child{grid-column:1/-1;border-style:dashed;border-color:color-mix(in srgb,var(--rust) 60%,transparent)}
+
+/* ---------- Animações sutis (teste) ---------- */
+/* digitação: cada letra já ocupa seu lugar (sem pulo de layout) e aparece em sequência */
+.tw .ch{opacity:0;transition:opacity .12s linear}
+.tw .ch.on{opacity:1}
+.tw .caret{display:inline-block;width:.06em;height:.82em;margin-left:.04em;vertical-align:-.04em;background:var(--rust);animation:caret 1s steps(1) infinite}
+.tw.done .caret{animation:caretOut .6s ease .9s forwards}
+@keyframes caret{50%{opacity:0}}
+@keyframes caretOut{to{opacity:0}}
+/* blocos entram suavemente ao aparecer na tela */
+.js .rv{opacity:0;transform:translateY(18px) scale(.985);filter:blur(4px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1),filter .9s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--d,0) * 90ms)}
+.js .rv.in{opacity:1;transform:none;filter:none}
+/* micro-interações */
+.svc,.pp li,.ui,.rt{transition:transform .35s cubic-bezier(.2,.7,.2,1),border-color .35s}
+.svc:hover{transform:translateY(-4px);border-color:color-mix(in srgb,var(--rust) 55%,var(--bg))}
+.pp li:hover{transform:translateY(-2px)}
+.rt:hover{transform:translateY(-3px)}
+.dot,.pil-ic{transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.row:hover .dot{transform:rotate(-8deg) scale(1.06)}
+@media (prefers-reduced-motion:reduce){
+  .tw .ch{opacity:1;transition:none}.tw .caret{display:none}
+  .js .rv{opacity:1;transform:none;filter:none;transition:none}
+  .svc,.pp li,.ui,.rt,.dot{transition:none}.svc:hover,.pp li:hover,.rt:hover,.row:hover .dot{transform:none}
+}
+
+/* Rodapé: assinatura Little Box discreta */
+.foot-in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 32px}
+.lbx{display:inline-flex;line-height:0}
+.lbx-logo{display:block;height:30px;width:auto}
+
+/* ---------- Mouse over: menus e botões (padrão do design system) ---------- */
+nav a{position:relative}
+nav a::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:2px;background:var(--rust);transform:scaleX(0);transform-origin:left;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+nav a:hover::after,nav a:focus-visible::after{transform:scaleX(1)}
+nav a[aria-current=true]::after{display:none}
+/* botão cheio: inverte para Off-white com contorno Navy */
+.btn.solid,.cta-top,.wa{border:1.5px solid var(--btn);transition:transform .25s ease,background-color .25s ease,color .25s ease,border-color .25s ease}
+.btn.solid:hover,.btn.solid:focus-visible,.cta-top:hover,.cta-top:focus-visible,.wa:hover,.wa:focus-visible{background:var(--bg);color:var(--ink)}
+/* botões padronizados: mesmo tamanho, peso e seta; secundário com contorno line-strong do design system */
+.btn{min-height:56px;padding:16px 32px;gap:18px;font:500 17px/1.2 var(--sans);border-width:1.5px}
+.btn.ghost{border-color:rgba(33,56,90,.56);color:var(--ink)}
+/* botão contornado: fundo suave e contorno Navy */
+.btn.ghost{transition:transform .25s ease,background-color .25s ease,border-color .25s ease}
+.btn.ghost:hover,.btn.ghost:focus-visible{background:rgba(33,56,90,.06);border-color:var(--ink)}
+/* logo e link Little Box */
+.brand .logo-svg{transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.brand:hover .logo-svg{transform:scale(1.03)}
+.lbx{transition:transform .3s ease}.lbx:hover{transform:translateY(-2px)}
+@media (prefers-reduced-motion:reduce){nav a::after,.btn.solid,.cta-top,.wa,.btn.ghost,.brand .logo-svg,.lbx{transition:none}.brand:hover .logo-svg,.lbx:hover{transform:none}}
+
+/* ---------- Cabeçalho fixo: logo · menu · CTA (teste) ---------- */
+.hdr{position:sticky;top:0;z-index:50;background:var(--bg);border-bottom:1px solid var(--line);box-shadow:none;transition:box-shadow .3s ease}
+.hdr.scrolled{box-shadow:0 8px 24px -18px rgba(33,56,90,.35)}
+.hdr .top{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:24px;padding-top:14px;padding-bottom:14px}
+.hdr .brand{justify-self:start}
+.hdr .logo-svg{height:clamp(30px,3.4vw,38px)}
+.hdr .top nav{justify-self:center;display:flex;flex-wrap:nowrap;gap:clamp(24px,3.4vw,44px)}
+.hdr .top nav a{padding:10px 0;font:400 16px/1.2 var(--sans);letter-spacing:0;text-transform:none;color:var(--muted);border-bottom:0}
+.hdr .top nav a:hover{color:var(--ink)}
+.hdr .top nav a[aria-current=true]{color:var(--ink)}
+.hdr .top nav a[aria-current=true]::after{display:block;transform:scaleX(1)}
+.hdr .cta-top{justify-self:end;padding:10px 22px;min-height:44px}
+.hdr .cta-top span{font:500 15px/1.2 var(--sans)}
+html{scroll-padding-top:84px}
+@media (max-width:759px){
+  .hdr .top{grid-template-columns:1fr auto}
+  .hdr .top nav{display:none}
+}
+
+/* Nossos serviços: mesmo padrão de "Como a Psy360 funciona" */
+.more-h p.eyebrow{margin:0 0 24px;max-width:30em;font:400 15px/1.7 var(--mono);letter-spacing:.18em;color:var(--rust)}
+.more-h h2{margin:0;font:600 clamp(34px,5vw,52px)/1.08 var(--serif);text-wrap:balance}
+.more-h p:not(.eyebrow){margin:20px 0 0;max-width:34em;color:var(--body);font-size:clamp(17px,1.8vw,19px)}
+.more-h{padding-bottom:28px}
+
+/* ---------- Menu hambúrguer (celular e tablet) ---------- */
+.burger{display:none;place-items:center;align-content:center;gap:5px;width:44px;height:44px;margin-right:-8px;padding:0;border:0;background:transparent;color:var(--ink);cursor:pointer;justify-self:end}
+.burger span{display:block;width:22px;height:2px;border-radius:2px;background:currentColor;transition:transform .35s cubic-bezier(.2,.7,.2,1),opacity .2s}
+.burger[aria-expanded=true] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.burger[aria-expanded=true] span:nth-child(2){opacity:0}
+.burger[aria-expanded=true] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.mnav{border-top:1px solid var(--line);background:var(--bg)}
+.mnav .wrap{display:flex;flex-direction:column;padding-top:8px;padding-bottom:24px}
+.mnav a:not(.btn){display:block;padding:16px 0;border-bottom:1px solid var(--line);font:500 clamp(26px,7vw,32px)/1.15 var(--serif);color:var(--ink);text-decoration:none;opacity:0;transform:translateY(8px);transition:opacity .4s ease,transform .4s cubic-bezier(.2,.7,.2,1)}
+.mnav a[aria-current=true]{color:var(--rust)}
+.mnav .mnav-cta{margin-top:24px;justify-content:space-between;opacity:0;transform:translateY(8px);transition:opacity .4s ease .2s,transform .4s cubic-bezier(.2,.7,.2,1) .2s,background-color .25s,color .25s}
+.mnav.open a:not(.btn),.mnav.open .mnav-cta{opacity:1;transform:none}
+.mnav.open a:nth-child(2){transition-delay:.05s}.mnav.open a:nth-child(3){transition-delay:.1s}
+@media (max-width:759px){
+  .hdr .top{grid-template-columns:1fr auto auto;gap:12px}
+  .burger{display:grid}
+}
+@media (max-width:419px){.hdr .cta-top{display:none}.hdr .top{grid-template-columns:1fr auto}}
+@media (min-width:760px){.mnav{display:none!important}}
+@media (prefers-reduced-motion:reduce){.burger span,.mnav a,.mnav .mnav-cta{transition:none}}
+body.menu-open{overflow:hidden}
+.mnav a::after{display:none!important}
+.mnav{display:block!important}.mnav[hidden]{display:none!important}
+.mnav a{letter-spacing:0!important;text-transform:none!important}
+.mnav .mnav-cta{font:500 17px/1.2 var(--sans);color:var(--btn-ink)}
+
+/* Rodapé: marca Psy360 à esquerda */
+.foot-brand{display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+.foot-logo{display:block;line-height:0}
+.foot .foot-svg{height:38px;width:auto}
+</style>
+</head>
+<body>
+
+<header class="hdr">
+  <div class="wrap top">
+    <a class="brand" href="#inicio" aria-label="Psy360 — início">
+      <div class="logo"><svg class="logo-svg" viewBox="739 482 442 116" aria-hidden="true"><path class="la" d="M 801.51 492.66 C 803.75 496.30 804.86 500.52 804.86 505.32 C 804.86 509.20 804.16 512.88 802.75 516.35 C 801.35 519.75 799.41 522.43 796.92 524.42 C 794.28 526.49 791.26 528.10 787.87 529.26 C 784.48 530.33 780.51 530.87 775.96 530.87 C 772.57 530.87 768.56 530.5 763.93 529.75 C 774.35 530.25 781.96 528.39 786.75 524.17 C 791.63 519.87 794.07 513.71 794.07 505.69 C 794.07 497.17 791.84 491.26 787.37 487.95 C 782.99 484.56 776.83 482.94 768.89 483.11 C 766.57 483.11 764.17 483.19 761.69 483.36 L 761.69 558.66 C 761.69 563.04 762.98 565.93 765.54 567.34 C 768.10 568.66 770.50 569.32 772.74 569.32 L 739 569.32 C 741.23 569.32 743.63 568.66 746.19 567.34 C 748.75 565.93 750.03 563.04 750.03 558.66 L 750.03 491.67 C 750.03 487.87 748.80 485.39 746.32 484.23 C 743.92 483.07 741.64 482.49 739.49 482.49 C 743.05 482.49 748.13 482.41 754.75 482.25 C 762.85 482.08 768.19 482 770.75 482 C 779.02 482 785.55 482.70 790.35 484.10 C 795.23 485.51 798.95 488.36 801.51 492.66 Z M 801.51 492.66 "/><path class="la" d="M 926.30 507.66 C 923.40 508.47 920.96 510.05 918.97 512.40 C 917.71 513.85 916.39 516.06 915.04 519.05 L 894.01 570.72 L 885.60 591.20 C 884.61 593.64 883.48 595.32 882.21 596.22 C 881.04 597.22 879.64 597.71 878.01 597.71 C 876.29 597.71 874.89 597.22 873.80 596.22 C 872.72 595.23 872.18 594.01 872.18 592.56 C 872.18 591.29 872.58 590.16 873.40 589.17 C 874.30 588.17 875.57 587.67 877.20 587.67 C 878.10 587.67 879.05 588.13 880.05 589.03 C 881.04 589.94 881.76 590.39 882.21 590.39 C 883.12 590.48 883.89 590.16 884.52 589.44 C 885.25 588.81 885.97 587.72 886.69 586.19 L 893.47 569.91 L 869.06 514.44 C 867.88 512.17 866.39 510.50 864.58 509.42 C 862.87 508.33 861.15 507.75 859.43 507.66 L 883.03 507.66 C 881.58 507.83 880.32 508.33 879.23 509.15 C 878.24 509.87 877.74 510.91 877.74 512.26 C 877.74 512.90 877.87 513.62 878.15 514.44 L 893.20 549.57 C 893.92 551.19 894.60 552.37 895.24 553.09 C 895.87 553.82 896.64 554.17 897.54 554.17 C 898.35 554.17 899.03 553.82 899.58 553.09 C 900.12 552.28 900.62 551.37 901.07 550.38 C 901.61 549.29 902.02 548.48 902.29 547.94 L 913.55 520 L 914.09 518.37 C 914.63 517.01 914.90 515.75 914.90 514.57 C 914.90 510.77 912.14 508.47 906.63 507.66 Z M 926.30 507.66 "/><path class="la" d="M 853.49 522.98 C 851.05 518.10 847.79 514.21 843.72 511.32 C 839.65 508.42 835.36 506.98 830.84 506.98 C 827.04 506.98 824.01 507.97 821.75 509.96 C 819.49 511.95 818.36 514.75 818.36 518.37 C 818.36 521.08 819.53 523.66 821.89 526.10 C 824.33 528.54 828.67 530.49 834.91 531.93 C 843.32 533.83 849.15 536.27 852.40 539.26 C 855.66 542.24 857.28 546.13 857.28 550.92 C 857.28 554.26 856.42 557.43 854.71 560.41 C 853.08 563.31 850.55 565.66 847.11 567.47 C 843.77 569.28 839.70 570.18 834.91 570.18 C 829.39 570.18 824.91 569.55 821.48 568.28 C 818.04 567.01 815.56 565.93 814.02 565.03 C 812.57 564.03 811.67 563.44 811.31 563.26 L 810.90 546.31 C 811.98 548.93 813.57 551.87 815.65 555.12 C 817.73 558.38 820.39 561.05 823.65 563.13 C 825.82 564.57 828.26 565.71 830.97 566.52 C 833.78 567.33 836.44 567.74 838.98 567.74 C 842.50 567.74 845.39 566.97 847.66 565.43 C 850.01 563.90 851.36 561.59 851.73 558.51 C 851.82 558.07 851.86 557.39 851.86 556.48 C 851.86 552.96 850.37 549.88 847.39 547.26 C 844.49 544.55 839.52 542.37 832.46 540.75 C 825.23 538.94 820.17 536.68 817.27 533.97 C 814.47 531.16 813.02 527.64 812.93 523.39 C 812.93 520.22 813.75 517.28 815.37 514.57 C 817.09 511.77 819.58 509.55 822.83 507.92 C 826.18 506.21 830.21 505.35 834.91 505.35 C 839.79 505.35 843.72 506.03 846.71 507.38 C 849.78 508.65 852.04 509.91 853.49 511.18 Z M 853.49 522.98 "/><path class="la" d="M 985.00 488.73 L 1132.58 488.73 C 1159.18 488.73 1180.75 510.30 1180.75 536.91 C 1180.75 563.51 1159.18 585.08 1132.58 585.08 L 985.00 585.08 C 958.40 585.08 936.83 563.51 936.83 536.91 C 936.83 510.30 958.40 488.73 985.00 488.73 Z M 985.00 488.73 "/><path class="lb" d="M 1099.51 537.08 C 1099.51 545.17 1101.07 551.52 1104.20 556.13 C 1107.39 560.67 1111.76 562.95 1117.31 562.95 C 1122.92 562.95 1127.29 560.67 1130.42 556.13 C 1133.61 551.52 1135.20 545.17 1135.20 537.08 C 1135.20 528.93 1133.61 522.58 1130.42 518.04 C 1127.29 513.43 1122.92 511.13 1117.31 511.13 C 1111.70 511.13 1107.33 513.43 1104.20 518.04 C 1101.07 522.58 1099.51 528.93 1099.51 537.08 Z M 1092.25 537.08 C 1092.25 530.35 1093.22 524.57 1095.17 519.72 C 1097.17 514.88 1100.07 511.19 1103.85 508.65 C 1107.62 506.05 1112.11 504.75 1117.31 504.75 C 1122.51 504.75 1127 506.05 1130.77 508.65 C 1134.55 511.19 1137.42 514.88 1139.37 519.72 C 1141.37 524.57 1142.38 530.35 1142.38 537.08 C 1142.38 543.82 1141.37 549.60 1139.37 554.44 C 1137.42 559.28 1134.55 562.98 1130.77 565.51 C 1127 568.05 1122.51 569.32 1117.31 569.32 C 1112.11 569.32 1107.62 568.05 1103.85 565.51 C 1100.07 562.98 1097.17 559.28 1095.17 554.44 C 1093.22 549.60 1092.25 543.82 1092.25 537.08 Z M 1092.25 537.08 "/><path class="lb" d="M 1085.19 545.23 C 1085.19 550.13 1084.16 554.41 1082.09 558.07 C 1080.03 561.68 1077.10 564.45 1073.32 566.40 C 1069.60 568.35 1065.26 569.32 1060.30 569.32 C 1055.34 569.32 1050.97 568.29 1047.19 566.23 C 1043.42 564.10 1040.49 561.15 1038.42 557.37 C 1036.36 553.53 1035.32 549.13 1035.32 544.17 C 1035.32 536.32 1036.80 529.5 1039.75 523.71 C 1042.71 517.92 1046.93 513.49 1052.42 510.42 C 1057.97 507.29 1064.47 505.73 1071.91 505.73 L 1071.91 511.13 C 1065.65 511.13 1060.19 512.67 1055.52 515.74 C 1050.91 518.81 1047.46 522.97 1045.16 528.23 C 1049.35 524.21 1054.96 522.20 1061.99 522.20 C 1066.59 522.20 1070.64 523.21 1074.12 525.21 C 1077.66 527.16 1080.38 529.91 1082.27 533.45 C 1084.22 536.94 1085.19 540.86 1085.19 545.23 Z M 1042.85 544.79 C 1042.85 550.22 1044.45 554.59 1047.64 557.90 C 1050.89 561.15 1055.14 562.77 1060.39 562.77 C 1065.82 562.77 1070.16 561.23 1073.41 558.16 C 1076.72 555.03 1078.37 550.78 1078.37 545.41 C 1078.37 542.04 1077.64 539.03 1076.16 536.37 C 1074.68 533.66 1072.58 531.53 1069.87 530 C 1067.15 528.40 1064.05 527.60 1060.57 527.60 C 1057.08 527.60 1053.98 528.37 1051.27 529.91 C 1048.61 531.39 1046.55 533.45 1045.07 536.11 C 1043.59 538.71 1042.85 541.60 1042.85 544.79 Z M 1042.85 544.79 "/><path class="lb" d="M 1003.06 569.32 C 995.56 569.32 989.54 567.5 984.99 563.83 C 980.44 560.11 977.85 554.98 977.20 548.42 L 984.19 548.42 C 984.85 553.08 986.88 556.72 990.31 559.32 C 993.79 561.85 998.28 563.12 1003.77 563.12 C 1009.14 563.12 1013.34 561.85 1016.35 559.32 C 1019.42 556.78 1020.96 553.23 1020.96 548.69 C 1020.96 545.03 1019.30 542.19 1016 540.18 C 1012.69 538.12 1008.08 537.08 1002.17 537.08 L 991.28 537.08 L 991.28 531.50 L 1002.26 531.50 C 1007.17 531.50 1011.00 530.53 1013.78 528.58 C 1016.55 526.63 1017.94 523.94 1017.94 520.52 C 1017.94 517.21 1016.64 514.64 1014.05 512.81 C 1011.51 510.92 1007.96 509.98 1003.42 509.98 C 998.34 509.98 994.21 511.25 991.01 513.79 C 987.89 516.27 986 519.75 985.35 524.24 L 978.88 524.24 C 979.47 518.04 981.92 513.20 986.23 509.71 C 990.60 506.23 996.36 504.49 1003.51 504.49 C 1010.30 504.49 1015.58 505.87 1019.36 508.65 C 1023.20 511.37 1025.12 515.17 1025.12 520.08 C 1025.12 523.97 1024.03 527.13 1021.84 529.55 C 1019.71 531.92 1016.76 533.39 1012.98 533.98 C 1017.76 534.51 1021.49 536.17 1024.14 538.94 C 1026.86 541.66 1028.22 545.26 1028.22 549.75 C 1028.22 555.89 1026.00 560.70 1021.57 564.19 C 1017.15 567.61 1010.98 569.32 1003.06 569.32 Z M 1003.06 569.32 "/></svg></div>
+    </a>
+    <nav aria-label="Seções">
+      <a href="#como-funciona" aria-current="true">Como funciona</a>
+      <a href="#servicos">Serviços</a>
+      <a href="#diferencial">Diferencial</a>
+    </nav>
+    <a class="cta-top" href="https://wa.me/554892082609?text=Ol%C3%A1!%20Quero%20saber%20mais%20sobre%20a%20Psy360." target="_blank" rel="noopener">
+      <span>Fale conosco <span aria-hidden="true">→</span></span>
+    </a>
+    <button class="burger" type="button" aria-expanded="false" aria-controls="mnav" aria-label="Abrir menu"><span></span><span></span><span></span></button>
+  </div>
+  <nav class="mnav" id="mnav" aria-label="Menu" hidden>
+    <div class="wrap">
+      <a href="#como-funciona">Como funciona</a>
+      <a href="#servicos">Serviços</a>
+      <a href="#diferencial">Diferencial</a>
+      <a class="btn solid mnav-cta" href="https://wa.me/554892082609?text=Ol%C3%A1!%20Quero%20saber%20mais%20sobre%20a%20Psy360." target="_blank" rel="noopener">Fale conosco <span class="arr" aria-hidden="true">→</span></a>
+    </div>
+  </nav>
+</header>
+
+<main id="inicio">
+  <section class="hero" id="topo">
+    <svg class="ring" viewBox="0 0 400 400" aria-hidden="true"><circle cx="200" cy="200" r="150"/><circle cx="200" cy="200" r="186" class="t"/><circle cx="200" cy="200" r="118" class="i"/></svg>
+    <div class="wrap hero-top">
+      <h1>Sua empresa está em dia com a <em>nova NR-1?</em></h1>
+    </div>
+    <div class="wrap hero-grid">
+      <div>
+        <p class="warn">Evite multas e passivos trabalhistas.</p>
+        <ul class="pp" aria-label="Diferenciais da Psy360">
+          <li class="pp-main"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="m8.5 13.8-1.5 7.2 5-2.6 5 2.6-1.5-7.2"/></svg>15 anos de experiência em gestão de riscos psicossociais</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M14.8 9.2c-.5-.8-1.5-1.3-2.8-1.3-1.7 0-2.8.9-2.8 2.1 0 2.9 5.8 1.5 5.8 4.2 0 1.2-1.2 2.1-3 2.1-1.4 0-2.5-.6-3-1.5M12 6.5v1.4M12 16.3v1.2"/></svg>Foco no impacto financeiro dos afastamentos</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3v5M15 3v5M6 8h12v3a6 6 0 0 1-12 0z"/><path d="M12 17v4"/></svg>Plug and play</li>
+        </ul>
+        <div class="lead">
+          <p class="lead-1">A Psy360 atua como o seu <strong>departamento de conformidade psicossocial</strong>, especializado na gestão contínua dos riscos exigidos pela NR-1, <strong class="fin">com foco no impacto financeiro dos afastamentos</strong>.</p>
+          <p>Em vez de software, laudos ou consultorias pontuais, assumimos ou apoiamos a operação da conformidade psicossocial da sua empresa, com o uso de IA responsável e supervisão de especialistas.</p>
+        </div>
+      </div>
+      <div class="hero-card">
+        <div class="combo">
+        <div class="split">
+          <div class="sp us"><p>Nós cuidamos da conformidade psicossocial.</p></div>
+          <div class="sp you"><p>Você cuida do negócio.</p></div>
+        </div>
+        <div class="ui demo" aria-label="Checklist de conformidade com a NR-1">
+          <div class="ui-head"><span class="ui-k">Checklist NR-1 · riscos psicossociais</span></div>
+          <div class="ui-body">
+            <div class="task a" data-t="300" data-done="1300"><span class="box"><svg viewBox="0 0 24 24"><path d="M5 12.5 10 17 19 7" pathLength="1"/></svg></span><div><strong>Riscos psicossociais no inventário do PGR</strong></div></div>
+            <div class="task a" data-t="500" data-done="2100"><span class="box"><svg viewBox="0 0 24 24"><path d="M5 12.5 10 17 19 7" pathLength="1"/></svg></span><div><strong>Plano de ação com responsáveis e prazos</strong></div></div>
+            <div class="task a" data-t="700" data-done="2900"><span class="box"><svg viewBox="0 0 24 24"><path d="M5 12.5 10 17 19 7" pathLength="1"/></svg></span><div><strong>Escuta estruturada dos trabalhadores</strong></div></div>
+            <div class="task a" data-t="900" data-done="3700"><span class="box"><svg viewBox="0 0 24 24"><path d="M5 12.5 10 17 19 7" pathLength="1"/></svg></span><div><strong>Acompanhamento contínuo dos resultados</strong></div></div>
+            <div class="ok a" data-t="4300"><svg viewBox="0 0 24 24"><path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.4 7.5 9.5 4.3-1.1 7.5-4.9 7.5-9.5V6z"/><path d="m8.8 12.2 2.3 2.3 4.3-4.6"/></svg>Em dia com a NR-1</div>
+          </div>
+        </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Como funciona -->
+  <section class="how" id="como-funciona">
+    <div class="wrap">
+      <div class="how-top">
+      <div class="how-intro">
+      <p class="eyebrow">Gestão completa 360</p>
+      <h2>Como a Psy360 funciona</h2>
+      <p class="how-lead">Podemos cuidar de todo o ciclo da gestão dos riscos psicossociais ou apenas das etapas ainda não atendidas, sempre lado a lado com o RH e a equipe de SST.</p>
+      </div>
+      <div class="cycle" aria-label="Ciclo Psy360: Avalia, Escuta e Cuida">
+        <svg viewBox="0 0 360 360" role="img" aria-hidden="true">
+          <circle class="cy-ring" cx="180" cy="180" r="120"/>
+          <circle class="cy-prog" cx="180" cy="180" r="120" pathLength="100" transform="rotate(-90 180 180)"/>
+          <g class="cy-chev"><path d="M-5-6 3 0-5 6" transform="translate(283.9 120) rotate(60)"/><path d="M-5-6 3 0-5 6" transform="translate(180 300) rotate(180)"/><path d="M-5-6 3 0-5 6" transform="translate(76.1 120) rotate(300)"/></g>
+          <g class="cy-runner"><circle cx="180" cy="60" r="7"/></g>
+          <g class="cy-node n1"><circle cx="180" cy="60" r="40"/><text x="180" y="65">Avalia</text></g>
+          <g class="cy-node n2"><circle cx="283.9" cy="240" r="40"/><text x="283.9" y="245">Escuta</text></g>
+          <g class="cy-node n3"><circle cx="76.1" cy="240" r="40"/><text x="76.1" y="245">Cuida</text></g>
+          <circle class="cy-core" cx="180" cy="180" r="62"/>
+          <svg x="140" y="145" width="80" height="74" viewBox="838 427.8 244 224.4"><path class="la" d="M 927.55 438.49 C 929.79 442.13 930.91 446.35 930.91 451.14 C 930.91 455.03 930.20 458.71 928.80 462.19 C 927.39 465.58 925.45 468.26 922.96 470.25 C 920.32 472.32 917.30 473.93 913.91 475.08 C 910.52 476.16 906.55 476.70 902.00 476.70 C 898.61 476.70 894.60 476.33 889.97 475.58 C 900.39 476.08 908.00 474.22 912.79 470.00 C 917.67 465.70 920.11 459.54 920.11 451.52 C 920.11 443.00 917.88 437.08 913.41 433.78 C 909.03 430.39 902.87 428.78 894.93 428.94 C 892.62 428.94 890.22 429.02 887.74 429.19 L 887.74 504.48 C 887.74 508.87 889.02 511.76 891.58 513.17 C 894.14 514.49 896.54 515.15 898.78 515.15 L 865.04 515.15 C 867.27 515.15 869.67 514.49 872.23 513.17 C 874.80 511.76 876.08 508.87 876.08 504.48 L 876.08 437.50 C 876.08 433.69 874.83 431.21 872.35 430.06 C 869.96 428.90 867.68 428.32 865.53 428.32 C 869.09 428.32 874.17 428.24 880.79 428.07 C 888.89 427.91 894.23 427.82 896.79 427.82 C 905.06 427.82 911.59 428.53 916.39 429.93 C 921.27 431.34 924.99 434.19 927.55 438.49 Z M 927.55 438.49 "/><path class="la" d="M 1052.33 453.48 C 1049.44 454.30 1047.00 455.88 1045.01 458.23 C 1043.75 459.68 1042.44 461.89 1041.08 464.88 L 1020.06 516.55 L 1011.65 537.03 C 1010.65 539.47 1009.52 541.15 1008.26 542.05 C 1007.08 543.05 1005.68 543.54 1004.05 543.54 C 1002.33 543.54 1000.93 543.05 999.85 542.05 C 998.76 541.06 998.22 539.83 998.22 538.39 C 998.22 537.12 998.62 535.99 999.44 535.00 C 1000.34 534.00 1001.61 533.51 1003.24 533.51 C 1004.14 533.51 1005.09 533.96 1006.08 534.86 C 1007.08 535.76 1007.80 536.22 1008.26 536.22 C 1009.16 536.31 1009.93 535.99 1010.56 535.27 C 1011.28 534.64 1012.01 533.55 1012.73 532.01 L 1019.51 515.74 L 995.10 460.26 C 993.92 458.00 992.43 456.33 990.62 455.25 C 988.91 454.16 987.19 453.57 985.47 453.48 L 1009.07 453.48 C 1007.62 453.66 1006.36 454.16 1005.27 454.98 C 1004.28 455.70 1003.78 456.74 1003.78 458.10 C 1003.78 458.73 1003.92 459.45 1004.19 460.26 L 1019.24 495.39 C 1019.96 497.02 1020.64 498.20 1021.28 498.92 C 1021.91 499.64 1022.68 500.01 1023.58 500.01 C 1024.40 500.01 1025.07 499.64 1025.62 498.92 C 1026.16 498.10 1026.66 497.20 1027.11 496.21 C 1027.65 495.12 1028.06 494.31 1028.33 493.76 L 1039.58 465.83 L 1040.13 464.20 C 1040.67 462.84 1040.94 461.58 1040.94 460.40 C 1040.94 456.60 1038.19 454.30 1032.67 453.48 Z M 1052.33 453.48 "/><path class="la" d="M 979.53 468.81 C 977.09 463.93 973.83 460.04 969.76 457.15 C 965.69 454.25 961.40 452.80 956.88 452.80 C 953.08 452.80 950.05 453.80 947.79 455.79 C 945.53 457.78 944.40 460.58 944.40 464.20 C 944.40 466.91 945.58 469.49 947.92 471.93 C 950.37 474.37 954.71 476.32 960.95 477.76 C 969.35 479.66 975.19 482.10 978.44 485.08 C 981.70 488.07 983.33 491.96 983.33 496.75 C 983.33 500.10 982.47 503.26 980.75 506.25 C 979.12 509.14 976.59 511.49 973.16 513.30 C 969.81 515.10 965.74 516.01 960.95 516.01 C 955.43 516.01 950.96 515.38 947.52 514.11 C 944.08 512.85 941.60 511.76 940.06 510.85 C 938.61 509.86 937.71 509.27 937.35 509.09 L 936.94 492.14 C 938.03 494.76 939.61 497.70 941.69 500.96 C 943.77 504.21 946.44 506.88 949.69 508.96 C 951.86 510.41 954.30 511.53 957.01 512.35 C 959.82 513.16 962.48 513.57 965.01 513.57 C 968.54 513.57 971.44 512.80 973.70 511.26 C 976.05 509.73 977.41 507.42 977.76 504.35 C 977.85 503.89 977.90 503.21 977.90 502.31 C 977.90 498.78 976.41 495.71 973.42 493.09 C 970.53 490.37 965.56 488.21 958.51 486.58 C 951.27 484.77 946.21 482.51 943.32 479.80 C 940.51 476.99 939.07 473.47 938.98 469.22 C 938.98 466.05 939.79 463.11 941.42 460.40 C 943.14 457.60 945.62 455.38 948.88 453.75 C 952.22 452.04 956.25 451.18 960.95 451.18 C 965.83 451.18 969.76 451.85 972.75 453.21 C 975.82 454.48 978.08 455.75 979.53 457.01 Z M 979.53 468.81 "/><path class="la" d="M 886.21 555.82 L 1033.78 555.82 C 1060.39 555.82 1081.96 577.39 1081.96 604 C 1081.96 630.60 1060.39 652.17 1033.78 652.17 L 886.21 652.17 C 859.60 652.17 838.04 630.60 838.04 604 C 838.04 577.39 859.60 555.82 886.21 555.82 Z M 886.21 555.82 "/><path class="lb" d="M 1000.71 604.17 C 1000.71 612.26 1002.27 618.61 1005.41 623.22 C 1008.59 627.76 1012.96 630.04 1018.51 630.04 C 1024.12 630.04 1028.49 627.76 1031.62 623.22 C 1034.81 618.61 1036.41 612.26 1036.41 604.17 C 1036.41 596.03 1034.81 589.68 1031.62 585.13 C 1028.49 580.52 1024.12 578.22 1018.51 578.22 C 1012.90 578.22 1008.53 580.52 1005.41 585.13 C 1002.27 589.68 1000.71 596.03 1000.71 604.17 Z M 993.45 604.17 C 993.45 597.44 994.42 591.66 996.37 586.81 C 998.38 581.97 1001.27 578.28 1005.05 575.74 C 1008.83 573.14 1013.32 571.84 1018.51 571.84 C 1023.71 571.84 1028.20 573.14 1031.98 575.74 C 1035.76 578.28 1038.62 581.97 1040.57 586.81 C 1042.58 591.66 1043.58 597.44 1043.58 604.17 C 1043.58 610.91 1042.58 616.69 1040.57 621.53 C 1038.62 626.38 1035.76 630.07 1031.98 632.60 C 1028.20 635.15 1023.71 636.42 1018.51 636.42 C 1013.32 636.42 1008.83 635.15 1005.05 632.60 C 1001.27 630.07 998.38 626.38 996.37 621.53 C 994.42 616.69 993.45 610.91 993.45 604.17 Z M 993.45 604.17 "/><path class="lb" d="M 986.40 612.32 C 986.40 617.22 985.36 621.50 983.30 625.17 C 981.23 628.77 978.31 631.54 974.53 633.49 C 970.81 635.44 966.47 636.41 961.51 636.41 C 956.55 636.41 952.17 635.38 948.40 633.32 C 944.62 631.19 941.69 628.24 939.63 624.46 C 937.56 620.62 936.53 616.22 936.53 611.26 C 936.53 603.41 938.00 596.58 940.96 590.80 C 943.91 585.01 948.13 580.58 953.62 577.51 C 959.17 574.38 965.67 572.82 973.11 572.82 L 973.11 578.22 C 966.85 578.22 961.39 579.76 956.72 582.83 C 952.12 585.90 948.66 590.06 946.36 595.32 C 950.55 591.30 956.16 589.29 963.19 589.29 C 967.80 589.29 971.84 590.30 975.32 592.30 C 978.87 594.25 981.58 597.00 983.47 600.54 C 985.42 604.03 986.40 607.95 986.40 612.32 Z M 944.06 611.88 C 944.06 617.31 945.65 621.68 948.84 624.99 C 952.09 628.24 956.34 629.86 961.60 629.86 C 967.03 629.86 971.37 628.32 974.62 625.25 C 977.92 622.12 979.58 617.87 979.58 612.50 C 979.58 609.13 978.84 606.12 977.36 603.46 C 975.89 600.75 973.79 598.62 971.07 597.09 C 968.35 595.49 965.26 594.69 961.77 594.69 C 958.29 594.69 955.19 595.46 952.47 597.00 C 949.82 598.48 947.75 600.54 946.27 603.20 C 944.80 605.80 944.06 608.69 944.06 611.88 Z M 944.06 611.88 "/><path class="lb" d="M 904.26 636.41 C 896.76 636.41 890.74 634.58 886.19 630.92 C 881.65 627.20 879.05 622.07 878.40 615.51 L 885.40 615.51 C 886.05 620.17 888.08 623.81 891.51 626.41 C 895 628.94 899.48 630.21 904.98 630.21 C 910.35 630.21 914.54 628.94 917.55 626.41 C 920.62 623.87 922.16 620.32 922.16 615.78 C 922.16 612.12 920.50 609.28 917.20 607.27 C 913.89 605.21 909.28 604.17 903.38 604.17 L 892.48 604.17 L 892.48 598.59 L 903.47 598.59 C 908.37 598.59 912.21 597.62 914.98 595.67 C 917.76 593.72 919.15 591.03 919.15 587.61 C 919.15 584.30 917.85 581.73 915.25 579.91 C 912.71 578.01 909.17 577.07 904.62 577.07 C 899.54 577.07 895.41 578.34 892.22 580.88 C 889.09 583.36 887.20 586.84 886.55 591.33 L 880.08 591.33 C 880.67 585.13 883.12 580.29 887.44 576.80 C 891.81 573.32 897.56 571.58 904.71 571.58 C 911.50 571.58 916.78 572.96 920.56 575.74 C 924.40 578.46 926.32 582.26 926.32 587.17 C 926.32 591.07 925.23 594.22 923.04 596.64 C 920.92 599.01 917.96 600.48 914.19 601.07 C 918.97 601.60 922.69 603.26 925.35 606.03 C 928.06 608.75 929.42 612.35 929.42 616.84 C 929.42 622.98 927.21 627.79 922.78 631.28 C 918.35 634.70 912.18 636.41 904.26 636.41 Z M 904.26 636.41 "/></svg>
+        </svg>
+      </div>
+      </div>
+
+      <div class="rows stack">
+        <!-- 1. Avalia -->
+        <div class="row">
+          <div>
+            <span class="sp-num"><b>01</b> / 03 · Subproduto</span><div class="rh"><span class="dot" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7"/><path d="M15.6 15.6 21 21"/><path d="M7.5 12.5v-1.5M10.5 12.5V8M13.5 12.5v-3"/></svg></span><h3>Psy Avalia</h3></div>
+            <p>Mapeamento dos riscos psicossociais com entrega de inventário de riscos e plano de ação para o PGR, contendo áreas afetadas, prioridades, o que fazer e quem faz. Inclui relatório com <strong class="hl">previsão de afastamentos por setor e seu impacto financeiro</strong>.</p>
+          </div>
+          <div>
+            <div class="ui demo" aria-label="Exemplo de mapa de riscos psicossociais">
+              <div class="ui-top"><b>Mapa de riscos</b><span>Visão da empresa</span></div>
+              <div class="ui-body">
+                <div class="risk hi a" data-t="300" style="--w:78%"><span>Carga e ritmo de trabalho</span><b class="tr up">▲ melhorando</b><small>Alto</small><em><i></i></em></div>
+                <div class="risk md a" data-t="700" style="--w:55%"><span>Relação com a liderança</span><b class="tr at">▼ atenção</b><small>Médio</small><em><i></i></em></div>
+                <div class="risk lo a" data-t="1100" style="--w:24%"><span>Autonomia</span><b class="tr up">▲ melhorando</b><small>Baixo</small><em><i></i></em></div>
+                <div class="pred a" data-t="1700">
+                  <div class="pred-h"><span>Previsão · 6 meses</span><span>Risco de afastamento</span><span>Custo/mês</span></div>
+                  <div class="pred-r"><span>Atendimento</span><b class="hi">18%</b><b class="hi">R$ 21 mil</b></div>
+                  <div class="pred-r"><span>Comercial</span><b class="md">7%</b><b class="md">R$ 11 mil</b></div>
+                  <div class="pred-r"><span>Operações</span><b class="lo">5%</b><b class="lo">R$ 6 mil</b></div>
+                </div>
+                <div class="ui-foot a" data-t="2500"><span class="dir">Direção: <b>▲ melhorando há 3 meses</b></span><div class="imp"><span class="imp-k">Impacto estimado em afastamentos</span><div class="imp-v"><b>R$ 38 mil<small>/mês</small></b><i>▼ 12% vs. mês anterior</i></div></div></div>
+              </div>
+            </div>
+            <p class="ex">Exemplo ilustrativo</p>
+          </div>
+        </div>
+
+        <!-- 2. Escuta -->
+        <div class="row">
+          <div>
+            <span class="sp-num"><b>02</b> / 03 · Subproduto</span><div class="rh"><span class="dot" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H10l-6 4.5z"/><path d="M8 9.2h8M8 12.3h5"/></svg></span><h3>Psy Escuta</h3></div>
+            <p>Um espaço estruturado para relatar situações de trabalho, sugestões e preocupações, ativo o ano todo, não só no período do mapeamento.</p>
+          </div>
+          <div>
+            <div class="ui demo" aria-label="Exemplo de conversa anônima no canal de escuta">
+              <div class="ui-top"><b>Psy Escuta</b><span>Conversa anônima</span></div>
+              <div class="ui-body">
+                <div class="msg bot a" data-t="200">Olá! Este é um espaço seguro e anônimo. O que você gostaria de compartilhar?</div>
+                <div class="msg me a" data-t="1400">As metas aumentaram muito e estamos fazendo hora extra quase todo dia.</div>
+                <div class="typing" data-t="2300" data-out="3500"><i></i><i></i><i></i></div>
+                <div class="msg bot a" data-t="3500">Obrigado por contar. Há quanto tempo isso vem acontecendo?</div>
+                <div class="msg me a" data-t="4600">Umas três semanas.</div>
+                <div class="chip a" data-t="5600"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Relato registrado e encaminhado à equipe técnica</div>
+              </div>
+            </div>
+            <p class="ex">Exemplo ilustrativo</p>
+            <a class="btn solid esc-btn" href="/escuta/" target="_blank" rel="noopener">Conhecer <span class="arr" aria-hidden="true">→</span></a>
+          </div>
+        </div>
+
+        <!-- 3. Orienta -->
+        <div class="row">
+          <div>
+            <span class="sp-num"><b>03</b> / 03 · Subproduto</span><div class="rh"><span class="dot" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15.8 8.2 13.6 13.6 8.2 15.8 10.4 10.4z"/></svg></span><h3>Psy Cuida</h3></div>
+            <p>O plano de ação integrado ao PGR fica disponível on-line, em um resumo de uma página, como no exemplo. Cada gestor vê as medidas sob sua responsabilidade, marca o que foi concluído e recebe alertas.</p>
+          </div>
+          <div>
+            <div class="ui demo" aria-label="Exemplo de plano de ação preventivo">
+              <div class="ui-top"><b>Plano de ação</b><span>Resumo em 1 página</span></div>
+              <div class="ui-body">
+                <div class="task a" data-t="300" data-done="1800"><span class="box"><svg viewBox="0 0 24 24"><path d="M5 12.5 10 17 19 7" pathLength="1"/></svg></span><div><strong>Redistribuir metas do trimestre</strong><span>Área: Atendimento<br>Quem: Gestão de operações · até 30/11</span></div><em class="pri hi">Alta</em></div>
+                <div class="task a" data-t="600" data-done="2800"><span class="box"><svg viewBox="0 0 24 24"><path d="M5 12.5 10 17 19 7" pathLength="1"/></svg></span><div><strong>Revisar escala e banco de horas</strong><span>Área: Atendimento<br>Quem: RH · até 05/12</span></div><em class="pri hi">Alta</em></div>
+                <div class="task a" data-t="900"><span class="box"><svg viewBox="0 0 24 24"><path d="M5 12.5 10 17 19 7" pathLength="1"/></svg></span><div><strong>Conversa com as lideranças</strong><span>Área: Lideranças<br>Quem: Psy360 · até 12/12</span></div><em class="pri md">Média</em></div>
+                <div class="ui-foot a" data-t="1200" style="flex-direction:column;gap:8px"><span><b class="count">0 de 3</b> medidas concluídas</span><div class="prog"><i></i></div><span class="eff">Carga de trabalho: <b>▼ desde o início do plano</b></span></div>
+              </div>
+            </div>
+            <p class="ex">Exemplo ilustrativo</p>
+          </div>
+        </div>
+      </div>
+      <div class="more-wrap" id="servicos">
+        <div class="more">
+          <div class="more-h">
+            <div><p class="eyebrow">Nossos serviços</p><h2 id="more-t">Também no Psy Cuida</h2><p>Campanhas, capacitações e acompanhamento técnico. Cada serviço pode ser contratado de forma independente.</p></div>
+            <div class="sc-nav"><button type="button" class="sc-prev" aria-label="Anterior">←</button><button type="button" class="sc-next" aria-label="Próximo">→</button></div>
+          </div>
+          <div class="sc" role="list" aria-labelledby="more-t">
+            <article class="svc"><span class="svc-k">Capacitação · 2 horas</span><h5>Psy Liderança</h5><p class="sub">Aprender e praticar</p><p>Riscos psicossociais, NR-1, papel da liderança e prevenção no trabalho digital.</p><div class="svc-l"><b>Inclui</b><ul><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 10 17 19 7"/></svg><span>Como agir diante de relatos sensíveis</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 10 17 19 7"/></svg><span>Simulador de situações difíceis para gestores</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 10 17 19 7"/></svg><span>Autoavaliação das práticas de liderança</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 10 17 19 7"/></svg><span>Caixinha de dúvidas por 30 dias após o curso</span></li></ul></div><span class="svc-f">Contratação independente</span></article>
+            <article class="svc"><span class="svc-k">Acompanhamento técnico</span><h5>Acompanhamento técnico especializado</h5><p class="sub">Um especialista revisando com você</p><p>Todo mês, a leitura de um especialista sobre os indicadores, além do painel.</p><div class="svc-l"><b>Inclui</b><ul><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 10 17 19 7"/></svg><span>Reunião mensal com especialista</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 10 17 19 7"/></svg><span>Revisão de indicadores e tendências</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 10 17 19 7"/></svg><span>Recomendações preventivas</span></li><li class="no"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 12h10"/></svg><span>Não inclui investigação individual nem AET</span></li></ul></div><span class="svc-f">Contratação independente</span></article>
+            <article class="svc"><span class="svc-k">Campanha</span><h5>Saúde mental no trabalho</h5><p>Bem-estar, sofrimento emocional e onde buscar ajuda. Educação e prevenção, sem diagnóstico nem psicoterapia.</p><div class="svc-l"><b>Na prática</b><p>Sinais de alerta, apoio entre colegas e caminhos para atendimento humano.</p></div><span class="svc-f">Contratação independente</span></article>
+            <article class="svc"><span class="svc-k">Campanha</span><h5>Prevenção do assédio</h5><p>Como reconhecer violência e assédio, condutas respeitosas e os canais institucionais certos.</p><div class="svc-l"><b>Na prática</b><p>Situações simuladas, limites profissionais e uso do canal formal.</p></div><span class="svc-f">Contratação independente</span></article>
+            <article class="svc"><span class="svc-k">Campanha</span><h5>Desconexão digital</h5><p>Hiperconectividade, mensagens fora da jornada e limites no trabalho remoto e híbrido.</p><div class="svc-l"><b>Na prática</b><p>Combinados de equipe sobre reuniões e tempo de resposta.</p></div><span class="svc-f">Contratação independente</span></article>
+            <article class="svc"><span class="svc-k">Campanha</span><h5>Comunicação e relações de trabalho</h5><p>Colaboração, comunicação respeitosa, prevenção de conflitos e pertencimento em equipes distribuídas.</p><div class="svc-l"><b>Na prática</b><p>Feedback, acordos de comunicação e menos ruído entre áreas.</p></div><span class="svc-f">Contratação independente</span></article>
+            <article class="svc"><span class="svc-k">Campanha</span><h5>Campanhas customizadas</h5><p>Ações sazonais, como setembro amarelo e janeiro branco, ou sob medida para a empresa.</p><span class="svc-f">Contratação independente</span></article>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- Diferencial -->
+  <section class="start diff" id="diferencial">
+    <div class="wrap">
+      <p class="eyebrow">O diferencial da Psy360</p>
+      <h2>IA responsável e supervisão humana</h2>
+      <p class="diff-lead lb">A Psy360 é uma empresa do Grupo <strong>Little Box</strong>, especializado em IA responsável, e é liderada por sócios com <strong>15 anos de experiência em riscos psicossociais</strong>, atendendo empresas de diferentes portes e segmentos.</p>
+      <div class="rt">
+        <img class="rt-ph" src="data:image/jpeg;base64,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" alt="Sibele Faller" width="120" height="120">
+        <div>
+          <span class="rt-k">Responsável técnica</span>
+          <p class="rt-n">Sibele Faller</p>
+          <p class="rt-r">CEO da Psy360</p>
+          <p class="rt-cv">Psicóloga, especialista em psicoterapia, mestre e doutora em Psiquiatria. Há 15 anos atua na interseção entre saúde, tecnologia e organizações. Foi cofundadora de uma empresa pioneira em tecnologia para saúde, com soluções adotadas por algumas das maiores organizações brasileiras.</p>
+        </div>
+      </div>
+      <a class="btn ghost lb-btn" href="https://littlebox.ai" target="_blank" rel="noopener">Conheça a Little Box <span class="arr" aria-hidden="true">→</span></a>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot"><div class="wrap foot-in"><div class="foot-brand"><a class="foot-logo" href="#inicio" aria-label="Psy360 — voltar ao início"><svg class="logo-svg foot-svg" viewBox="739 482 442 116" aria-hidden="true"><path class="la" d="M 801.51 492.66 C 803.75 496.30 804.86 500.52 804.86 505.32 C 804.86 509.20 804.16 512.88 802.75 516.35 C 801.35 519.75 799.41 522.43 796.92 524.42 C 794.28 526.49 791.26 528.10 787.87 529.26 C 784.48 530.33 780.51 530.87 775.96 530.87 C 772.57 530.87 768.56 530.5 763.93 529.75 C 774.35 530.25 781.96 528.39 786.75 524.17 C 791.63 519.87 794.07 513.71 794.07 505.69 C 794.07 497.17 791.84 491.26 787.37 487.95 C 782.99 484.56 776.83 482.94 768.89 483.11 C 766.57 483.11 764.17 483.19 761.69 483.36 L 761.69 558.66 C 761.69 563.04 762.98 565.93 765.54 567.34 C 768.10 568.66 770.50 569.32 772.74 569.32 L 739 569.32 C 741.23 569.32 743.63 568.66 746.19 567.34 C 748.75 565.93 750.03 563.04 750.03 558.66 L 750.03 491.67 C 750.03 487.87 748.80 485.39 746.32 484.23 C 743.92 483.07 741.64 482.49 739.49 482.49 C 743.05 482.49 748.13 482.41 754.75 482.25 C 762.85 482.08 768.19 482 770.75 482 C 779.02 482 785.55 482.70 790.35 484.10 C 795.23 485.51 798.95 488.36 801.51 492.66 Z M 801.51 492.66 "/><path class="la" d="M 926.30 507.66 C 923.40 508.47 920.96 510.05 918.97 512.40 C 917.71 513.85 916.39 516.06 915.04 519.05 L 894.01 570.72 L 885.60 591.20 C 884.61 593.64 883.48 595.32 882.21 596.22 C 881.04 597.22 879.64 597.71 878.01 597.71 C 876.29 597.71 874.89 597.22 873.80 596.22 C 872.72 595.23 872.18 594.01 872.18 592.56 C 872.18 591.29 872.58 590.16 873.40 589.17 C 874.30 588.17 875.57 587.67 877.20 587.67 C 878.10 587.67 879.05 588.13 880.05 589.03 C 881.04 589.94 881.76 590.39 882.21 590.39 C 883.12 590.48 883.89 590.16 884.52 589.44 C 885.25 588.81 885.97 587.72 886.69 586.19 L 893.47 569.91 L 869.06 514.44 C 867.88 512.17 866.39 510.50 864.58 509.42 C 862.87 508.33 861.15 507.75 859.43 507.66 L 883.03 507.66 C 881.58 507.83 880.32 508.33 879.23 509.15 C 878.24 509.87 877.74 510.91 877.74 512.26 C 877.74 512.90 877.87 513.62 878.15 514.44 L 893.20 549.57 C 893.92 551.19 894.60 552.37 895.24 553.09 C 895.87 553.82 896.64 554.17 897.54 554.17 C 898.35 554.17 899.03 553.82 899.58 553.09 C 900.12 552.28 900.62 551.37 901.07 550.38 C 901.61 549.29 902.02 548.48 902.29 547.94 L 913.55 520 L 914.09 518.37 C 914.63 517.01 914.90 515.75 914.90 514.57 C 914.90 510.77 912.14 508.47 906.63 507.66 Z M 926.30 507.66 "/><path class="la" d="M 853.49 522.98 C 851.05 518.10 847.79 514.21 843.72 511.32 C 839.65 508.42 835.36 506.98 830.84 506.98 C 827.04 506.98 824.01 507.97 821.75 509.96 C 819.49 511.95 818.36 514.75 818.36 518.37 C 818.36 521.08 819.53 523.66 821.89 526.10 C 824.33 528.54 828.67 530.49 834.91 531.93 C 843.32 533.83 849.15 536.27 852.40 539.26 C 855.66 542.24 857.28 546.13 857.28 550.92 C 857.28 554.26 856.42 557.43 854.71 560.41 C 853.08 563.31 850.55 565.66 847.11 567.47 C 843.77 569.28 839.70 570.18 834.91 570.18 C 829.39 570.18 824.91 569.55 821.48 568.28 C 818.04 567.01 815.56 565.93 814.02 565.03 C 812.57 564.03 811.67 563.44 811.31 563.26 L 810.90 546.31 C 811.98 548.93 813.57 551.87 815.65 555.12 C 817.73 558.38 820.39 561.05 823.65 563.13 C 825.82 564.57 828.26 565.71 830.97 566.52 C 833.78 567.33 836.44 567.74 838.98 567.74 C 842.50 567.74 845.39 566.97 847.66 565.43 C 850.01 563.90 851.36 561.59 851.73 558.51 C 851.82 558.07 851.86 557.39 851.86 556.48 C 851.86 552.96 850.37 549.88 847.39 547.26 C 844.49 544.55 839.52 542.37 832.46 540.75 C 825.23 538.94 820.17 536.68 817.27 533.97 C 814.47 531.16 813.02 527.64 812.93 523.39 C 812.93 520.22 813.75 517.28 815.37 514.57 C 817.09 511.77 819.58 509.55 822.83 507.92 C 826.18 506.21 830.21 505.35 834.91 505.35 C 839.79 505.35 843.72 506.03 846.71 507.38 C 849.78 508.65 852.04 509.91 853.49 511.18 Z M 853.49 522.98 "/><path class="la" d="M 985.00 488.73 L 1132.58 488.73 C 1159.18 488.73 1180.75 510.30 1180.75 536.91 C 1180.75 563.51 1159.18 585.08 1132.58 585.08 L 985.00 585.08 C 958.40 585.08 936.83 563.51 936.83 536.91 C 936.83 510.30 958.40 488.73 985.00 488.73 Z M 985.00 488.73 "/><path class="lb" d="M 1099.51 537.08 C 1099.51 545.17 1101.07 551.52 1104.20 556.13 C 1107.39 560.67 1111.76 562.95 1117.31 562.95 C 1122.92 562.95 1127.29 560.67 1130.42 556.13 C 1133.61 551.52 1135.20 545.17 1135.20 537.08 C 1135.20 528.93 1133.61 522.58 1130.42 518.04 C 1127.29 513.43 1122.92 511.13 1117.31 511.13 C 1111.70 511.13 1107.33 513.43 1104.20 518.04 C 1101.07 522.58 1099.51 528.93 1099.51 537.08 Z M 1092.25 537.08 C 1092.25 530.35 1093.22 524.57 1095.17 519.72 C 1097.17 514.88 1100.07 511.19 1103.85 508.65 C 1107.62 506.05 1112.11 504.75 1117.31 504.75 C 1122.51 504.75 1127 506.05 1130.77 508.65 C 1134.55 511.19 1137.42 514.88 1139.37 519.72 C 1141.37 524.57 1142.38 530.35 1142.38 537.08 C 1142.38 543.82 1141.37 549.60 1139.37 554.44 C 1137.42 559.28 1134.55 562.98 1130.77 565.51 C 1127 568.05 1122.51 569.32 1117.31 569.32 C 1112.11 569.32 1107.62 568.05 1103.85 565.51 C 1100.07 562.98 1097.17 559.28 1095.17 554.44 C 1093.22 549.60 1092.25 543.82 1092.25 537.08 Z M 1092.25 537.08 "/><path class="lb" d="M 1085.19 545.23 C 1085.19 550.13 1084.16 554.41 1082.09 558.07 C 1080.03 561.68 1077.10 564.45 1073.32 566.40 C 1069.60 568.35 1065.26 569.32 1060.30 569.32 C 1055.34 569.32 1050.97 568.29 1047.19 566.23 C 1043.42 564.10 1040.49 561.15 1038.42 557.37 C 1036.36 553.53 1035.32 549.13 1035.32 544.17 C 1035.32 536.32 1036.80 529.5 1039.75 523.71 C 1042.71 517.92 1046.93 513.49 1052.42 510.42 C 1057.97 507.29 1064.47 505.73 1071.91 505.73 L 1071.91 511.13 C 1065.65 511.13 1060.19 512.67 1055.52 515.74 C 1050.91 518.81 1047.46 522.97 1045.16 528.23 C 1049.35 524.21 1054.96 522.20 1061.99 522.20 C 1066.59 522.20 1070.64 523.21 1074.12 525.21 C 1077.66 527.16 1080.38 529.91 1082.27 533.45 C 1084.22 536.94 1085.19 540.86 1085.19 545.23 Z M 1042.85 544.79 C 1042.85 550.22 1044.45 554.59 1047.64 557.90 C 1050.89 561.15 1055.14 562.77 1060.39 562.77 C 1065.82 562.77 1070.16 561.23 1073.41 558.16 C 1076.72 555.03 1078.37 550.78 1078.37 545.41 C 1078.37 542.04 1077.64 539.03 1076.16 536.37 C 1074.68 533.66 1072.58 531.53 1069.87 530 C 1067.15 528.40 1064.05 527.60 1060.57 527.60 C 1057.08 527.60 1053.98 528.37 1051.27 529.91 C 1048.61 531.39 1046.55 533.45 1045.07 536.11 C 1043.59 538.71 1042.85 541.60 1042.85 544.79 Z M 1042.85 544.79 "/><path class="lb" d="M 1003.06 569.32 C 995.56 569.32 989.54 567.5 984.99 563.83 C 980.44 560.11 977.85 554.98 977.20 548.42 L 984.19 548.42 C 984.85 553.08 986.88 556.72 990.31 559.32 C 993.79 561.85 998.28 563.12 1003.77 563.12 C 1009.14 563.12 1013.34 561.85 1016.35 559.32 C 1019.42 556.78 1020.96 553.23 1020.96 548.69 C 1020.96 545.03 1019.30 542.19 1016 540.18 C 1012.69 538.12 1008.08 537.08 1002.17 537.08 L 991.28 537.08 L 991.28 531.50 L 1002.26 531.50 C 1007.17 531.50 1011.00 530.53 1013.78 528.58 C 1016.55 526.63 1017.94 523.94 1017.94 520.52 C 1017.94 517.21 1016.64 514.64 1014.05 512.81 C 1011.51 510.92 1007.96 509.98 1003.42 509.98 C 998.34 509.98 994.21 511.25 991.01 513.79 C 987.89 516.27 986 519.75 985.35 524.24 L 978.88 524.24 C 979.47 518.04 981.92 513.20 986.23 509.71 C 990.60 506.23 996.36 504.49 1003.51 504.49 C 1010.30 504.49 1015.58 505.87 1019.36 508.65 C 1023.20 511.37 1025.12 515.17 1025.12 520.08 C 1025.12 523.97 1024.03 527.13 1021.84 529.55 C 1019.71 531.92 1016.76 533.39 1012.98 533.98 C 1017.76 534.51 1021.49 536.17 1024.14 538.94 C 1026.86 541.66 1028.22 545.26 1028.22 549.75 C 1028.22 555.89 1026.00 560.70 1021.57 564.19 C 1017.15 567.61 1010.98 569.32 1003.06 569.32 Z M 1003.06 569.32 "/></svg></a><span>Psy360 · uma empresa do Grupo Little Box</span></div><a class="lbx" href="https://littlebox.ai" target="_blank" rel="noopener"><svg class="lbx-logo" role="img" aria-label="Little Box" viewBox="0 0 286 119" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M98.5645 22.9289L63.2318 2.4966C62.9466 2.32891 62.6552 2.17365 62.3638 2.0246C60.3117 0.981249 58.0798 0.335364 55.792 0.105577V0H52.0721V0.105577C49.4558 0.372626 46.9139 1.17377 44.6324 2.4966L9.2997 22.9289C3.56489 26.2515 0 32.4309 0 39.0637V79.9346C0 81.1767 0.123996 82.4063 0.365788 83.6049C0.526983 84.3999 0.737777 85.1886 0.998168 85.9525C1.12836 86.3375 1.27096 86.7102 1.42595 87.0828C2.97591 90.8028 5.71002 94.0012 9.2935 96.0693L44.6262 116.502C46.9077 117.824 49.4496 118.632 52.0659 118.893V118.998H55.7858V118.893C58.4021 118.626 60.9441 117.824 63.2256 116.502L98.5583 96.0693C104.293 92.7529 107.858 86.5673 107.858 79.9346V39.0637C107.858 32.4309 104.293 26.2453 98.5583 22.9289H98.5645ZM52.0721 58.7694V115.154C52.0721 115.154 52.0411 115.154 52.0225 115.154C51.9605 115.148 51.9047 115.135 51.8428 115.129C51.6134 115.098 51.3778 115.061 51.1484 115.017C51.0554 114.999 50.9624 114.98 50.8694 114.961C50.6586 114.918 50.454 114.868 50.2432 114.812C50.1626 114.794 50.082 114.775 50.0014 114.75C49.7224 114.676 49.4434 114.589 49.1644 114.496C49.1272 114.483 49.09 114.465 49.0466 114.452C48.811 114.371 48.5755 114.278 48.3399 114.185C48.2531 114.148 48.1663 114.111 48.0795 114.073C47.8873 113.993 47.6951 113.906 47.5029 113.813C47.4223 113.775 47.3417 113.738 47.2611 113.695C47.0007 113.564 46.7403 113.427 46.4861 113.278L11.1534 92.8461C10.0065 92.1816 8.96491 91.3742 8.05354 90.455C5.77202 88.1572 4.27786 85.1513 3.84388 81.9095C3.75708 81.2636 3.71368 80.6053 3.71368 79.9408V39.0637C3.71368 38.3992 3.75708 37.7408 3.84388 37.095C3.88108 36.8403 3.91828 36.5857 3.96787 36.3373C4.29646 34.5797 4.94124 32.9091 5.84641 31.4C6.01381 32.0024 6.2494 32.58 6.55939 33.1203C7.19797 34.2257 8.12794 35.1697 9.2935 35.8404L44.6262 56.2728C44.9114 56.4405 45.2028 56.5957 45.4941 56.7448C47.5463 57.7881 49.7782 58.434 52.0659 58.6638V58.7694H52.0721ZM55.792 3.84426C55.792 3.84426 55.823 3.84426 55.8416 3.84426C55.9036 3.85047 55.9594 3.86289 56.0214 3.8691C56.2508 3.90016 56.4864 3.93742 56.7158 3.98089C56.8088 3.99952 56.9018 4.01815 56.9948 4.03679C57.2056 4.08026 57.4164 4.12994 57.621 4.18584C57.7016 4.20447 57.7822 4.2231 57.8628 4.24794C58.1418 4.32247 58.4207 4.40941 58.6997 4.50257C58.7369 4.51499 58.7741 4.52741 58.8051 4.53983C59.0469 4.62057 59.2825 4.71372 59.5243 4.80688C59.6111 4.84414 59.6917 4.87519 59.7785 4.91246C59.9769 4.9994 60.1691 5.08635 60.3613 5.17951C60.4419 5.21677 60.5225 5.25403 60.5969 5.29129C60.8573 5.42171 61.1177 5.55834 61.3718 5.70739L96.7045 26.1397C97.8701 26.8105 98.5645 28.0215 98.5645 29.3692C98.5645 29.5368 98.5521 29.7045 98.5335 29.866C98.3847 31.0087 97.7275 32.0086 96.7045 32.5924L61.3718 53.0247C61.1177 53.1738 60.8573 53.3104 60.5907 53.4408C60.5163 53.4781 60.4357 53.5154 60.3551 53.5526C60.1629 53.6458 59.9645 53.7327 59.7661 53.8197C59.6855 53.8569 59.5987 53.888 59.5181 53.9252C59.2763 54.0246 59.0345 54.1116 58.7927 54.1985C58.7617 54.2109 58.7245 54.2234 58.6935 54.2358C58.4145 54.3289 58.1355 54.4159 57.8566 54.4904C57.776 54.509 57.6954 54.5339 57.621 54.5525C57.4102 54.6084 57.1994 54.6581 56.9886 54.7015C56.8956 54.7202 56.8088 54.7388 56.7158 54.7574C56.4864 54.8009 56.2508 54.8382 56.0214 54.8754C55.9594 54.8817 55.9036 54.8941 55.8416 54.9003C55.823 54.9003 55.8106 54.9003 55.792 54.9003V3.84426Z" fill="#D1662A"/>
+<path d="M181.833 22.597C181.226 22.0846 180.262 21.8285 178.954 21.8285C178.253 21.8285 177.596 21.8972 176.988 22.0409C176.381 22.1346 175.912 22.2284 175.58 22.3221V52.065C175.58 53.2335 175.906 54.077 176.563 54.5894C177.22 55.1018 178.203 55.358 179.517 55.358C180.218 55.358 180.851 55.2893 181.414 55.1455C182.021 55.0081 182.49 54.8894 182.822 54.7956V25.1214C182.822 23.903 182.497 23.0657 181.84 22.597H181.833Z" fill="#D1662A"/>
+<path d="M179.16 7.8623C177.94 7.8623 176.913 8.26221 176.068 9.05577C175.223 9.84933 174.804 10.8553 174.804 12.0738C174.804 13.2923 175.223 14.2483 176.068 15.0918C176.913 15.8854 177.94 16.2853 179.16 16.2853C180.475 16.2853 181.526 15.8854 182.321 15.0918C183.116 14.2483 183.517 13.2423 183.517 12.0738C183.517 10.9053 183.116 9.84933 182.321 9.05577C181.526 8.26221 180.469 7.8623 179.16 7.8623Z" fill="#D1662A"/>
+<path d="M233.348 48.8367C232.741 49.1616 231.964 49.4428 231.032 49.6802C230.093 49.9114 229.254 50.0301 228.503 50.0301C226.725 50.0301 225.342 49.6802 224.359 48.9804C223.376 48.2806 222.882 47.0871 222.882 45.4V28.5665H232.014C232.809 28.5665 233.423 28.3353 233.842 27.8667C234.312 27.3543 234.543 26.6045 234.543 25.6234C234.543 25.0611 234.449 24.5237 234.262 24.0113C234.124 23.499 233.955 23.099 233.767 22.8179H222.876V15.8008C222.876 14.6323 222.55 13.7888 221.893 13.2764C221.286 12.764 220.322 12.5078 219.014 12.5078C218.313 12.5078 217.655 12.5765 217.048 12.7203C216.441 12.864 215.997 12.9765 215.715 13.0702V45.8311C215.715 49.4303 216.748 52.0047 218.807 53.5481C220.916 55.0914 223.702 55.86 227.17 55.86C229.655 55.86 231.501 55.4851 232.722 54.7353C233.986 53.9417 234.618 52.9357 234.618 51.7172C234.618 51.1111 234.481 50.5738 234.199 50.1051C233.967 49.5928 233.686 49.1679 233.354 48.8429L233.348 48.8367Z" fill="#D1662A"/>
+<path d="M278.491 23.0173C276.244 21.7551 273.64 21.124 270.692 21.124C268.445 21.124 266.336 21.4989 264.37 22.2488C262.405 22.9986 260.69 24.0983 259.237 25.548C257.785 26.9976 256.64 28.7972 255.795 30.9467C255 33.0524 254.599 35.4831 254.599 38.245C254.599 42.0815 255.35 45.3308 256.846 47.9989C258.342 50.617 260.452 52.604 263.168 53.96C265.885 55.2722 269.046 55.922 272.658 55.922C274.861 55.922 276.826 55.6908 278.56 55.2222C280.338 54.7535 281.746 54.0974 282.779 53.2601C283.812 52.4166 284.325 51.4856 284.325 50.4545C284.325 49.7985 284.137 49.1923 283.762 48.63C283.436 48.0676 282.992 47.624 282.429 47.2991C281.446 47.9989 280.131 48.655 278.491 49.2611C276.851 49.8672 275.049 50.1734 273.083 50.1734C269.803 50.1734 267.156 49.3548 265.14 47.7177C263.544 46.3805 262.467 44.5247 261.904 42.1565L282.497 39.226C283.53 39.0885 284.325 38.7573 284.889 38.245C285.452 37.6826 285.734 36.8203 285.734 35.6518C285.734 32.8462 285.101 30.3468 283.837 28.1474C282.573 25.9479 280.795 24.242 278.498 23.0236L278.491 23.0173ZM261.441 36.9078C261.585 33.7585 262.455 31.2966 264.082 29.5408C265.816 27.6725 267.994 26.7352 270.617 26.7352C273.24 26.7352 275.186 27.485 276.589 28.9784C277.997 30.4281 278.767 32.2526 278.905 34.4521L261.434 36.9078H261.441Z" fill="#D1662A"/>
+<path d="M249.866 49.4607C249.078 48.8546 248.471 48.0672 248.051 47.0925C247.632 46.1177 247.425 44.818 247.425 43.1934V21.8735L247.482 12.1445C247.482 10.9261 247.156 10.0888 246.499 9.62013C245.892 9.10775 244.909 8.85156 243.544 8.85156C242.887 8.85156 242.255 8.9203 241.648 9.06401C241.041 9.20148 240.596 9.3202 240.314 9.41393V44.2369C240.314 47.0237 240.778 49.2045 241.71 50.7853C242.643 52.41 243.757 53.5722 245.059 54.2658C246.317 54.9594 247.5 55.3093 248.621 55.3093C249.973 55.3093 250.968 54.8906 251.619 54.0533C252.226 53.266 252.57 52.2912 252.664 51.129C251.55 50.6166 250.617 50.0605 249.873 49.4544H249.866V49.4607Z" fill="#D1662A"/>
+<path d="M209.38 48.7527C208.773 49.0776 207.997 49.3588 207.064 49.5962C206.125 49.8274 205.287 49.9462 204.536 49.9462C202.758 49.9462 201.375 49.5962 200.392 48.8964C199.409 48.1966 198.915 47.0031 198.915 45.316V28.4825H208.047C208.842 28.4825 209.456 28.2513 209.875 27.7827C210.344 27.2703 210.576 26.5205 210.576 25.5395C210.576 24.9771 210.482 24.4397 210.294 23.9273C210.157 23.415 209.988 23.0151 209.8 22.7339H198.908V15.7168C198.908 14.5483 198.583 13.7048 197.926 13.1924C197.318 12.68 196.355 12.4238 195.046 12.4238C194.345 12.4238 193.688 12.4926 193.081 12.6363C192.474 12.78 192.029 12.8925 191.748 12.9862V45.7472C191.748 49.3463 192.78 51.9207 194.84 53.4641C196.949 55.0075 199.735 55.776 203.202 55.776C205.687 55.776 207.534 55.4011 208.754 54.6513C210.019 53.8577 210.651 52.8517 210.651 51.6333C210.651 51.0272 210.513 50.4898 210.232 50.0211C210 49.5088 209.718 49.0839 209.387 48.7589H209.38V48.7527Z" fill="#D1662A"/>
+<path d="M146.831 11.8096C148.158 11.8096 149.135 12.0693 149.751 12.5889C150.418 13.1085 150.748 13.9644 150.748 15.1494C150.748 24.6352 150.765 31.9595 150.796 43.4121C150.796 45.1231 151.255 46.3576 152.252 47.0674C153.525 47.8022 155.369 48.1085 157.346 48.168C158.691 48.2085 159.921 48.1993 161.472 48.0459C163.864 47.8092 165.963 47.3438 167.049 47.0674C167.995 46.8266 168.783 46.5415 169.399 46.2119V46.2188C169.621 46.4713 170.025 46.9748 170.262 47.4981C170.508 48.0437 170.671 48.6772 170.687 49.1338C170.739 50.6412 170.261 51.9762 168.763 52.8965C167.549 53.6421 165.41 54.2902 163.337 54.5205C161.065 54.7729 157.148 54.8494 155.145 54.7227C151.635 54.5006 148.802 53.9432 146.663 52.3779C144.575 50.8127 143.527 48.2019 143.527 44.5518L143.485 12.3799C143.771 12.2848 144.222 12.1711 144.838 12.0254C145.454 11.8797 146.12 11.8096 146.831 11.8096Z" fill="#D1662A"/>
+<path d="M243.397 75.3242C244.675 75.3242 245.694 75.6094 246.451 76.1787C247.209 76.7483 247.588 77.5079 247.588 78.457C247.588 79.1691 247.422 79.8341 247.091 80.4512C246.807 81.0207 246.286 81.7565 245.528 82.6582C244.061 84.4621 242.545 86.3141 240.982 88.2129C239.843 89.5629 238.714 90.886 237.6 92.1855C239.216 94.2408 241.615 97.182 244.394 100.218C245.698 101.648 247.093 102.875 248.479 103.982C249.87 105.132 251.111 106.073 252.208 106.804V106.801L252.214 106.808C252.212 106.806 252.21 106.805 252.208 106.804C252.219 107.833 251.911 108.745 251.277 109.544C250.646 110.381 249.692 110.902 248.403 111.092C246.75 111.34 244.842 110.537 242.688 108.699C240.489 106.87 237.986 104.092 235.178 100.379C234.379 99.3447 233.568 98.2312 232.745 97.0361C231.469 98.7801 230.166 100.562 228.838 102.384C227.086 104.805 225.358 107.202 223.653 109.575H222.517C221.144 109.575 220.078 109.266 219.32 108.649C218.611 108.032 218.255 107.273 218.255 106.371C218.255 105.802 218.374 105.255 218.61 104.733C218.894 104.211 219.439 103.475 220.244 102.525C221.901 100.342 223.63 98.2057 225.429 96.1172C226.561 94.7723 227.675 93.4269 228.771 92.082C227.068 90.0122 225.433 88.0094 223.866 86.0762C222.02 83.7977 220.149 81.471 218.255 79.0977C218.492 77.9114 218.942 76.9857 219.604 76.3213C220.267 75.6569 221.097 75.3244 222.091 75.3242C223.085 75.3243 223.867 75.5856 224.435 76.1074C225.003 76.582 225.595 77.2236 226.21 78.0303C227.583 79.8814 229.003 81.852 230.471 83.9404C231.37 85.22 232.297 86.4826 233.249 87.7266C234.692 85.879 236.063 84.1182 237.36 82.4453C239.017 80.2617 240.723 77.9114 242.475 75.3955C242.711 75.3482 242.877 75.3243 242.972 75.3242H243.397ZM198.461 74.6982C201.845 74.6982 204.804 75.437 207.334 76.9131V76.9062C209.864 78.3315 211.822 80.3809 213.205 83.0469C214.639 85.6683 215.352 88.8305 215.353 92.4062C215.353 95.9822 214.658 99.1005 213.274 101.767C211.891 104.433 209.935 106.507 207.404 107.983C204.88 109.415 201.896 110.128 198.461 110.128C195.026 110.128 192.049 109.415 189.519 107.983C186.988 106.507 185.032 104.464 183.648 101.843C182.265 99.1767 181.57 96.0335 181.57 92.4131C181.57 88.7926 182.265 85.6742 183.648 83.0527C185.083 80.387 187.059 78.3447 189.589 76.9131C192.164 75.437 195.077 74.6984 198.461 74.6982ZM157.615 64.8125C163.153 64.8125 167.437 65.7831 170.467 67.7236C173.544 69.6644 175.083 72.6464 175.083 76.6699C175.083 78.7527 174.538 80.6225 173.449 82.2793C172.387 83.8949 170.762 85.1709 168.575 86.1113C169.011 86.2621 169.429 86.4275 169.828 86.6104C172.148 87.6044 173.876 88.9781 175.012 90.7295C176.148 92.4808 176.716 94.4687 176.716 96.6934C176.716 101.096 175.106 104.362 171.888 106.492C168.716 108.622 164.171 109.688 158.254 109.688C157.023 109.687 155.745 109.641 154.42 109.546C153.095 109.499 151.769 109.356 150.443 109.119C149.118 108.93 147.864 108.669 146.681 108.338C144.551 107.675 143.485 106.421 143.485 104.575V69.0723C143.485 68.2206 143.698 67.5813 144.124 67.1553C144.597 66.682 145.237 66.3275 146.042 66.0908C147.651 65.6175 149.427 65.286 151.367 65.0967C153.355 64.9074 155.438 64.8125 157.615 64.8125ZM198.461 80.6289C195.599 80.6291 193.304 81.6793 191.59 83.7725C189.92 85.8658 189.085 88.6974 189.085 92.4131C189.085 96.1286 189.901 99.0365 191.52 101.13C193.189 103.179 195.504 104.203 198.461 104.203C201.418 104.203 203.714 103.154 205.333 101.061V101.054C207.003 98.9603 207.838 96.078 207.838 92.4131C207.838 88.7482 207.003 85.8658 205.333 83.7725C203.663 81.6792 201.323 80.6289 198.461 80.6289ZM150.799 103.013C151.793 103.249 152.976 103.439 154.349 103.581C155.769 103.676 157.142 103.723 158.468 103.723C161.923 103.723 164.55 103.131 166.349 101.948C168.195 100.765 169.118 98.942 169.118 96.4805C169.118 94.2557 168.29 92.5276 166.633 91.2969C165.023 90.0191 162.633 89.3799 159.462 89.3799H150.799V103.013ZM157.687 70.7061C156.314 70.7061 155.036 70.753 153.853 70.8477C152.717 70.9423 151.698 71.0841 150.799 71.2734V83.6992H158.965C161.852 83.6992 164.006 83.131 165.426 81.9951C166.846 80.8118 167.556 79.1554 167.556 77.0254C167.556 74.9427 166.728 73.3803 165.071 72.3389C163.415 71.2503 160.952 70.7061 157.687 70.7061Z" fill="#D1662A"/>
+</svg></a></div></footer>
+
+<a class="wa" href="https://wa.me/554892082609?text=Ol%C3%A1!%20Quero%20saber%20mais%20sobre%20a%20Psy360." target="_blank" rel="noopener" aria-label="Falar com a Psy360 no WhatsApp">
+  <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3.5A12.4 12.4 0 0 0 5.3 22.2L3.6 28.4l6.4-1.7A12.4 12.4 0 1 0 16 3.5zm0 22.7c-1.9 0-3.8-.5-5.4-1.5l-.4-.2-3.8 1 1-3.7-.2-.4A10.3 10.3 0 1 1 16 26.2zm5.7-7.7c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1a8.5 8.5 0 0 1-4.2-3.7c-.3-.5.3-.5.9-1.6.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1.1 1-1.1 2.5s1.1 2.9 1.2 3.1c.2.2 2.2 3.3 5.2 4.6 1.9.8 2.7.9 3.6.8.6-.1 1.9-.8 2.1-1.5.3-.7.3-1.3.2-1.5-.1-.1-.3-.2-.6-.3z"/></svg>
+  <span>Fale com a Psy360</span>
+</a>
+
+<script>
+{
+  const links=[...document.querySelectorAll('.top nav a')];
+  const secs=links.map(a=>document.getElementById(a.getAttribute('href').slice(1)));
+  const hdr=document.querySelector('.hdr');
+  const navUpd=()=>{
+    const y=innerHeight*.35;let cur=null;
+    secs.forEach((el,i)=>{if(el&&el.getBoundingClientRect().top<=y)cur=i});
+    links.forEach((a,i)=>a.setAttribute('aria-current',i===cur?'true':'false'));
+    hdr.classList.toggle('scrolled',scrollY>8);
+  };
+  addEventListener('scroll',navUpd,{passive:true});addEventListener('resize',navUpd);navUpd();
+
+  /* Exemplos animados: tocam ao aparecer na tela e repetem enquanto visíveis */
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('.demo').forEach(ui=>{
+    const items=[...ui.querySelectorAll('[data-t]')];
+    const tasks=[...ui.querySelectorAll('[data-done]')];
+    const all=ui.querySelectorAll('.task').length;
+    const count=ui.querySelector('.count'), bar=ui.querySelector('.prog i');
+    let timers=[],visible=false,playing=false;
+    const setDone=n=>{if(count){count.textContent=n+' de '+all;bar.style.width=(n/all*100)+'%'}};
+    const reset=()=>{timers.forEach(clearTimeout);timers=[];items.forEach(e=>e.classList.remove('show'));tasks.forEach(t=>t.classList.remove('done'));setDone(0)};
+    const at=(ms,fn)=>timers.push(setTimeout(fn,ms));
+    const finalState=()=>{items.forEach(e=>{if(!e.dataset.out)e.classList.add('show')});tasks.forEach(t=>t.classList.add('done'));setDone(tasks.length)};
+    const play=()=>{
+      reset();playing=true;let end=0;
+      items.forEach(e=>{const t=+e.dataset.t;end=Math.max(end,t);at(t,()=>e.classList.add('show'));if(e.dataset.out)at(+e.dataset.out,()=>e.classList.remove('show'))});
+      tasks.forEach((t,i)=>{const d=+t.dataset.done;end=Math.max(end,d);at(d,()=>{t.classList.add('done');setDone(i+1)})});
+      at(end+4500,()=>{playing=false;if(visible)play()});
+    };
+    if(reduce){finalState();return}
+    new IntersectionObserver(es=>es.forEach(e=>{visible=e.isIntersecting;if(visible&&!playing)play()}),{threshold:.35}).observe(ui);
+  });
+
+  /* Subprodutos: o card de trás encolhe quando o próximo sobe por cima */
+  const stack=[...document.querySelectorAll('.stack>.row')];
+  if(stack.length&&!reduce){
+    const mq=matchMedia('(min-width:900px)');
+    const tick=()=>{
+      stack.forEach((c,i)=>{
+        const nx=stack[i+1];
+        if(!mq.matches){
+          /* celular e tablet: o card sobe e cresce de leve ao entrar na tela, sem ficar preso */
+          const r=c.getBoundingClientRect(),vh=innerHeight;
+          const pr=Math.min(1,Math.max(0,(vh-r.top)/(vh*.55)));
+          c.style.transform='translateY('+((1-pr)*28).toFixed(1)+'px) scale('+(.94+.06*pr).toFixed(4)+')';
+          [...c.children].forEach(k=>k.style.opacity='');return}
+        if(!nx){c.style.transform='';[...c.children].forEach(k=>k.style.opacity='');return}
+        const d=nx.getBoundingClientRect().top-c.getBoundingClientRect().top;
+        const pr=Math.min(1,Math.max(0,1-d/c.offsetHeight));
+        c.style.transform='scale('+(1-.06*pr)+')';
+        [...c.children].forEach(k=>k.style.opacity=String(1-.5*pr));
+      });
+    };
+    let raf=0;addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;tick()})},{passive:true});
+    addEventListener('resize',tick);tick();
+  }
+
+  /* ---------- Digitação dos títulos ---------- */
+  const typeIt=(el,speed)=>{
+    const chars=[];
+    const walk=n=>{[...n.childNodes].forEach(c=>{
+      if(c.nodeType===3){const f=document.createDocumentFragment();
+        [...c.textContent].forEach(t=>{const sp=document.createElement('span');sp.className='ch';sp.textContent=t;f.appendChild(sp);chars.push(sp)});
+        c.replaceWith(f)}
+      else if(c.nodeType===1)walk(c)})};
+    el.setAttribute('aria-label',el.textContent.replace(/\s+/g,' ').trim());
+    [...el.childNodes].forEach(()=>{});walk(el);el.classList.add('tw');
+    const caret=document.createElement('span');caret.className='caret';caret.setAttribute('aria-hidden','true');
+    let i=0;
+    const step=()=>{
+      if(i<chars.length){const c=chars[i++];c.classList.add('on');c.after(caret);
+        const ch=c.textContent;setTimeout(step,ch===' '?speed*1.8:/[,.?]/.test(ch)?speed*6:speed+Math.random()*speed*.6)}
+      else el.classList.add('done');
+    };
+    return step;
+  };
+  if(!reduce){
+    const h1=document.querySelector('.hero h1');
+    if(h1){const go=typeIt(h1,38);setTimeout(go,350)}
+    const tio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){tio.unobserve(e.target);e.target._go()}}),{threshold:.6});
+    document.querySelectorAll('main h2').forEach(h=>{h._go=typeIt(h,30);tio.observe(h)});
+  }
+  /* ---------- Blocos entram suavemente ---------- */
+  const groups=['.warn','.pp li','.lead','.combo','.eyebrow','.how-lead','.demo-btn','.cycle','.more-h','.svc','.diff-lead','.rt','.lb-btn','.stack .sp-num','.rh','.row>div>p','.row .ui'];
+  const rvs=[];
+  groups.forEach(sel=>{const els=[...document.querySelectorAll(sel)];els.forEach(el=>{
+    if(el.classList.contains('rv'))return;el.classList.add('rv');
+    const sib=[...el.parentElement.children].filter(x=>x.matches(sel));el.style.setProperty('--d',Math.min(sib.indexOf(el),5));rvs.push(el)})});
+  if(reduce){rvs.forEach(e=>e.classList.add('in'))}
+  else{const rio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');rio.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px',threshold:.12});rvs.forEach(e=>rio.observe(e))}
+
+  /* ---------- Menu hambúrguer ---------- */
+  const bg=document.querySelector('.burger'),mn=document.getElementById('mnav');
+  if(bg&&mn){
+    const setOpen=o=>{bg.setAttribute('aria-expanded',o);bg.setAttribute('aria-label',o?'Fechar menu':'Abrir menu');document.body.classList.toggle('menu-open',o);
+      if(o){mn.hidden=false;requestAnimationFrame(()=>requestAnimationFrame(()=>mn.classList.add('open')))}else{mn.classList.remove('open');mn.hidden=true}};
+    bg.addEventListener('click',()=>setOpen(bg.getAttribute('aria-expanded')!=='true'));
+    mn.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>setOpen(false)));
+    addEventListener('keydown',e=>{if(e.key==='Escape'&&bg.getAttribute('aria-expanded')==='true'){setOpen(false);bg.focus()}});
+    matchMedia('(min-width:760px)').addEventListener('change',e=>{if(e.matches)setOpen(false)});
+    const ml=[...mn.querySelectorAll('a:not(.btn)')];
+    addEventListener('scroll',()=>{const cur=document.querySelector('.top nav a[aria-current=true]');ml.forEach(a=>a.setAttribute('aria-current',cur&&a.getAttribute('href')===cur.getAttribute('href')?'true':'false'))},{passive:true});
+  }
+  /* Psy Cuida: cards deslizantes */
+  const sc=document.querySelector('.sc');
+  if(sc){
+    const prev=document.querySelector('.sc-prev'),next=document.querySelector('.sc-next');
+    const step=()=>{const c=sc.querySelector('.svc');return c?c.getBoundingClientRect().width+20:320};
+    const upd=()=>{prev.disabled=sc.scrollLeft<=4;next.disabled=sc.scrollLeft+sc.clientWidth>=sc.scrollWidth-4};
+    prev.addEventListener('click',()=>sc.scrollBy({left:-step(),behavior:reduce?'auto':'smooth'}));
+    next.addEventListener('click',()=>sc.scrollBy({left:step(),behavior:reduce?'auto':'smooth'}));
+    sc.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();next.click()}else if(e.key==='ArrowLeft'){e.preventDefault();prev.click()}});
+    sc.addEventListener('scroll',upd,{passive:true});
+    const scRo=new ResizeObserver(upd);scRo.observe(sc);upd();
+  }
+  /* Cartões "Por onde começar": clique seleciona */
+  const cards=[...document.querySelectorAll('.card')];
+  cards.forEach(c=>c.addEventListener('click',()=>cards.forEach(x=>x.classList.toggle('sel',x===c))));
+}
+</script>
+</body>
+</html>

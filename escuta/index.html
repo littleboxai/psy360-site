@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Psy360 Escuta · simulação</title>
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans:ital,wght@0,400;0,500;0,700;1,400&family=Yrsa:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: acolhedor e sereno, fala com quem está passando por algo difícil; claro para quem tem pressa.
+   IDEA: o envelope lacrado da Psy360: o relato sai protegido e chega só a quem deve.
+   PICTURE: envelope animado no topo; no relato, a própria conversa é a peça central.
+   COLOUR and TYPE: Brand Kit Psy360 — Marca: Navy #21385A, Off-white #FFF5E6, Laranja #D1662A; Yrsa nos títulos e Google Sans no texto; logotipo oficial e cápsula como motivo.
+   LAYOUT: cabeçalho fixo, seções amplas com respiro, cartões suaves; no celular, botão de relato fixo no rodapé. */
+/* Paleta oficial Psy360: Navy #21385A · Off-white #FFF5E6 · Laranja Little Box #D1662A (tema Positivo) */
+:root{color-scheme:light;
+--off:#FFF5E6;--orange:#D1662A;--navy:#21385A;
+--bg:#FFF5E6;--bg2:color-mix(in srgb,#21385A 4%,#FFF5E6);--card:color-mix(in srgb,#FFFFFF 55%,#FFF5E6);
+--ink:#21385A;--soft:color-mix(in srgb,#21385A 82%,#FFF5E6);--faint:color-mix(in srgb,#21385A 62%,#FFF5E6);
+--clay:#D1662A;--clay2:color-mix(in srgb,#D1662A 82%,#21385A);--clay-t:color-mix(in srgb,#D1662A 78%,#21385A);--clay-soft:color-mix(in srgb,#D1662A 70%,#FFF5E6);--wash:color-mix(in srgb,#D1662A 12%,#FFF5E6);
+--ok:#21385A;--okw:color-mix(in srgb,#21385A 8%,#FFF5E6);
+--line:rgba(33,56,90,.16);--line2:rgba(33,56,90,.3);
+--sh:0 1px 2px rgba(33,56,90,.04),0 12px 32px -12px rgba(33,56,90,.14),0 32px 64px -32px rgba(33,56,90,.12);--r:24px}
+html,body{background:#FFF5E6}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:150px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 'IBM Plex Sans',system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Newsreader',Georgia,serif;font-weight:500;margin:0;line-height:1.12;text-wrap:balance;letter-spacing:-.01em}
+p{margin:0}a{color:inherit}button,input,textarea{font:inherit;color:inherit}
+.in{max-width:1200px;margin:0 auto;padding:0 max(5vw,18px)}
+.band{padding:clamp(56px,8vw,104px) 0}
+.alt{background:var(--bg2)}
+.eyebrow{font-size:.95rem;font-weight:600;color:var(--clay);margin-bottom:12px}
+.h2{font-size:clamp(1.9rem,3.6vw,2.9rem)}
+.lede{font-size:1.12rem;color:var(--soft);max-width:60ch;margin-top:16px}
+.head{margin-bottom:40px}.head.c{text-align:center}.head.c .lede{margin-inline:auto}
+.note{font-size:.85rem;color:var(--faint);margin-top:18px}
+:focus-visible{outline:3px solid var(--clay);outline-offset:3px;border-radius:8px}
+.ico{width:24px;height:24px;flex:none}
+
+/* botões */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:14px 26px;border-radius:40px;border:0;background:var(--clay);color:#fff;font-weight:600;font-size:1rem;text-decoration:none;cursor:pointer;transition:transform .15s,background .2s,box-shadow .2s;box-shadow:0 8px 20px -10px rgba(162,59,38,.7)}
+.btn:hover{background:var(--clay2);transform:translateY(-1px)}
+.btn.sec{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line2)}
+.btn.sec:hover{box-shadow:inset 0 0 0 1.5px var(--ink);background:transparent}
+.btn.light{background:#fff;color:var(--navy);box-shadow:none}.btn.light:hover{background:#F6E6DE}
+.btn.ghost-l{background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.35)}.btn.ghost-l:hover{background:rgba(255,255,255,.08)}
+.btn svg{width:20px;height:20px}
+
+/* cabeçalho */
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid var(--line)}
+.hd{display:flex;align-items:center;gap:28px;padding-block:18px}
+.brand{display:flex;align-items:center;gap:16px;text-decoration:none;flex:none}
+.mark{width:74px;height:74px;flex:none;filter:drop-shadow(0 6px 12px rgba(162,59,38,.3))}
+.nm{display:block;font-family:'Newsreader',serif;font-size:2.5rem;font-weight:600;line-height:1;white-space:nowrap;letter-spacing:-.02em}.nm em{font-style:normal;color:var(--clay);font-weight:500}
+.tg{display:block;font-size:.98rem;color:var(--soft);margin-top:6px;white-space:nowrap}
+nav{display:flex;gap:6px;margin-left:auto}
+nav a{display:flex;align-items:center;min-height:48px;padding:0 18px;border-radius:30px;text-decoration:none;color:var(--soft);font-weight:500;white-space:nowrap}
+nav a:hover{color:var(--ink);background:var(--card)}
+nav a.on{color:var(--ink);background:var(--card);box-shadow:var(--sh)}
+.hcta{flex:none}
+.demo{background:var(--navy);color:#D9DCE6;font-size:.88rem}
+.demo .in{display:flex;align-items:center;gap:10px;padding-block:8px;overflow-x:auto;scrollbar-width:none}
+.demo .in::-webkit-scrollbar{display:none}
+.demo b{flex:none;color:#fff;font-weight:600;white-space:nowrap}
+.demo a{flex:none;white-space:nowrap;text-decoration:none;padding:5px 12px;border-radius:20px;border:1px solid rgba(255,255,255,.22)}
+.demo a.done{background:#A23B26;border-color:#A23B26;color:#fff}
+.demo a:hover{border-color:#fff}
+
+.view{display:none}.view.on{display:block;animation:fade .35s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}}
+
+/* hero */
+.hero{background:radial-gradient(90% 120% at 85% 20%,#2C3658 0%,#1B2235 52%,#141A2C 100%);color:#F3F1EA;overflow:hidden}
+.hero .in{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:56px;align-items:center;padding-block:clamp(56px,8vw,96px)}
+.hero .eyebrow{color:#EBA98C}
+.hero h1{font-size:clamp(2.3rem,4.8vw,3.7rem);color:#fff;line-height:1.06}
+.hero .lede{color:rgba(243,241,234,.82);font-size:1.15rem}
+.tags{list-style:none;display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:22px 0 30px}
+.tags li{font-size:.9rem;padding:6px 14px;border-radius:30px;background:rgba(235,169,140,.14);color:#F4CDBB;border:1px solid rgba(235,169,140,.3)}
+.acts{display:flex;flex-wrap:wrap;gap:12px}
+.trust{display:flex;flex-wrap:wrap;gap:10px 24px;margin-top:30px;color:rgba(243,241,234,.78);font-size:.95rem}
+.trust span{display:flex;align-items:center;gap:8px}.trust svg{width:20px;height:20px;color:#8FD3B3}
+.art{display:grid;place-items:center}
+.env{width:100%;max-width:460px;filter:drop-shadow(0 30px 40px rgba(0,0,0,.35));animation:float 6s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-8px)}}
+.anim .letter,.anim .flap-open,.anim .flap-shut,.anim .seal-g,.anim .halo{transform-box:fill-box}
+.anim .letter{animation:letter 8s cubic-bezier(.45,0,.2,1) infinite}
+.anim .flap-open{transform-origin:50% 100%;animation:fopen 8s ease infinite}
+.anim .flap-shut{transform-origin:50% 0;animation:fshut 8s cubic-bezier(.5,0,.3,1.2) infinite}
+.anim .seal-g{transform-origin:50% 50%;animation:seal 8s cubic-bezier(.3,1.6,.5,1) infinite}
+.anim .halo{transform-origin:50% 50%;animation:halo 8s ease infinite}
+@keyframes letter{0%{transform:translateY(-80px);opacity:0}10%{transform:translateY(-80px);opacity:1}38%,90%{transform:translateY(95px);opacity:1}96%,100%{transform:translateY(95px);opacity:0}}
+@keyframes fopen{0%,38%{transform:scaleY(1);opacity:1}46%,94%{transform:scaleY(0);opacity:0}100%{transform:scaleY(1);opacity:1}}
+@keyframes fshut{0%,40%{transform:scaleY(0)}52%,92%{transform:scaleY(1)}100%{transform:scaleY(0)}}
+@keyframes seal{0%,52%{transform:scale(0);opacity:0}60%{transform:scale(1.18);opacity:1}66%,90%{transform:scale(1);opacity:1}96%,100%{transform:scale(.6);opacity:0}}
+@keyframes halo{0%,58%{transform:scale(.9);opacity:.6}68%{transform:scale(1.06);opacity:1}90%,100%{transform:scale(.9);opacity:.6}}
+
+/* cartões e grades */
+.card{background:var(--card);border-radius:var(--r);box-shadow:var(--sh);padding:30px}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.badge{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;background:var(--wash);color:var(--clay);margin-bottom:18px}
+.badge svg{width:26px;height:26px}
+.card h3{font-size:1.5rem;margin-bottom:8px}.card p{color:var(--soft)}
+
+/* ponte */
+.bridge{display:grid;grid-template-columns:minmax(0,1fr) 140px minmax(0,1fr);align-items:stretch}
+.side{position:relative;overflow:hidden}
+.side::before{content:"";position:absolute;inset:0 0 auto;height:5px;background:var(--navy)}
+.side.co::before{background:var(--clay)}
+.side .who{font-size:.92rem;font-weight:600;color:var(--clay);margin-bottom:6px}
+.side h3{font-size:1.65rem;margin-bottom:18px}
+.checks{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.checks li{display:flex;gap:12px;color:var(--soft)}
+.checks svg{width:24px;height:24px;flex:none;color:var(--ok);background:var(--okw);border-radius:50%;padding:4px}
+.hub{display:flex;align-items:center}
+.hub i{flex:1;height:2px;background:repeating-linear-gradient(90deg,var(--clay) 0 6px,transparent 6px 12px);opacity:.55}
+.seal{flex:none;width:86px;height:86px;border-radius:50%;background:var(--clay);color:#fff;display:flex;align-items:center;justify-content:center;font-family:'Newsreader',serif;font-size:1.1rem;white-space:nowrap;box-shadow:0 0 0 9px var(--wash),0 14px 30px -10px rgba(162,59,38,.6)}
+
+/* passos */
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;position:relative}
+.steps::before{content:"";position:absolute;top:58px;left:16%;right:16%;height:2px;background:repeating-linear-gradient(90deg,var(--line2) 0 8px,transparent 8px 16px)}
+.step{position:relative;text-align:center;padding:30px 26px}
+.step .num{width:64px;height:64px;margin:0 auto 18px;border-radius:50%;background:var(--card);box-shadow:0 0 0 8px var(--bg2),var(--sh);display:grid;place-items:center;color:var(--clay)}
+.step .num svg{width:30px;height:30px}
+.step small{display:block;font-weight:600;color:var(--clay);margin-bottom:6px}
+.step h3{font-size:1.45rem;margin-bottom:8px}.step p{color:var(--soft)}
+
+/* exemplos */
+.filt{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
+.filt button{min-height:46px;padding:0 18px;border-radius:30px;border:0;background:var(--card);box-shadow:inset 0 0 0 1px var(--line2);cursor:pointer;font-weight:500;color:var(--soft)}
+.filt button:hover{color:var(--ink)}
+.filt button[aria-pressed=true]{background:var(--navy);color:#fff;box-shadow:none}
+.exs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.ex{background:var(--card);border-radius:var(--r);box-shadow:var(--sh);padding:28px;display:flex;flex-direction:column;gap:16px}
+.ex-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.pill{font-size:.84rem;font-weight:600;color:var(--clay);background:var(--wash);padding:5px 12px;border-radius:30px}
+.ex-sec{font-size:.88rem;color:var(--faint)}
+.ex-q{font-family:'Newsreader',serif;font-size:1.25rem;line-height:1.45;flex:1}
+.ex-q::before{content:"“";display:block;font-size:3rem;line-height:.6;color:var(--clay);opacity:.5;margin-bottom:6px}
+.ex-ft{display:flex;justify-content:space-between;gap:10px;font-size:.9rem;color:var(--soft);border-top:1px solid var(--line);padding-top:14px}
+.anon{display:flex;align-items:center;gap:6px;color:var(--ok);font-weight:600}.anon svg{width:16px;height:16px}
+
+/* observatório */
+.obs{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;align-items:stretch}
+.bars{display:grid;gap:16px}
+.bar .l{display:flex;justify-content:space-between;gap:10px;margin-bottom:6px;font-size:.98rem}.bar .l b{font-variant-numeric:tabular-nums}
+.bar .t{height:12px;border-radius:12px;background:var(--bg)}.bar .t div{height:100%;border-radius:12px;background:linear-gradient(90deg,var(--clay),#E3A487)}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.kpi{background:var(--card);border-radius:var(--r);box-shadow:var(--sh);padding:22px;display:flex;flex-direction:column;justify-content:center}
+.kpi b{font-family:'Newsreader',serif;font-size:clamp(1.8rem,3vw,2.4rem);font-weight:500;line-height:1.05}
+.kpi span{font-size:.92rem;color:var(--soft);margin-top:6px}
+
+/* faixa e cta */
+.strip{background:var(--navy);color:#EEECE5;border-radius:28px;padding:clamp(28px,4vw,48px);display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.strip h2{color:#fff;font-size:clamp(1.6rem,2.8vw,2.2rem)}.strip p{color:rgba(238,236,229,.78);margin-top:8px}
+
+/* faq */
+.faq{display:grid;gap:12px}
+.faq details{background:var(--card);border-radius:16px;box-shadow:var(--sh);transition:box-shadow .2s}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 24px;font-weight:600;font-size:1.05rem;min-height:64px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";flex:none;width:30px;height:30px;border-radius:50%;background:var(--wash) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 5v14M5 12h14' stroke='%23A23B26' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E") center/16px no-repeat;transition:transform .25s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details[open]{box-shadow:inset 4px 0 0 var(--clay),var(--sh)}
+.faq .a{padding:0 24px 22px;color:var(--soft)}
+.faq .a ul{margin:12px 0 0;padding-left:20px;display:grid;gap:6px}.faq .a b{color:var(--ink)}
+.faq-wrap{max-width:860px}
+
+.exg{margin-bottom:40px}
+.exg-h{display:flex;align-items:center;gap:12px;font-size:clamp(1.35rem,2.2vw,1.7rem);margin-bottom:16px}
+.exg-h span{flex:none;width:38px;height:38px;border-radius:50%;background:var(--clay);color:#fff;display:grid;place-items:center;font-size:1.05rem}
+.exs2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.filt button{text-align:left}
+@media(max-width:900px){.exs2{grid-template-columns:1fr}}
+@media(max-width:640px){.filt{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:calc(-1*max(5vw,18px));padding-inline:max(5vw,18px)}.filt::-webkit-scrollbar{display:none}.filt button{flex:none;white-space:nowrap}}
+/* compromissos */
+.commit{display:flex;flex-wrap:wrap;justify-content:center;gap:20px}
+.commit .card{flex:0 1 calc((100% - 40px)/3)}
+@media(max-width:900px){.commit .card{flex-basis:100%}}
+.commit h3{font-size:1.35rem}
+/* nunca */
+.never .card{padding:26px}.never h3{font-size:1.35rem}
+
+/* relato */
+.chat-wrap{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:28px;align-items:start}
+.chat{background:var(--card);border-radius:24px;box-shadow:var(--sh);overflow:hidden;display:flex;flex-direction:column}
+.chat-h{display:flex;align-items:center;gap:14px;padding:18px 22px;border-bottom:1px solid var(--line)}
+.chat-h .mark{width:46px;height:46px;filter:none}
+.chat-h b{display:block;font-size:1.05rem}.chat-h small{display:flex;align-items:center;gap:6px;color:var(--ok);font-size:.88rem}
+.chat-h small svg{width:14px;height:14px}
+.prog{padding:14px 22px 0;display:flex;align-items:center;gap:12px;font-size:.85rem;color:var(--faint)}
+.prog .t{flex:1;height:6px;border-radius:6px;background:var(--bg)}.prog .t div{height:100%;border-radius:6px;background:var(--clay);transition:width .4s}
+.feed{padding:20px 22px;display:grid;gap:12px;min-height:340px;align-content:start}
+.msg{max-width:85%;padding:13px 16px;border-radius:18px 18px 18px 6px;background:var(--bg);font-size:1rem;animation:up .3s ease}
+.msg.me{justify-self:end;background:var(--navy);color:#fff;border-radius:18px 18px 6px 18px}
+.msg .x{display:block;margin-top:10px;padding:12px 14px;border-radius:12px;background:var(--card);border:1px dashed var(--line2)}
+.msg .pill{display:inline-block;margin:8px 6px 0 0}
+.msg del{color:var(--faint)}
+.typing{display:inline-flex;gap:5px;padding:14px 16px;background:var(--bg);border-radius:18px 18px 18px 6px;width:max-content}
+.typing span{width:7px;height:7px;border-radius:50%;background:var(--faint);animation:dot 1s infinite}
+.typing span:nth-child(2){animation-delay:.15s}.typing span:nth-child(3){animation-delay:.3s}
+@keyframes dot{50%{opacity:.25;transform:translateY(-3px)}}
+@keyframes up{from{opacity:0;transform:translateY(6px)}}
+.comp{border-top:1px solid var(--line);padding:16px 18px;display:grid;gap:10px;background:var(--bg2)}
+.qr{display:flex;flex-wrap:wrap;gap:8px}
+.qr button{min-height:48px;padding:0 18px;border-radius:30px;border:0;background:var(--card);box-shadow:inset 0 0 0 1.5px var(--clay);color:var(--clay);font-weight:600;cursor:pointer}
+.qr button:hover{background:var(--wash)}
+.qr button.plain{box-shadow:inset 0 0 0 1.5px var(--line2);color:var(--soft)}
+.tx{display:flex;gap:10px;align-items:flex-end}
+.tx textarea,.tx input{flex:1;font-size:16px;padding:13px 16px;border:0;box-shadow:inset 0 0 0 1.5px var(--line2);border-radius:16px;background:var(--card);resize:vertical;min-height:52px}
+.tx textarea:focus,.tx input:focus{outline:none;box-shadow:inset 0 0 0 2px var(--clay)}
+.send{width:52px;height:52px;border-radius:50%;padding:0;flex:none}
+.hint{font-size:.85rem;color:var(--faint)}
+.aside{display:grid;gap:16px}
+.aside .card{padding:24px}.aside h3{font-size:1.25rem;margin-bottom:8px}.aside p,.aside li{color:var(--soft);font-size:.96rem}
+.aside ul{margin:0;padding-left:18px;display:grid;gap:8px}
+.urg{background:var(--wash)}
+.done-card{background:var(--okw)}.done-card h3,.done-card p{color:var(--ok)}
+
+/* empresa */
+.emp{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:24px;align-items:start}
+.mail{padding:0;overflow:hidden}
+.mail-h{background:var(--bg2);padding:18px 24px;border-bottom:1px solid var(--line);font-size:.92rem;color:var(--soft);display:grid;gap:4px}
+.mail-h b{color:var(--ink);font-weight:600}
+.mail-b{padding:24px;display:grid;gap:14px}.mail-b>p{color:var(--soft)}
+.mr{background:var(--bg2);border-radius:14px;padding:16px 18px;border-left:4px solid var(--clay)}
+.mr-h{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.mr p{margin-bottom:6px}
+.prod{margin-top:24px;background:var(--navy);color:#EEECE5;border-radius:28px;padding:clamp(28px,4vw,44px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:32px}
+.prod .eyebrow{color:#EBA98C}.prod h3{color:#fff;font-size:clamp(1.7rem,2.6vw,2.2rem);margin-bottom:12px}.prod p{color:rgba(238,236,229,.8)}
+.prod ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.prod li{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:16px 18px}
+.prod li b{display:block;color:#fff}.prod li span{font-size:.94rem;color:rgba(238,236,229,.72)}
+.ct{font-size:.9rem;margin-top:12px}
+
+footer{background:var(--navy);color:rgba(238,236,229,.75);padding:56px 0 40px;font-size:.95rem}
+.ft{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:32px}
+.ft .nm{color:#fff;font-size:1.8rem}.ft .nm em{color:#EBA98C}
+.ft h4{margin:0 0 12px;color:#fff;font-size:.95rem}
+.ft ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.ft a{text-decoration:none}.ft a:hover{color:#fff}
+.fb{border-top:1px solid rgba(255,255,255,.12);margin-top:36px;padding-top:20px;font-size:.85rem}
+
+.mcta{display:none}
+
+@media(max-width:1100px){.hd{flex-wrap:wrap;row-gap:12px}nav{order:3;width:100%;margin-left:0}.hcta{margin-left:auto}}
+@media(max-width:900px){
+  .hero .in,.chat-wrap,.emp,.prod,.obs{grid-template-columns:1fr}
+  .art{order:-1}.env{max-width:300px}
+  .bridge{grid-template-columns:1fr}.hub{flex-direction:column;height:120px}.hub i{width:2px;height:auto;background:repeating-linear-gradient(180deg,var(--clay) 0 6px,transparent 6px 12px)}
+  .steps,.g3{grid-template-columns:1fr}.steps::before{display:none}
+  .exs,.g2{grid-template-columns:1fr}
+  .ft{grid-template-columns:1fr}
+}
+@media(max-width:640px){
+  body{font-size:16px;padding-bottom:84px}
+  .hd{padding-block:14px;gap:12px}
+  .mark{width:54px;height:54px}.nm{font-size:1.8rem}.tg{font-size:.88rem}
+  .hcta{display:none}
+  nav{gap:4px;justify-content:space-between}nav a{padding:0 12px;flex:1;justify-content:center;font-size:.95rem}
+  nav .lg{display:none}
+  .card{padding:24px}.kpis{grid-template-columns:1fr 1fr}
+  .env{max-width:240px}.step{padding:18px 10px}.hero .in{gap:24px}
+  .msg{max-width:92%}
+  .mcta{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:30;box-shadow:0 14px 30px -10px rgba(27,34,53,.5)}
+  body.on-relatar .mcta{display:none}
+  body.on-relatar{padding-bottom:0}
+}
+@media(max-width:380px){.nm{font-size:1.55rem}.mark{width:46px;height:46px}nav a{padding:0 8px;font-size:.9rem}}
+/* conexão v2 */
+.bridge{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.hub{display:flex;align-items:center}
+.hub .ln{position:relative;flex:1;height:3px;border-radius:3px;background:linear-gradient(90deg,var(--navy),var(--clay));opacity:.85;overflow:visible}
+.hub .ln.b{background:linear-gradient(90deg,var(--clay),var(--clay))}
+.hub .ln::after{content:"";position:absolute;top:50%;left:0;width:10px;height:10px;margin-top:-5px;border-radius:50%;background:#fff;box-shadow:0 0 0 3px var(--clay),0 0 12px 2px rgba(162,59,38,.5);animation:flowx 2.6s linear infinite}
+.hub .ln.b::after{animation-delay:1.3s}
+@keyframes flowx{0%{left:-5px;opacity:0}15%{opacity:1}85%{opacity:1}100%{left:calc(100% - 5px);opacity:0}}
+.hub-c{position:relative;display:flex;flex-direction:column;align-items:center;gap:10px;flex:none}
+.hub-c .cap{position:absolute;top:100%;margin-top:14px;width:max-content}
+.ring{position:relative;display:grid;place-items:center;width:92px;height:92px;border-radius:50%;background:var(--card);box-shadow:var(--sh)}
+.ring::before,.ring::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid var(--clay);opacity:0;animation:pulse 2.6s ease-out infinite}
+.ring::after{animation-delay:1.3s}
+@keyframes pulse{0%{transform:scale(.9);opacity:.5}100%{transform:scale(1.35);opacity:0}}
+.hub-m{width:70px;height:70px}
+.cap{font-size:.82rem;font-weight:600;color:var(--clay);text-align:center;line-height:1.3;background:var(--wash);padding:6px 12px;border-radius:20px;max-width:130px}
+.side::before{height:6px}
+@media(max-width:900px){
+  .bridge{grid-template-columns:1fr;gap:20px}
+  .hub{flex-direction:column;height:auto;padding:6px 0}
+  .hub .ln{flex:none;width:3px;height:44px;background:linear-gradient(180deg,var(--navy),var(--clay))}
+  .hub .ln.b{background:var(--clay)}
+  .hub .ln::after{left:50%;top:0;margin:0 0 0 -5px;animation-name:flowy}
+  @keyframes flowy{0%{top:-5px;opacity:0}15%{opacity:1}85%{opacity:1}100%{top:calc(100% - 5px);opacity:0}}
+  .hub-c{padding:8px 0}.hub-c .cap{position:static;margin:0;max-width:none;white-space:nowrap}
+}
+/* ===== Identidade Psy360 (Brand Kit Psy360 — Marca) ===== */
+body{font-family:'Google Sans',system-ui,-apple-system,'Segoe UI',sans-serif}
+h1,h2,h3,.ex-q,.kpi b,.seal,.exg-h{font-family:'Yrsa',Georgia,serif;font-weight:600;letter-spacing:-.015em}
+.eyebrow{display:flex;align-items:center;gap:12px;font:500 .86rem/1.5 'Google Sans',system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--clay-t)}
+.eyebrow::before{content:"";flex:none;width:32px;height:2px;background:currentColor}
+.head.c .eyebrow{justify-content:center}
+.hero .eyebrow,.prod .eyebrow{color:var(--clay-soft)}
+/* botões em cápsula: Navy cheio que inverte no hover; Laranja sobre fundos Navy */
+.btn{background:var(--navy);color:var(--off);border:1.5px solid var(--navy);box-shadow:none;font-weight:500;transition:transform .25s ease,background-color .25s,color .25s,border-color .25s}
+.btn:hover{background:var(--off);color:var(--navy);transform:translateY(-2px)}
+.hero .btn:not(.ghost-l),.strip .btn:not(.light),.prod .btn{background:var(--orange);border-color:var(--orange);color:var(--off)}
+.hero .btn:not(.ghost-l):hover,.strip .btn:not(.light):hover,.prod .btn:hover{background:var(--off);border-color:var(--off);color:var(--navy)}
+.btn.sec{background:transparent;color:var(--ink);border-color:rgba(33,56,90,.56);box-shadow:none}
+.btn.sec:hover{background:rgba(33,56,90,.06);border-color:var(--ink);color:var(--ink)}
+.btn.light{background:var(--off);color:var(--navy);border-color:var(--off)}.btn.light:hover{background:transparent;color:var(--off)}
+.btn.ghost-l{background:transparent;color:var(--off);border-color:rgba(255,245,230,.45);box-shadow:none}.btn.ghost-l:hover{background:rgba(255,245,230,.1);color:var(--off)}
+/* cabeçalho com logotipo oficial */
+header{background:color-mix(in srgb,var(--bg) 92%,transparent)}
+.brand{gap:14px}
+.logo{display:block;height:46px;width:auto;flex:none;color:var(--navy);--lb:var(--off);transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.brand:hover .logo{transform:scale(1.03)}
+.brand-t{display:block;padding-left:14px;border-left:1.5px solid var(--line2)}
+.brand .nm{font-family:'Yrsa',Georgia,serif;font-size:2.1rem;font-weight:500;font-style:italic;color:var(--clay-t);letter-spacing:-.01em}
+.brand .tg{font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--faint);margin-top:4px}
+nav a.on{box-shadow:inset 0 -2px 0 var(--orange),var(--sh)}
+.demo{background:var(--navy);color:color-mix(in srgb,var(--off) 80%,var(--navy))}
+.demo b{color:var(--off)}.demo a{border-color:rgba(255,245,230,.25)}
+.demo a.done{background:var(--orange);border-color:var(--orange);color:var(--off)}
+/* hero */
+.hero{background:radial-gradient(90% 120% at 85% 20%,color-mix(in srgb,#21385A 86%,#FFF5E6) 0%,#21385A 55%,color-mix(in srgb,#21385A 85%,#000) 100%);color:var(--off)}
+.hero h1{color:var(--off)}
+.hero .lede{color:color-mix(in srgb,var(--off) 84%,var(--navy))}
+.tags li{background:color-mix(in srgb,var(--orange) 16%,transparent);color:color-mix(in srgb,var(--orange) 40%,var(--off));border-color:color-mix(in srgb,var(--orange) 45%,transparent)}
+.trust{color:color-mix(in srgb,var(--off) 80%,var(--navy))}.trust svg{color:var(--clay-soft)}
+/* cartões, selos e cápsulas */
+.card,.ex,.kpi,.chat,.faq details{border:1px solid color-mix(in srgb,var(--ink) 14%,var(--bg))}
+.badge{border-radius:999px}
+.mark{filter:drop-shadow(0 6px 12px rgba(209,102,42,.28))}
+.side::before{background:var(--navy)}.side.co::before{background:var(--orange)}
+.side .who,.step small,.pill,.cap{color:var(--clay-t)}
+.checks svg{color:var(--orange);background:var(--wash)}
+.step .num{color:var(--orange);box-shadow:0 0 0 8px var(--bg2),0 0 0 9px var(--line),var(--sh)}
+.filt button[aria-pressed=true]{background:var(--navy);color:var(--off)}
+.bar .t{background:var(--okw)}.bar .t div{background:linear-gradient(90deg,var(--orange),var(--clay-soft))}
+.kpi b{color:var(--navy)}
+.exg-h span{color:var(--off)}
+.strip,.prod,footer{background:var(--navy);color:color-mix(in srgb,var(--off) 80%,var(--navy))}
+.strip h2,.prod h3,.prod li b,.ft h4{color:var(--off)}
+.strip p,.prod p,.prod li span{color:color-mix(in srgb,var(--off) 78%,var(--navy))}
+.prod li{background:rgba(255,245,230,.06);border-color:rgba(255,245,230,.12)}
+.faq summary::after{background:var(--wash) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 5v14M5 12h14' stroke='%23D1662A' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E") center/16px no-repeat}
+.faq details[open]{box-shadow:inset 4px 0 0 var(--orange),var(--sh)}
+/* conversa */
+.msg,.typing{background:var(--okw)}
+.msg.me{background:var(--navy);color:var(--off)}
+.chat-h small{color:var(--soft)}.chat-h small svg{color:var(--orange)}
+.qr button{color:var(--clay-t);box-shadow:inset 0 0 0 1.5px var(--orange)}
+.prog .t{background:var(--okw)}.prog .t div{background:var(--orange)}
+.anon{color:var(--navy)}.anon svg{color:var(--orange)}
+.done-card{background:var(--okw)}.done-card h3,.done-card p{color:var(--navy)}
+.mr{border-left-color:var(--orange)}
+.hub .ln{background:linear-gradient(90deg,var(--navy),var(--orange))}
+.hub .ln::after{background:var(--off);box-shadow:0 0 0 3px var(--orange),0 0 12px 2px rgba(209,102,42,.5)}
+.ring::before,.ring::after{border-color:var(--orange)}
+.seal{background:var(--orange);color:var(--off);box-shadow:0 0 0 9px var(--wash),0 14px 30px -10px rgba(209,102,42,.5)}
+.mcta{box-shadow:0 14px 30px -10px rgba(33,56,90,.5)}
+/* rodapé */
+/* cabeçalho compacto: cabe em uma linha no desktop */
+header .brand .mark{width:48px;height:48px}
+header .logo{height:40px}
+.brand .tg{text-transform:none;letter-spacing:0;font-size:.8rem;line-height:1.3;white-space:normal;max-width:14em;margin-top:4px}
+.brand .nm{font-size:1.9rem}
+.hd{gap:20px}
+nav{gap:2px}nav a{padding:0 14px}
+nav .lg{display:none}
+.hcta{padding:12px 22px;min-height:48px}
+@media(max-width:640px){header .brand .mark{width:42px;height:42px}header .logo{height:32px}.brand .nm{font-size:1.5rem}.brand .tg{font-size:.7rem;max-width:12em}}
+@media(max-width:380px){header .brand .mark{width:34px;height:34px}header .logo{height:26px}}
+/* chamada para empresas */
+.biz{padding:clamp(28px,4vw,44px) 0 0}
+.biz-c{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:24px;align-items:center;background:var(--wash);border:1px solid color-mix(in srgb,var(--orange) 35%,var(--bg));border-left:5px solid var(--orange);border-radius:24px;padding:clamp(22px,3vw,32px);box-shadow:var(--sh)}
+.biz-i{width:60px;height:60px;border-radius:50%;background:var(--orange);color:var(--off);display:grid;place-items:center}
+.biz-i svg{width:28px;height:28px}
+.biz-k{font:500 .8rem/1.4 'Google Sans',system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--clay-t);margin-bottom:6px}
+.biz h2{font-size:clamp(1.45rem,2.6vw,2rem);color:var(--navy)}
+.biz-t>p:last-child{color:var(--soft);margin-top:6px;font-size:1.05rem}
+@media(max-width:760px){.biz-c{grid-template-columns:1fr;gap:16px}.biz .btn{justify-self:start}}
+.ft .logo{height:40px;color:var(--off);--lb:var(--navy)}
+.ft .brand-t{border-left-color:rgba(255,245,230,.3)}
+.ft .brand .nm{color:var(--clay-soft);font-size:1.8rem}
+.ft a:hover{color:var(--off)}
+.fb{border-top-color:rgba(255,245,230,.14)}
+header .brand .mark{width:56px;height:56px}
+@media(max-width:640px){header .brand .mark{width:42px;height:42px}.logo{height:34px}.brand{gap:10px}.brand-t{padding-left:10px}.brand .nm{font-size:1.55rem}.brand .tg{font-size:.68rem}}
+@media(max-width:380px){header .brand .mark{width:34px;height:34px}.logo{height:28px}.brand .tg{display:none}}
+/* ===== Ajustes ao design system Psy360: tokens, sem sombras nem degradês, cápsula, raio 12px, laranja só como acento ===== */
+:root{--sh:none;--r:12px;--card:rgba(33,56,90,.06);--wash:rgba(33,56,90,.06);--okw:rgba(33,56,90,.06);--soft:rgba(33,56,90,.78);--faint:rgba(33,56,90,.78);--line:rgba(33,56,90,.16);--line2:rgba(33,56,90,.56)}
+body{font-size:16px;line-height:1.5}
+:focus-visible{outline:2px solid #D1662A;outline-offset:2px}
+h1,h2,.ex-q,.kpi b,.exg-h,.prod h3{font-family:'Yrsa',Georgia,serif;font-weight:500;letter-spacing:-.005em}
+h3{font-family:'Google Sans',system-ui,sans-serif;font-weight:500;letter-spacing:0}
+.card h3,.side h3,.step h3,.commit h3,.never h3,.aside h3{font-size:1.25rem;line-height:1.4}
+.ex-q{font-style:italic;font-weight:400}
+.kpi b{color:#D1662A}
+.eyebrow,.biz-k{font:500 12px/16px 'Google Sans',system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:rgba(33,56,90,.78)}
+.eyebrow::before{display:none}
+.hero .eyebrow,.prod .eyebrow{color:rgba(255,245,230,.72)}
+.side .who,.step small,.cap{color:rgba(33,56,90,.78);font-weight:500}
+/* botões: cápsula de 44px; primário = action (Navy no positivo, Off-white no reverso) */
+.btn{min-height:44px;padding:10px 24px;gap:8px;font:500 15px/20px 'Google Sans',system-ui,sans-serif;transition:background-color .15s ease,color .15s ease,border-color .15s ease}
+.btn:hover,.hero .btn:not(.ghost-l):hover,.strip .btn:not(.light):hover,.prod .btn:hover{transform:none}
+.hero .btn:not(.ghost-l),.strip .btn:not(.light),.prod .btn{background:var(--off);border-color:var(--off);color:var(--navy)}
+.hero .btn:not(.ghost-l):hover,.strip .btn:not(.light):hover,.prod .btn:hover{background:transparent;border-color:var(--off);color:var(--off)}
+.btn.ghost-l,.btn.light:hover{border-color:rgba(255,245,230,.56)}
+.send{width:44px;height:44px;min-height:44px;padding:0}
+.demo a.done{background:var(--off);border-color:var(--off);color:var(--navy)}
+/* sem sombras nem degradês */
+.hero{background:#21385A}
+.env,.mark{filter:none}
+.bar .t div,.prog .t div{background:#D1662A}
+.biz-c,.mcta{box-shadow:none}
+/* cápsulas (tags e selos) */
+.tags li{background:transparent;color:var(--off);border:1.5px solid rgba(255,245,230,.56);font-size:13px;font-weight:500}
+.pill{background:transparent;color:var(--ink);border:1.5px solid #D1662A;font-size:13px;font-weight:500;padding:4px 12px}
+.qr button{color:var(--ink);box-shadow:inset 0 0 0 1.5px #D1662A}.qr button:hover{background:rgba(33,56,90,.06)}
+/* ícones em ink; laranja só nos marcadores */
+.badge{background:transparent;border:1.5px solid var(--line);color:var(--ink)}
+.step .num{background:var(--bg);color:var(--ink);box-shadow:0 0 0 8px var(--bg2);border:1.5px solid var(--line)}
+.anon,.anon svg,.chat-h small svg{color:var(--ink)}
+.checks svg{background:none;padding:0;color:#D1662A}
+.trust svg{color:var(--off)}
+.biz-i,.exg-h span{background:var(--navy);color:var(--off)}
+/* forma: raio de 12px em cards, faixas e conversa */
+.card,.ex,.kpi,.chat,.faq details,.strip,.prod,.biz-c,.mr{border-radius:12px}
+.biz-c{background:rgba(33,56,90,.06)}
+.ft .brand .nm{color:#D1662A}
+/* respiro do logotipo (X = altura da cápsula do 360) */
+header .logo{height:32px;margin-inline:13px}
+.ft .logo{margin-right:20px}
+@media(max-width:640px){header .logo{height:26px;margin-inline:8px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.anim .flap-open{opacity:0}.anim .letter{transform:translateY(95px)}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <!-- Ícones: Material Symbols Rounded, Fill 0, Weight 300, Grade 0 (padrão do design system Psy360) -->
+  <symbol id="i-check" viewBox="0 -960 960 960"><path fill="currentColor" d="m379.15-323.15 363-363.39q6.7-6.31 16.12-6.5 9.42-.19 16.5 6.69 7.080 6.89 7.08 16.31 0 9.42-7.08 16.12L399.38-278.54q-8.61 8.62-20.23 8.620-11.61 0-20.23-8.62l-174.3-174.31q-6.7-6.69-6.58-16.11.11-9.42 7.19-16.31 7.08-6.88 16.31-6.88 9.23 0 16.31 6.69l161.3 162.31Z"/></symbol>
+  <symbol id="i-chat" viewBox="0 -960 960 960"><path fill="currentColor" d="M202.69-407.31q-9.64 0-16.16-6.58-6.53-6.58-6.53-16.3 0-9.73 6.53-16.12 6.52-6.38 16.16-6.38h249.23q9.65 0 16.17 6.58 6.53 6.58 6.53 16.31 0 9.72-6.53 16.11-6.52 6.38-16.17 6.38H202.69Zm0-163.84q-9.64 0-16.16-6.51-6.53-6.5-6.53-16.11t6.53-16.19q6.52-6.58 16.16-6.58h416.54q9.65 0 16.170 6.77 6.52 6.76 6.52 16.38 0 9.61-6.52 15.92-6.52 6.32-16.17 6.32H202.69Zm0-163.46q-9.64 0-16.16-6.59-6.53-6.58-6.53-16.3 0-9.73 6.53-16.11 6.52-6.39 16.16-6.39h416.54q9.65 0 16.17 6.58 6.52 6.58 6.52 16.31 0 9.73-6.52 16.11-6.52 6.39-16.17 6.39H202.69Zm321.93 525.76v-65.61q0-5.02 2-10.12 2-5.11 6.59-9.71l208.33-207.39q7.54-7.55 16.3-10.63 8.76-3.07 17.37-3.07 9.4 0 18.22 3.53 8.82 3.54 16.03 10.62l37 37.38q7.08 7.47 10.31 16.16Q860-439 860-430.31t-3.73 17.69q-3.73 9-10.51 16.59L638.91-188.6q-4.6 4.6-9.71 6.6-5.11 2-10.12 2h-65.62q-12.26 0-20.55-8.29-8.29-8.3-8.29-20.56Zm287.69-221.46-37-37.38 37 37.38Zm-240 202.62h38l129.84-130.47-18.38-19-18.62-18.76-130.84 130.23v38Zm149.46-149.47-18.62-18.76 37 37.76-18.38-19Z"/></symbol>
+  <symbol id="i-shield" viewBox="0 -960 960 960"><path fill="currentColor" d="M469.86-106.16q-4.81-1-9.25-3-129.76-46.23-205.19-160.99Q180-384.92 180-521.25v-185.06q0-18.6 10.45-33.49 10.44-14.88 27.01-21.58l242.31-90.08q10.61-4 20.23-4 9.62 0 20.23 4l242.31 90.08q16.57 6.7 27.01 21.58Q780-724.91 780-706.31v185.06q0 136.33-75.42 251.1-75.43 114.76-205.19 160.99-4.44 2-9.25 3-4.82 1-10.14 1t-10.14-1ZM480-148.77Q591.92-185.23 663.27-289q71.34-103.77 71.34-232.08v-185.61q0-3.85-2.11-6.92-2.12-3.08-5.96-4.62l-242.31-91.08q-1.92-.77-4.23-.77-2.31 0-4.230.77l-242.31 91.08q-3.84 1.54-5.96 4.62-2.11 3.07-2.11 6.92v185.61q0 128.31 71.34 232.08Q368.08-185.23 480-148.77Zm0-330.46Z"/></symbol>
+  <symbol id="i-mail" viewBox="0 -960 960 960"><path fill="currentColor" d="M157.69-180q-23.53 0-40.61-17.08T100-237.69v-484.62q0-23.53 17.08-40.61T157.69-780h644.62q23.53 0 40.61 17.08T860-722.31v484.62q0 23.53-17.08 40.61T802.31-180H157.69Zm656.92-515.39L496-484.54q-4 2-7.69 3.5-3.69 1.5-8.31 1.5-4.62 0-8.31-1.5-3.69-1.5-7.31-3.5L145.39-695.39v457.7q0 5.38 3.46 8.84t8.84 3.46h644.62q5.38 0 8.84-3.46t3.46-8.84v-457.7ZM480-521.62l325.61-212.99H155.39L480-521.62ZM145.39-695.39v7.39-31.41 1-16.2 15.69-1.3V-688v-7.39 470-470Z"/></symbol>
+  <symbol id="i-lock" viewBox="0 -960 960 960"><path fill="currentColor" d="M237.69-100q-23.59 0-40.64-17.05T180-157.690v-400.15q0-23.9 17.05-40.8t40.64-16.9h69.62v-91.77q0-71.89 50.44-122.29Q408.19-880 480.13-880q71.95 0 122.25 50.4 50.31 50.4 50.31 122.29v91.77h69.62q23.59 0 40.64 16.9t17.05 40.8v400.15q0 23.59-17.05 40.64T722.31-100H237.69Zm0-45.39h484.62q5.38 0 8.84-3.46t3.46-8.84v-400.15q0-5.39-3.46-8.85t-8.84-3.46H237.69q-5.38 0-8.84 3.46t-3.46 8.85v400.15q0 5.38 3.46 8.84t8.84 3.46Zm290.27-164.14q19.81-19.53 19.81-47.01 0-26.54-19.98-47.77-19.97-21.23-47.96-21.23-27.98 0-47.79 21.23t-19.81 48.27q0 27.04 19.98 46.54 19.97 19.5 47.96 19.5 27.98 0 47.79-19.53ZM352.69-615.54h254.62v-91.77q0-53.04-37.09-90.17t-90.08-37.13q-52.99 0-90.22 37.13t-37.23 90.17v91.77Zm-127.3 470.15v-424.76 424.76Z"/></symbol>
+  <symbol id="i-eye" viewBox="0 -960 960 960"><path fill="currentColor" d="M590-610q24.38 24.39 37.69 63.42 13.31 39.04 6.23 76.04 0 10.31-6.38 16.69-6.39 6.39-16.5 6.39-10.12 0-16.69-6.39-6.58-6.38-6.58-16.69 8.31-32.080-.19-60.46-8.5-28.38-29.35-48.23-19.85-20.85-48.92-28.85-29.08-8-60.16.7-9.92 0-16.88-6.2-6.96-6.19-7.35-16.3-.38-10.12 6-17.08 6.39-6.96 16.31-6.96 37.77-7.85 77.5 5.27Q564.46-635.54 590-610ZM487.31-734.61q-30.85 0-61.5 3.19-30.66 3.19-60.5 12.42-9.31 2.85-18.42-1-9.12-3.85-12.97-12.15-3.84-8.31 0-16.93 3.85-8.61 12.54-11.46 32.69-10.23 67.19-14.84 34.5-4.62 70.2-4.62 128.92 0 236.03 69.54Q827-640.92 885.08-526q3 6.38 5 12.69t2 13.31q0 7-1.7 13.31-1.69 6.31-4.69 12.69-21.85 45.15-52.31 83.19T764-320.85q-7.08 6.08-15.39 4.16-8.3-1.93-13.76-8.62-5.47-6.69-4.16-14.81 1.31-8.11 8.39-14.19 36-29.61 64.8-65.73 28.81-36.11 46.58-79.96-49.38-107.08-147.23-170.85-97.85-63.76-215.92-63.76ZM480-220q-127.92 0-233.46-70.04T77.69-472q-4.38-6.62-6.07-13.31-1.7-6.69-1.7-14.69 0-8 2.2-14.69 2.19-6.69 5.57-13.31 25.16-46.85 57.04-88 31.89-41.15 73.04-74.23L101.23-796.38q-6.69-6.7-6.57-15.81.11-9.12 6.57-16.19 7.08-7.08 16.31-7.08 9.23 0 16.31 7.08l689.46 689.46q6.07 6.07 6.07 14.69 0 8.61-6.07 15.69-6.46 7.69-15.7 7.69-9.23 0-16.3-7.07l-145.23-143q-39.85 16.53-81.46 23.73Q523-220 480-220ZM238.77-658.23q-43.69 29.38-76.81 69.54-33.11 40.15-53.04 88.69 51.62 109.31 153.43 171.96 101.8 62.65 223.34 62.65 32.85 0 64.93-2.65 32.07-2.65 61.15-17.19l-70.92-70.93q-14.39 7.54-29.85 9.74-15.46 2.19-31 2.19-64.85 0-110.31-45.46-45.46-45.46-45.46-110.31 0-15.54 2.69-30.81 2.7-15.27 9.24-30.04l-97.39-97.38ZM531.46-517Zm-106 53.38Z"/></symbol>
+  <symbol id="i-chart" viewBox="0 -960 960 960"><path fill="currentColor" d="M683.46-180q-12.26 0-20.55-8.29-8.3-8.3-8.3-20.56v-178.46q0-12.26 8.3-20.55 8.29-8.29 20.55-8.29h67.69q12.26 0 20.56 8.29 8.29 8.29 8.29 20.55v178.46q0 12.26-8.29 20.56-8.3 8.29-20.56 8.29h-67.69Zm-237.31 0q-12.26 0-20.55-8.29-8.29-8.3-8.29-20.56v-542.3q0-12.26 8.29-20.56 8.29-8.29 20.55-8.29h67.7q12.26 0 20.55 8.29 8.29 8.3 8.29 20.56v542.3q0 12.26-8.29 20.56-8.29 8.29-20.55 8.29h-67.7Zm-237.3 0q-12.26 0-20.56-8.29-8.29-8.3-8.29-20.56v-345.96q0-12.54 8.29-20.79 8.3-8.24 20.56-8.24h67.69q12.26 0 20.55 8.29 8.3 8.29 8.3 20.55v345.97q0 12.54-8.3 20.78-8.29 8.25-20.55 8.25h-67.69Z"/></symbol>
+  <symbol id="i-scale" viewBox="0 -960 960 960"><path fill="currentColor" d="M122.69-140q-9.92 0-16.3-6.39-6.39-6.38-6.39-16.3 0-9.93 6.39-16.31 6.38-6.39 16.3-6.39h334.62v-471.69q-27.16-7.07-48.62-27.96-21.46-20.88-28.92-49.57H224.23l114.54 283.46q3.62 8 3.92 17 .31 9-1.69 17.61-9 40.39-44.08 60.96Q261.85-335 222.69-335q-39.15 0-74.23-20.58-35.07-20.57-44.07-60.96-2-8.61-1.7-17.61.31-9 3.93-17l114.92-283.46h-58.85q-9.92 0-16.3-6.39-6.39-6.38-6.39-16.31 0-9.92 6.39-16.3 6.38-6.39 16.3-6.39h217.08q9.31-34.23 36.77-57.11Q444-860 480-860t63.46 22.89q27.46 22.88 36.77 57.11h217.08q9.92 0 16.3 6.39 6.39 6.38 6.39 16.3 0 9.93-6.39 16.31-6.38 6.39-16.3 6.39h-58.47l114.54 283.46q3.62 8 3.93 17 .3 9-1.7 17.61-9 40.39-44.07 60.96Q776.46-335 737.31-335q-39.16 0-74.23-20.58Q628-376.15 619-416.54q-2-8.61-1.69-17.61.3-9 3.92-17l114.92-283.46H580.23q-7.46 28.69-28.92 49.57-21.46 20.89-48.62 27.96v471.69h334.62q9.92 0 16.3 6.39 6.39 6.38 6.39 16.31 0 9.92-6.39 16.3-6.38 6.39-16.3 6.39H122.69Zm536.92-297.69H815l-77.69-194.77-77.7 194.77Zm-514.61 0h155.39l-77.7-194.77L145-437.69ZM480-700q24.08 0 40.69-17.11 16.62-17.12 16.62-40.2 0-24.07-16.62-40.69-16.61-16.61-40.69-16.61-23.08 0-40.19 16.61-17.12 16.62-17.12 40.69 0 23.08 17.12 40.2Q456.92-700 480-700Z"/></symbol>
+  <symbol id="i-phone" viewBox="0 -960 960 960"><path fill="currentColor" d="M775.38-140Q669-140 556-193.69q-113-53.7-210.81-151.7-97.8-98-151.5-210.8Q140-669 140-775.38q0-19.12 12.64-31.87T184.23-820h114.13q15.64 0 26.41 10.19 10.77 10.2 15.15 26.35l23.85 107.18q2.08 15.13-1 27.2-3.08 12.08-11.69 20.31l-94.39 91.92q26.77 45.93 56.54 85.08t64.39 73.54q37.38 38.38 79.53 70.08 42.16 31.69 90.24 57.61l90.76-93.38q10-11 22.39-14.81 12.39-3.81 25.84-1.81l97.08 21.39q16.15 3.61 26.35 16.26Q820-310.24 820-294.23v110q0 18.95-12.75 31.59T775.38-140ZM234-578l82.54-80.08q1.54-1.53 2.11-4.23.58-2.690.2-5L297-768.46q-.38-3.08-2.5-4.62-2.11-1.53-5.19-1.53h-98.54q-2.31 0-3.85 1.53-1.53 1.54-1.53 3.85.84 41.62 12.92 88.69Q210.39-633.46 234-578Zm356.31 349.15q41 20.16 89.77 31.39 48.77 11.23 89.15 12.46 2.31 0 3.85-1.54 1.53-1.54 1.53-3.85v-98.15q0-3.08-1.53-5.19-1.54-2.12-4.62-2.5l-90.69-18.69q-2.31-.39-4.04.19-1.73.58-3.65 2.11l-79.77 83.77ZM234-578Zm356.31 349.15Z"/></symbol>
+  <symbol id="i-arrow" viewBox="0 -960 960 960"><path fill="currentColor" d="M693.69-457.31h-491q-9.91 0-16.3-6.39-6.39-6.39-6.39-16.31 0-9.91 6.39-16.3 6.39-6.38 16.3-6.38h491L464-732q-6.31-6.76-6.69-15.84-.39-9.08 6.69-15.99 7.08-7.25 16-7.25t16 7.08l263.85 263.85q4.53 4.53 6.73 9.39 2.19 4.86 2.19 10.81t-2.19 10.76q-2.2 4.81-6.73 9.34L496-196q-6.69 6.69-15.73 6.88-9.04.2-16.27-6.88-7.08-7.23-7.08-16.08 0-8.84 7.08-15.54l229.69-229.690Z"/></symbol>
+  <symbol id="i-send" viewBox="0 -960 960 960"><path fill="currentColor" d="M765.15-453.15 180.46-207.62q-14.61 6-27.54-2.11Q140-217.85 140-233.46v-493.46q0-15.23 12.92-23.35 12.93-8.11 27.54-2.5l584.69 245.92q17.23 7.23 17.23 26.85t-17.23 26.85ZM185.39-260.31 710.54-480 185.39-701.92v168L403.92-480l-218.53 52.31v167.38Zm0 0v-441.61 441.61Z"/></symbol>
+  <symbol id="i-person" viewBox="0 -960 960 960"><path fill="currentColor" d="M384.69-530.31q-37.38-37.38-37.38-95.5 0-58.11 37.38-95.3 37.39-37.2 95.31-37.2t95.31 37.2q37.38 37.19 37.38 95.3 0 58.12-37.38 95.5-37.39 37.39-95.31 37.39t-95.31-37.39ZM180-233.85v-29.77q0-32.23 17.08-56.15t44.38-36.77q63.16-28.07 121.77-42.31 58.62-14.23 116.77-14.23t116.46 14.54q58.31 14.54 121.46 42 27.92 12.85 45 36.77T780-263.62v29.77q0 19.23-13.46 32.69-13.46 13.47-32.69 13.47h-507.7q-19.23 0-32.69-13.47Q180-214.62 180-233.85Zm45.39.77h509.22v-30.54q0-15.61-9.88-29.92-9.88-14.31-25.81-22.46-59-28.69-111.23-40.19-52.23-11.5-107.69-11.5t-108.5 11.5q-53.04 11.5-111.04 40.19-15.92 8.15-25.5 22.46-9.57 14.31-9.57 29.92v30.54Zm316.99-330.15q24.93-24.92 24.93-62.38 0-37.47-24.93-62.39-24.92-24.92-62.38-24.92T417.62-688q-24.93 24.92-24.93 62.39 0 37.46 24.93 62.38 24.92 24.92 62.38 24.92t62.38-24.92ZM480-625.61Zm0 392.53Z"/></symbol>
+  <symbol id="i-building" viewBox="0 -960 960 960"><path fill="currentColor" d="M94.62-183.08v-607.69q0-18.98 13.58-32.57 13.59-13.58 32.57-13.58h280.38q18.99 0 32.57 13.58 13.59 13.59 13.59 32.57v117.31h351.92q18.98 0 32.57 13.58 13.58 13.59 13.58 32.57v444.23q0 18.98-13.58 32.57-13.59 13.59-32.57 13.59H140.77q-18.98 0-32.57-13.59-13.58-13.59-13.58-32.57Zm45.38.77h118.46v-118.46H140v118.46Zm0-163.84h118.46v-118.08H140v118.08Zm0-163.47h118.46v-118.46H140v118.46Zm0-163.84h118.46v-118.08H140v118.08Zm163.85 491.15h118.07v-118.46H303.85v118.46Zm0-163.84h118.07v-118.08H303.85v118.08Zm0-163.47h118.07v-118.46H303.85v118.46Zm0-163.84h118.07v-118.08H303.85v118.08Zm163.46 491.15H820v-445.77H467.31v118.46H555v45.39h-87.69v118.08H555v45.38h-87.69v118.46Zm193.84-281.92v-45.39h45.39v45.39h-45.39Zm0 163.46v-45.38h45.39v45.38h-45.39Z"/></symbol>
+  <symbol id="m-mark" viewBox="0 0 44 44"><circle cx="22" cy="22" r="21" fill="#D1662A"/><circle cx="22" cy="22" r="16" fill="none" stroke="#FFF5E6" stroke-opacity=".45" stroke-dasharray="2.5 3"/><path d="M13 15.5h18a2.5 2.5 0 0 1 2.5 2.5v8a2.5 2.5 0 0 1-2.5 2.5h-9l-5 4v-4h-4a2.5 2.5 0 0 1-2.5-2.5v-8a2.5 2.5 0 0 1 2.5-2.5z" fill="#FFF5E6"/><circle cx="17" cy="22" r="1.6" fill="#D1662A"/><circle cx="22" cy="22" r="1.6" fill="#D1662A"/><circle cx="27" cy="22" r="1.6" fill="#D1662A"/></symbol>
+  <symbol id="logo" viewBox="739 482 442 116"><path fill="currentColor" d="M 801.51 492.66 C 803.75 496.30 804.86 500.52 804.86 505.32 C 804.86 509.20 804.16 512.88 802.75 516.35 C 801.35 519.75 799.41 522.43 796.92 524.42 C 794.28 526.49 791.26 528.10 787.87 529.26 C 784.48 530.33 780.51 530.87 775.96 530.87 C 772.57 530.87 768.56 530.5 763.93 529.75 C 774.35 530.25 781.96 528.39 786.75 524.17 C 791.63 519.87 794.07 513.71 794.07 505.69 C 794.07 497.17 791.84 491.26 787.37 487.95 C 782.99 484.56 776.83 482.94 768.89 483.11 C 766.57 483.11 764.17 483.19 761.69 483.36 L 761.69 558.66 C 761.69 563.04 762.98 565.93 765.54 567.34 C 768.10 568.66 770.50 569.32 772.74 569.32 L 739 569.32 C 741.23 569.32 743.63 568.66 746.19 567.34 C 748.75 565.93 750.03 563.04 750.03 558.66 L 750.03 491.67 C 750.03 487.87 748.80 485.39 746.32 484.23 C 743.92 483.07 741.64 482.49 739.49 482.49 C 743.05 482.49 748.13 482.41 754.75 482.25 C 762.85 482.08 768.19 482 770.75 482 C 779.02 482 785.55 482.70 790.35 484.10 C 795.23 485.51 798.95 488.36 801.51 492.66 Z"/><path fill="currentColor" d="M 926.30 507.66 C 923.40 508.47 920.96 510.05 918.97 512.40 C 917.71 513.85 916.39 516.06 915.04 519.05 L 894.01 570.72 L 885.60 591.20 C 884.61 593.64 883.48 595.32 882.21 596.22 C 881.04 597.22 879.64 597.71 878.01 597.71 C 876.29 597.71 874.89 597.22 873.80 596.22 C 872.72 595.23 872.18 594.01 872.18 592.56 C 872.18 591.29 872.58 590.16 873.40 589.17 C 874.30 588.17 875.57 587.67 877.20 587.67 C 878.10 587.67 879.05 588.13 880.05 589.03 C 881.04 589.94 881.76 590.39 882.21 590.39 C 883.12 590.48 883.89 590.16 884.52 589.44 C 885.25 588.81 885.97 587.72 886.69 586.19 L 893.47 569.91 L 869.06 514.44 C 867.88 512.17 866.39 510.50 864.58 509.42 C 862.87 508.33 861.15 507.75 859.43 507.66 L 883.03 507.66 C 881.58 507.83 880.32 508.33 879.23 509.15 C 878.24 509.87 877.74 510.91 877.74 512.26 C 877.74 512.90 877.87 513.62 878.15 514.44 L 893.20 549.57 C 893.92 551.19 894.60 552.37 895.24 553.09 C 895.87 553.82 896.64 554.17 897.54 554.17 C 898.35 554.17 899.03 553.82 899.58 553.09 C 900.12 552.28 900.62 551.37 901.07 550.38 C 901.61 549.29 902.02 548.48 902.29 547.94 L 913.55 520 L 914.09 518.37 C 914.63 517.01 914.90 515.75 914.90 514.57 C 914.90 510.77 912.14 508.47 906.63 507.66 Z"/><path fill="currentColor" d="M 853.49 522.98 C 851.05 518.10 847.79 514.21 843.72 511.32 C 839.65 508.42 835.36 506.98 830.84 506.98 C 827.04 506.98 824.01 507.97 821.75 509.96 C 819.49 511.95 818.36 514.75 818.36 518.37 C 818.36 521.08 819.53 523.66 821.89 526.10 C 824.33 528.54 828.67 530.49 834.91 531.93 C 843.32 533.83 849.15 536.27 852.40 539.26 C 855.66 542.24 857.28 546.13 857.28 550.92 C 857.28 554.26 856.42 557.43 854.71 560.41 C 853.08 563.31 850.55 565.66 847.11 567.47 C 843.77 569.28 839.70 570.18 834.91 570.18 C 829.39 570.18 824.91 569.55 821.48 568.28 C 818.04 567.01 815.56 565.93 814.02 565.03 C 812.57 564.03 811.67 563.44 811.31 563.26 L 810.90 546.31 C 811.98 548.93 813.57 551.87 815.65 555.12 C 817.73 558.38 820.39 561.05 823.65 563.13 C 825.82 564.57 828.26 565.71 830.97 566.52 C 833.78 567.33 836.44 567.74 838.98 567.74 C 842.50 567.74 845.39 566.97 847.66 565.43 C 850.01 563.90 851.36 561.59 851.73 558.51 C 851.82 558.07 851.86 557.39 851.86 556.48 C 851.86 552.96 850.37 549.88 847.39 547.26 C 844.49 544.55 839.52 542.37 832.46 540.75 C 825.23 538.94 820.17 536.68 817.27 533.97 C 814.47 531.16 813.02 527.64 812.93 523.39 C 812.93 520.22 813.75 517.28 815.37 514.57 C 817.09 511.77 819.58 509.55 822.83 507.92 C 826.18 506.21 830.21 505.35 834.91 505.35 C 839.79 505.35 843.72 506.03 846.71 507.38 C 849.78 508.65 852.04 509.91 853.49 511.18 Z"/><path fill="currentColor" d="M 985.00 488.73 L 1132.58 488.73 C 1159.18 488.73 1180.75 510.30 1180.75 536.91 C 1180.75 563.51 1159.18 585.08 1132.58 585.08 L 985.00 585.08 C 958.40 585.08 936.83 563.51 936.83 536.91 C 936.83 510.30 958.40 488.73 985.00 488.73 Z"/><path style="fill:var(--lb,#FFF5E6)" d="M 1099.51 537.08 C 1099.51 545.17 1101.07 551.52 1104.20 556.13 C 1107.39 560.67 1111.76 562.95 1117.31 562.95 C 1122.92 562.95 1127.29 560.67 1130.42 556.13 C 1133.61 551.52 1135.20 545.17 1135.20 537.08 C 1135.20 528.93 1133.61 522.58 1130.42 518.04 C 1127.29 513.43 1122.92 511.13 1117.31 511.13 C 1111.70 511.13 1107.33 513.43 1104.20 518.04 C 1101.07 522.58 1099.51 528.93 1099.51 537.08 Z M 1092.25 537.08 C 1092.25 530.35 1093.22 524.57 1095.17 519.72 C 1097.17 514.88 1100.07 511.19 1103.85 508.65 C 1107.62 506.05 1112.11 504.75 1117.31 504.75 C 1122.51 504.75 1127 506.05 1130.77 508.65 C 1134.55 511.19 1137.42 514.88 1139.37 519.72 C 1141.37 524.57 1142.38 530.35 1142.38 537.08 C 1142.38 543.82 1141.37 549.60 1139.37 554.44 C 1137.42 559.28 1134.55 562.98 1130.77 565.51 C 1127 568.05 1122.51 569.32 1117.31 569.32 C 1112.11 569.32 1107.62 568.05 1103.85 565.51 C 1100.07 562.98 1097.17 559.28 1095.17 554.44 C 1093.22 549.60 1092.25 543.82 1092.25 537.08 Z"/><path style="fill:var(--lb,#FFF5E6)" d="M 1085.19 545.23 C 1085.19 550.13 1084.16 554.41 1082.09 558.07 C 1080.03 561.68 1077.10 564.45 1073.32 566.40 C 1069.60 568.35 1065.26 569.32 1060.30 569.32 C 1055.34 569.32 1050.97 568.29 1047.19 566.23 C 1043.42 564.10 1040.49 561.15 1038.42 557.37 C 1036.36 553.53 1035.32 549.13 1035.32 544.17 C 1035.32 536.32 1036.80 529.5 1039.75 523.71 C 1042.71 517.92 1046.93 513.49 1052.42 510.42 C 1057.97 507.29 1064.47 505.73 1071.91 505.73 L 1071.91 511.13 C 1065.65 511.13 1060.19 512.67 1055.52 515.74 C 1050.91 518.81 1047.46 522.97 1045.16 528.23 C 1049.35 524.21 1054.96 522.20 1061.99 522.20 C 1066.59 522.20 1070.64 523.21 1074.12 525.21 C 1077.66 527.16 1080.38 529.91 1082.27 533.45 C 1084.22 536.94 1085.19 540.86 1085.19 545.23 Z M 1042.85 544.79 C 1042.85 550.22 1044.45 554.59 1047.64 557.90 C 1050.89 561.15 1055.14 562.77 1060.39 562.77 C 1065.82 562.77 1070.16 561.23 1073.41 558.16 C 1076.72 555.03 1078.37 550.78 1078.37 545.41 C 1078.37 542.04 1077.64 539.03 1076.16 536.37 C 1074.68 533.66 1072.58 531.53 1069.87 530 C 1067.15 528.40 1064.05 527.60 1060.57 527.60 C 1057.08 527.60 1053.98 528.37 1051.27 529.91 C 1048.61 531.39 1046.55 533.45 1045.07 536.11 C 1043.59 538.71 1042.85 541.60 1042.85 544.79 Z"/><path style="fill:var(--lb,#FFF5E6)" d="M 1003.06 569.32 C 995.56 569.32 989.54 567.5 984.99 563.83 C 980.44 560.11 977.85 554.98 977.20 548.42 L 984.19 548.42 C 984.85 553.08 986.88 556.72 990.31 559.32 C 993.79 561.85 998.28 563.12 1003.77 563.12 C 1009.14 563.12 1013.34 561.85 1016.35 559.32 C 1019.42 556.78 1020.96 553.23 1020.96 548.69 C 1020.96 545.03 1019.30 542.19 1016 540.18 C 1012.69 538.12 1008.08 537.08 1002.17 537.08 L 991.28 537.08 L 991.28 531.50 L 1002.26 531.50 C 1007.17 531.50 1011.00 530.53 1013.78 528.58 C 1016.55 526.63 1017.94 523.94 1017.94 520.52 C 1017.94 517.21 1016.64 514.64 1014.05 512.81 C 1011.51 510.92 1007.96 509.98 1003.42 509.98 C 998.34 509.98 994.21 511.25 991.01 513.79 C 987.89 516.27 986 519.75 985.35 524.24 L 978.88 524.24 C 979.47 518.04 981.92 513.20 986.23 509.71 C 990.60 506.23 996.36 504.49 1003.51 504.49 C 1010.30 504.49 1015.58 505.87 1019.36 508.65 C 1023.20 511.37 1025.12 515.17 1025.12 520.08 C 1025.12 523.97 1024.03 527.13 1021.84 529.55 C 1019.71 531.92 1016.76 533.39 1012.98 533.98 C 1017.76 534.51 1021.49 536.17 1024.14 538.94 C 1026.86 541.66 1028.22 545.26 1028.22 549.75 C 1028.22 555.89 1026.00 560.70 1021.57 564.19 C 1017.15 567.61 1010.98 569.32 1003.06 569.32 Z"/></symbol>
+</svg>
+
+<header>
+  <div class="in hd">
+    <a class="brand" href="#inicio" aria-label="Psy360 Escuta, início">
+      <svg class="mark" aria-hidden="true"><use href="#m-mark"/></svg>
+      <svg class="logo" viewBox="0 0 442 116" aria-hidden="true"><use href="#logo"/></svg>
+      <span class="brand-t"><span class="nm">Escuta</span><span class="tg">Gratuito para trabalhadores e público geral</span></span>
+    </a>
+    <nav aria-label="Seções">
+      <a href="#inicio" data-v="inicio">Início</a>
+      <a href="#exemplos" data-v="exemplos">Exemplos<span class="lg">&nbsp;de relatos</span></a>
+      <a href="#nr1" data-v="nr1">NR-1<span class="lg">&nbsp;e seus direitos</span></a>
+    </nav>
+    <a class="btn hcta" href="#relatar">Fazer um relato <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+  </div>
+  <div class="demo"><div class="in"><b>Simulação</b><a href="#relatar" id="t1">1. Trabalhador relata</a><a href="#empresa" id="t2">2. Empresa recebe por e-mail</a></div></div>
+</header>
+
+<main>
+<!-- INÍCIO -->
+<section class="view" id="v-inicio">
+  <div class="hero"><div class="in">
+    <div>
+      <p class="eyebrow">Gratuito para trabalhadores e público geral</p>
+      <h1>Riscos psicossociais no trabalho? Aqui você pode falar com segurança.</h1>
+      <p class="lede">Fatores de risco psicossociais são condições de trabalho que podem prejudicar sua saúde e seu bem-estar. Alguma situação no trabalho está afetando você? Conte o que acontece de forma anônima. A Psy360 encaminha seu relato à empresa, preservando sua identidade.</p>
+      <ul class="tags"><li>Sobrecarga</li><li>Assédio</li><li>Falta de apoio</li><li>Metas abusivas</li><li>Isolamento</li><li>Conflitos</li></ul>
+      <div class="acts"><a class="btn" href="#relatar">Fazer um relato anônimo <svg aria-hidden="true"><use href="#i-arrow"/></svg></a><a class="btn ghost-l" href="#exemplos">Ver exemplos</a></div>
+      <div class="trust"><span><svg><use href="#i-check"/></svg>Gratuito</span><span><svg><use href="#i-check"/></svg>Sem cadastro</span><span><svg><use href="#i-check"/></svg>Relato anônimo</span><span><svg><use href="#i-check"/></svg>Nada é publicado</span></div>
+    </div>
+    <div class="art">
+      <svg class="env anim" viewBox="0 -60 440 420" role="img" aria-label="Um relato entra no envelope, que é lacrado com o selo Psy360">
+        <defs>
+          <radialGradient id="glow" cx=".5" cy=".45" r=".55"><stop offset="0" stop-color="#D1662A" stop-opacity=".38"/><stop offset="1" stop-color="#D1662A" stop-opacity="0"/></radialGradient>
+          <linearGradient id="pap" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF5E6"/><stop offset="1" stop-color="#FFF5E6"/></linearGradient>
+          <linearGradient id="back" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E9E2D8"/><stop offset="1" stop-color="#E9E2D8"/></linearGradient>
+          <linearGradient id="flap" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F4ECDF"/><stop offset="1" stop-color="#F4ECDF"/></linearGradient>
+        </defs>
+        <g class="halo" fill="none" stroke="#FFF5E6" stroke-opacity=".4" stroke-width="1.5"><circle cx="220" cy="185" r="58"/><circle cx="220" cy="185" r="116"/><circle cx="220" cy="185" r="174"/><circle cx="220" cy="185" r="19" fill="#D1662A" stroke="none"/></g>
+        <rect x="50" y="100" width="340" height="220" rx="14" fill="url(#back)"/>
+        <path class="flap-open" d="M50 100 L220 -10 L390 100Z" fill="url(#back)"/>
+        <g class="letter"><g transform="rotate(-2 220 105)"><rect x="110" y="40" width="220" height="130" rx="8" fill="#FFF5E6"/>
+          <path d="M134 74h140M134 94h172M134 114h110M134 134h150" stroke="#21385A" stroke-opacity=".22" stroke-width="6" stroke-linecap="round"/></g></g>
+        <path d="M50 102 L50 306 Q50 320 64 320 L376 320 Q390 320 390 306 L390 102 L220 230Z" fill="url(#pap)"/>
+        <path d="M54 316 L196 214 M386 316 L244 214" stroke="#DCD7D0" stroke-width="2" fill="none"/>
+        <path class="flap-shut" d="M50 100 L220 232 L390 100Z" fill="url(#flap)"/>
+        <g class="seal-g"><rect x="172" y="206" width="96" height="40" rx="20" fill="#D1662A"/></g>
+      </svg>
+    </div>
+  </div></div>
+
+  <div class="biz"><div class="in"><div class="biz-c">
+    <div class="biz-i" aria-hidden="true"><svg><use href="#i-building"/></svg></div>
+    <div class="biz-t"><p class="biz-k">Para empresas</p><h2>Gostaria de levar o Escuta para dentro da sua empresa?</h2><p>Acompanhe seus trabalhadores e obtenha métricas exclusivas sobre o seu negócio.</p></div>
+    <a class="btn" href="https://wa.me/554892082609?text=Ol%C3%A1!%20Quero%20levar%20o%20Psy360%20Escuta%20para%20a%20minha%20empresa." target="_blank" rel="noopener">Fale com a gente <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+  </div></div></div>
+
+  <div class="band"><div class="in">
+    <div class="head c">
+      <p class="eyebrow">Sobre o serviço</p>
+      <h2 class="h2">Um serviço para ajudar quem trabalha e quem emprega.</h2>
+      <p class="lede">Um canal gratuito da Psy360 para relatos sobre riscos psicossociais. Quem trabalha ganha um jeito seguro de contar o que acontece. A empresa fica sabendo a tempo de agir e prevenir.</p>
+    </div>
+    <div class="bridge">
+      <article class="card side">
+        <div class="badge" style="background:var(--bg);color:var(--ink)"><svg><use href="#i-person"/></svg></div>
+        <p class="who">Para quem trabalha</p>
+        <h3>Ser ouvido, sem se expor</h3>
+        <ul class="checks"><li><svg><use href="#i-check"/></svg>Conte com suas palavras, numa conversa</li><li><svg><use href="#i-check"/></svg>Sua identidade fica protegida</li><li><svg><use href="#i-check"/></svg>Gratuito e sem cadastro</li></ul>
+      </article>
+      
+      <article class="card side co">
+        <div class="badge"><svg><use href="#i-building"/></svg></div>
+        <p class="who">Para as empresas</p>
+        <h3>Enxergar antes de virar problema</h3>
+        <ul class="checks"><li><svg><use href="#i-check"/></svg>Sinais antes de afastamentos e processos</li><li><svg><use href="#i-check"/></svg>Apoio para cuidar das pessoas, como pede a NR-1</li><li><svg><use href="#i-check"/></svg>Sem nenhuma exposição pública</li></ul>
+      </article>
+    </div>
+  </div></div>
+
+  <div class="band alt"><div class="in">
+    <div class="head c"><p class="eyebrow">Como funciona</p><h2 class="h2">Três passos, poucos minutos.</h2></div>
+    <div class="steps">
+      <div class="step"><div class="num"><svg><use href="#i-chat"/></svg></div><small>Passo 1</small><h3>Você conta, anonimamente</h3><p>O relato é anônimo: não pedimos seu nome nem dados pessoais. Uma conversa com nosso agente organiza o relato e você aprova antes do envio.</p></div>
+      <div class="step"><div class="num"><svg><use href="#i-shield"/></svg></div><small>Passo 2</small><h3>A Psy360 protege</h3><p>Nossa IA Responsável revisa o relato anônimo, agrupa com outros da mesma empresa e confere que nada identifica quem relatou.</p></div>
+      <div class="step"><div class="num"><svg><use href="#i-mail"/></svg></div><small>Passo 3</small><h3>A empresa recebe</h3><p>O RH recebe os relatos por e-mail, organizados pelos fatores de risco da NR-1.</p></div>
+    </div>
+    <div style="text-align:center;margin-top:36px"><a class="btn" href="#relatar">Começar meu relato anônimo <svg aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+  </div></div>
+
+  <div class="band"><div class="in">
+    <div class="head"><p class="eyebrow">Exemplos de relatos</p><h2 class="h2">Não precisa ser grave para relatar.</h2><p class="lede">Situações que se repetem e afetam o bem-estar no trabalho também contam. Veja alguns relatos de trabalhadores.</p></div>
+    <div class="exs" id="exPrev"></div>
+    <div style="margin-top:28px"><a class="btn sec" href="#exemplos">Ver todos os exemplos <svg aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+  </div></div>
+
+  <div class="band alt"><div class="in">
+    <div class="head"><p class="eyebrow">Observatório</p><h2 class="h2">O que os relatos mostram.</h2><p class="lede">Só dados agregados e anônimos, por setor e tipo de risco. Nunca o nome de uma empresa.</p></div>
+    <div class="obs">
+      <div class="card"><div class="bars" id="bars"></div></div>
+      <div class="kpis">
+        <div class="kpi"><b>1.284</b><span>relatos no trimestre</span></div>
+        <div class="kpi"><b>312</b><span>empresas que receberam relatos</span></div>
+        <div class="kpi"><b>58%</b><span>falam de sobrecarga ou falta de apoio</span></div>
+        <div class="kpi"><b>Varejo</b><span>setor com mais relatos de sobrecarga</span></div>
+      </div>
+    </div>
+    <p class="note">Números fictícios, apenas para a simulação.</p>
+  </div></div>
+
+  <div class="band never"><div class="in">
+    <div class="head c"><p class="eyebrow">Nossos compromissos</p><h2 class="h2">O que você pode esperar da Psy360 Escuta.</h2></div>
+    <div class="commit">
+      <div class="card"><div class="badge"><svg><use href="#i-chat"/></svg></div><h3>Conversar, não preencher formulário</h3><p>O agente ajuda você a contar com clareza, classifica pelos 10 fatores de risco psicossocial e tira detalhes que identificam quem relata. Tudo antes de qualquer envio.</p></div>
+      <div class="card"><div class="badge"><svg><use href="#i-eye"/></svg></div><h3>Nunca revelar quem relatou</h3><p>Não pedimos seu nome nem dados pessoais. Em equipes pequenas, onde um detalhe identifica a pessoa, o relato só segue com a sua autorização.</p></div>
+      <div class="card"><div class="badge"><svg><use href="#i-chart"/></svg></div><h3>Nunca expor empresas</h3><p>Não há ranking, nota pública nem lista de reclamações. O relato vai só para a empresa.</p></div>
+      <div class="card"><div class="badge"><svg><use href="#i-scale"/></svg></div><h3>Nunca julgar ou diagnosticar</h3><p>Tratamos de condições de trabalho. A apuração e as medidas são da empresa, com apoio de especialistas.</p></div>
+      <div class="card urg"><div class="badge" style="background:var(--card)"><svg><use href="#i-phone"/></svg></div><h3>Orientar quando é urgente</h3><p>Se você está pensando em se machucar, ligue para o <b>CVV, 188</b> (24 horas, gratuito). Violência ou crime: procure a polícia (190) ou o Ministério Público do Trabalho.</p></div>
+    </div>
+  </div></div>
+
+  <div class="band" style="padding-top:0"><div class="in">
+    <div class="strip"><div><h2>Você sabe o que a NR-1 garante a você?</h2><p>Perguntas frequentes e os 10 fatores de risco, em linguagem clara.</p></div><a class="btn light" href="#nr1">Ler o guia <svg aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+  </div></div>
+</section>
+
+<!-- RELATAR -->
+<section class="view" id="v-relatar">
+  <div class="band" style="padding-top:clamp(32px,5vw,56px)"><div class="in">
+    <div class="head" style="margin-bottom:24px"><p class="eyebrow">Fazer um relato anônimo</p><h2 class="h2">Conte com suas palavras.</h2><p class="lede">Seu relato é anônimo e leva poucos minutos. Você revisa tudo antes de enviar, e seu nome não aparece em nenhum momento.</p></div>
+    <div class="chat-wrap">
+      <div class="chat">
+        <div class="chat-h"><svg class="mark" aria-hidden="true"><use href="#m-mark"/></svg><div><b>Agente Psy360 Escuta</b><small><svg><use href="#i-lock"/></svg>Conversa anônima e protegida</small></div></div>
+        <div class="prog"><span id="pl">Passo 1 de 6</span><div class="t"><div id="pb" style="width:0"></div></div></div>
+        <div class="feed" id="feed" aria-live="polite"></div>
+        <div class="comp" id="comp"></div>
+      </div>
+      <div class="aside">
+        <div class="card done-card" id="doneBox" hidden><h3>Relato enviado</h3><p>A Psy360 vai enviar o relato à empresa por e-mail. Você não precisa fazer mais nada.</p></div>
+        <div class="card"><h3>Como protegemos você</h3><ul><li>Não pedimos seu nome nem dados pessoais.</li><li>O agente retira detalhes que podem identificar você, e você vê o resultado.</li><li>Nada é enviado sem a sua aprovação.</li></ul></div>
+        <div class="card urg"><h3>Se for urgente</h3><ul><li>Se você está pensando em se machucar, ligue para o <b>CVV, 188</b> (24 horas, gratuito).</li><li>Violência ou crime: polícia (190) ou Ministério Público do Trabalho.</li></ul></div>
+      </div>
+    </div>
+  </div></div>
+</section>
+
+<!-- EXEMPLOS -->
+<section class="view" id="v-exemplos">
+  <div class="band" style="padding-top:clamp(32px,5vw,56px)"><div class="in">
+    <div class="head"><p class="eyebrow">Exemplos de relatos anônimos</p><h2 class="h2">Que tipo de situação pode ser relatada?</h2><p class="lede">Relatos de trabalhadores, organizados pelos 10 fatores de risco psicossocial.</p></div>
+    <div class="filt" id="filt" role="group" aria-label="Filtrar por tipo de risco"></div>
+    <div id="exs"></div>
+    <div class="strip" style="margin-top:36px"><div><h2>Reconheceu algo parecido?</h2><p>Conte com suas palavras. Sua identidade fica protegida.</p></div><a class="btn" href="#relatar">Fazer um relato <svg aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+  </div></div>
+</section>
+
+<!-- NR-1 -->
+<section class="view" id="v-nr1">
+  <div class="band" style="padding-top:clamp(32px,5vw,56px)"><div class="in faq-wrap">
+    <div class="head"><p class="eyebrow">NR-1 e seus direitos</p><h2 class="h2">Perguntas frequentes</h2><p class="lede">O que mudou com a NR-1, o que a empresa precisa fazer e quais são os fatores de risco.</p></div>
+    <div class="faq">
+      <details open><summary>O que é a NR-1?</summary><div class="a">É a Norma Regulamentadora nº 1, do Ministério do Trabalho e Emprego (MTE). Ela estabelece as regras gerais de segurança e saúde no trabalho, incluindo a obrigação das empresas de identificar perigos, avaliar riscos e adotar medidas de prevenção. Esse processo é chamado de Gerenciamento de Riscos Ocupacionais (GRO) e inclui os fatores de risco psicossociais relacionados ao trabalho.</div></details>
+      <details><summary>O que mudou?</summary><div class="a">A Portaria MTE nº 1.419/2024 atualizou a NR-1, incluindo expressamente os fatores de risco psicossociais relacionados ao trabalho no Gerenciamento de Riscos Ocupacionais (GRO). Desde 26 de maio de 2026, a norma determina de forma explícita que as empresas identifiquem esses fatores, avaliem os riscos e adotem medidas de prevenção para situações como sobrecarga de trabalho, assédio e falta de apoio.</div></details>
+      <details><summary>Desde quando vale?</summary><div class="a">A nova redação da NR-1 entrou em vigor em 26 de maio de 2026, incluindo expressamente a gestão dos riscos psicossociais relacionados ao trabalho. Após o período inicial de orientação da fiscalização, as empresas que descumprem essas exigências estão sujeitas a autuações e penalidades.</div></details>
+      <details><summary>O que são riscos psicossociais?</summary><div class="a">São riscos à saúde física e mental decorrentes de fatores relacionados às condições, à organização, à gestão e às relações de trabalho. Exemplos desses fatores são a sobrecarga, o assédio, a falta de autonomia e a falta de apoio. O objetivo da Escuta não é avaliar a saúde mental do trabalhador, mas identificar aspectos do trabalho que podem prejudicar sua saúde e seu bem-estar.</div></details>
+      <details><summary>Quais são os fatores de risco psicossocial?</summary><div class="a">A Psy360 trabalha com 10 fatores de risco psicossociais, consolidados a partir do guia do Ministério do Trabalho e Emprego (MTE) sobre a NR-1, considerando também referenciais internacionais, como a ISO 45003 e as diretrizes da Organização Internacional do Trabalho (OIT).<ul id="fac" style="list-style:none;padding-left:0"></ul><p style="margin-top:12px">A presença desses fatores não significa, necessariamente, que haverá adoecimento. O risco depende das características da exposição e das medidas de prevenção adotadas pela empresa.</p></div></details>
+      <details><summary>O que a empresa precisa fazer?</summary><div class="a">Identificar esses riscos, avaliá-los, incluí-los no inventário de riscos e no plano de ação do PGR, adotar medidas de prevenção e acompanhar os resultados. A norma também prevê que os trabalhadores sejam consultados sobre a percepção dos riscos.</div></details>
+      <details><summary>Eu tenho direito de ser ouvido?</summary><div class="a">Sim. A NR-1 estabelece que a empresa deve garantir mecanismos de participação dos trabalhadores no gerenciamento dos riscos ocupacionais, incluindo a consulta sobre sua percepção das condições de trabalho. Pesquisas, conversas, canais de relato e a CIPA (Comissão Interna de Prevenção de Acidentes e de Assédio), quando houver, são formas de exercer esse direito. Você também tem direito de receber informações sobre os riscos identificados e as medidas de prevenção previstas pela empresa.</div></details>
+      <details><summary>Minha empresa é obrigada a ter canal de denúncia?</summary><div class="a">Empresas com CIPA devem ter procedimentos para receber e acompanhar denúncias de assédio, segundo a Lei 14.457/2022. Se a sua empresa tem um canal interno, você pode usá-lo. A Psy360 Escuta é mais um caminho, independente e anônimo.</div></details>
+      <details><summary>Posso sofrer represália por relatar?</summary><div class="a">Você tem o direito de relatar situações de risco no trabalho sem sofrer retaliações. Ameaças, perseguições, constrangimentos ou outras formas de tratamento prejudicial em resposta ao seu relato são práticas que devem ser combatidas.<p style="margin-top:12px">Para proteger sua identidade, a Psy360 Escuta remove informações que possam identificar você antes de encaminhar o relato à empresa. Caso sofra alguma represália, registre o ocorrido e procure orientação junto ao seu sindicato ou ao Ministério Público do Trabalho (MPT).</p></div></details>
+      <details><summary>Por que o serviço é gratuito? Quem é a Psy360?</summary><div class="a">A Psy360 é uma empresa especializada em gestão inteligente e responsável de riscos psicossociais no trabalho. Seu modelo de negócio é baseado na prestação de serviços às organizações.<p style="margin-top:12px">A Psy360 Escuta é uma iniciativa gratuita que busca ampliar o acesso dos trabalhadores a canais de escuta e contribuir para ambientes de trabalho mais saudáveis e seguros. O serviço é independente: seu relato é encaminhado à empresa mesmo que ela não seja cliente da Psy360, com medidas de proteção da sua identidade.</p></div></details>
+      <details><summary>O que a Psy360 faz com o meu relato?</summary><div class="a">Organiza o relato, protege sua identidade e envia à empresa por e-mail. A Psy360 não julga casos nem substitui a apuração da empresa ou das autoridades.</div></details>
+      <details><summary>A NR-1 trata de doença mental?</summary><div class="a">Não diretamente. A norma trata das condições de trabalho que causam risco. Se você está adoecendo, procure um profissional de saúde. Quando a doença tem relação com o trabalho, o médico pode avaliar a emissão da CAT (Comunicação de Acidente de Trabalho).</div></details>
+    </div>
+    <p class="note">Este guia é informativo e não substitui orientação jurídica ou de saúde.</p>
+  </div></div>
+</section>
+
+<!-- EMPRESA -->
+<section class="view" id="v-empresa">
+  <div class="band" style="padding-top:clamp(32px,5vw,56px)"><div class="in" id="emp"></div></div>
+</section>
+</main>
+
+<a class="btn mcta" href="#relatar">Fazer um relato anônimo <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+
+<footer><div class="in">
+  <div class="ft">
+    <div><span class="brand"><svg class="logo" viewBox="0 0 442 116" role="img" aria-label="Psy360"><use href="#logo"/></svg><span class="brand-t"><span class="nm">Escuta</span></span></span><p style="margin-top:16px;max-width:40ch">Um serviço da Psy360, gratuito para trabalhadores e para o público geral. Gestão de riscos psicossociais com IA responsável. Tecnologia Little Box.</p></div>
+    <div><h4>Para trabalhadores</h4><ul><li><a href="#relatar">Fazer um relato</a></li><li><a href="#exemplos">Exemplos de relatos</a></li><li><a href="#nr1">NR-1 e seus direitos</a></li></ul></div>
+    <div><h4>Para empresas</h4><ul><li><a href="#empresa">Como a empresa recebe</a></li><li><a href="https://wa.me/554892082609?text=Ol%C3%A1!%20Quero%20levar%20o%20Psy360%20Escuta%20para%20a%20minha%20empresa." target="_blank" rel="noopener">WhatsApp (48) 9208-2609</a></li></ul></div>
+  </div>
+  <div class="fb">Gratuito para trabalhadores. A Psy360 oferece serviços de gestão de riscos psicossociais para empresas. Na simulação, a empresa, o relato do chat e os números são fictícios.</div>
+</div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const ic=n=>`<svg aria-hidden="true"><use href="#i-${n}"/></svg>`;
+
+/* observatório */
+const OBS=[['Demandas inadequadas no trabalho (sobrecarga ou subcarga)',34],['Falta de suporte/apoio e más relações no trabalho',21],['Assédio de qualquer natureza no trabalho',17],['Baixa clareza de papel/função',12],['Má gestão de mudanças organizacionais',9],['Trabalho em condições de difícil comunicação, remoto ou isolado',7]];
+$('#bars').innerHTML=OBS.map(([n,v])=>`<div class="bar"><div class="l"><span>${n}</span><b>${v}%</b></div><div class="t"><div style="width:${v/34*100}%"></div></div></div>`).join('');
+
+/* fatores */
+const FAC=[
+ ['Assédio de qualquer natureza no trabalho','humilhações, intimidações, perseguições, constrangimentos, discriminação, assédio moral ou sexual'],
+ ['Má gestão de mudanças organizacionais','mudanças realizadas sem planejamento, comunicação adequada, orientação ou apoio aos trabalhadores'],
+ ['Baixa clareza de papel/função','responsabilidades, tarefas e expectativas pouco claras ou contraditórias'],
+ ['Baixas recompensas e reconhecimento','falta de valorização, reconhecimento ou retorno adequado pelo esforço e pelas contribuições no trabalho'],
+ ['Falta de suporte/apoio e más relações no trabalho','ausência de apoio das lideranças ou dos colegas, conflitos interpessoais, hostilidade e dificuldades de colaboração'],
+ ['Baixo controle no trabalho/falta de autonomia','pouca possibilidade de participar de decisões, organizar as próprias atividades ou influenciar a forma como o trabalho é realizado'],
+ ['Baixa justiça organizacional','tratamento desigual, favorecimentos, decisões arbitrárias e falta de transparência nos critérios e procedimentos da empresa'],
+ ['Eventos violentos ou traumáticos','exposição a agressões, ameaças, acidentes graves ou outras situações potencialmente traumáticas durante o trabalho'],
+ ['Demandas inadequadas no trabalho (sobrecarga ou subcarga)','excesso ou insuficiência de tarefas, pressão por resultados, ritmo intenso, jornadas excessivas, monotonia ou exigências emocionais inadequadas'],
+ ['Trabalho em condições de difícil comunicação, remoto ou isolado','dificuldades de acesso à informação, à comunicação, à interação com colegas ou ao suporte necessário para realizar o trabalho']];
+$('#fac').innerHTML=FAC.map(([a,b],k)=>`<li><b>${k+1}. ${a}:</b> ${b}.</li>`).join('');
+
+/* exemplos */
+const EX=[[8, "Sobrecarga", "Corporativo", "Com o corte de pessoal no departamento, assumi as rotinas de três colegas sem aumento de prazo. Recebo mais de duzentos e-mails por dia e almoço na frente do computador para dar conta das entregas. Passei a ter taquicardia no fim da tarde e não consigo desligar a mente na hora de dormir."], [8, "Subcarga e Monotonia", "Administrativo", "Fui transferido para um setor onde minha única função é conferir códigos repetitivos em uma planilha durante oito horas seguidas, sem nenhum desafio intelectual. A monotonia extrema e a sensação de estar desperdiçando minha capacidade me deixam exausto mentalmente e profundamente desmotivado."], [5, "Controle Rígido", "Call Center", "Meu tempo é cronometrado segundo a segundo. Preciso pedir autorização no sistema até para ir ao banheiro, com limite de cinco minutos por turno, e não tenho autonomia para resolver problemas simples fora do roteiro. A falta de controle sobre o próprio corpo e trabalho me causou crises de choro antes do expediente."], [5, "Microgerenciamento", "Tecnologia", "Mesmo sendo analista sênior, não posso enviar um e-mail ou alterar uma linha de código sem três aprovações. Além disso, instalaram um programa que tira fotos da minha tela a cada dez minutos. Essa vigilância constante destruiu minha autoconfiança e gerou ansiedade generalizada."], [2, "Ordens Contraditórias", "Consultoria", "Respondo a dois gestores diferentes que não se comunicam. Um manda entregar o projeto rápido sem revisão, e o outro me cobra formalmente quando aparece um erro na auditoria. Vivo pisando em ovos, sabendo que qualquer escolha que eu fizer vai gerar uma bronca."], [2, "Falta de Definição", "Serviço Público", "Assumi uma coordenação recém-criada sem descrição de cargo nem fluxos definidos. Passo o dia resolvendo demandas que deveriam ser de outros setores, mas na avaliação semestral sou cobrado por indicadores que nunca me foram apresentados."], [4, "Omissão da Liderança", "Varejo", "Fui promovido a gerente de loja sem treinamento. Sempre que peço orientação ou reforço na equipe para bater as metas, meu supervisor diz que 'cargo de confiança serve para resolver problema, não para trazer demanda'. O sentimento de abandono me levou a um quadro depressivo."], [4, "Falta de Apoio Operacional", "Supermercados", "Colocaram uma operadora novata sozinha no caixa rápido em véspera de feriado, sem fiscal por perto para liberar cancelamentos. Quando a fila travou e os clientes começaram a gritar, o gerente apareceu apenas para repreendê-la em público."], [4, "Hostilidade entre Equipes", "Logística", "O setor de vendas e o setor de expedição vivem em guerra aberta. Quando uma entrega atrasa, um departamento culpa o outro nos grupos de mensagens, com ironias, fofocas e boicote de informações. O clima hostil torna o ambiente insuportável desde a hora em que bato o ponto."], [0, "Falta de Civilidade", "Escritório", "Na minha equipe, o sarcasmo e os comentários passivo-agressivos são tratados como brincadeira normal. Quem pede ajuda é ridicularizado nas reuniões. Parei de tirar dúvidas por medo de exposição e desenvolvi gastrite nervosa pelo estresse diário."], [0, "Assédio Moral", "Indústria", "Depois que voltei de uma licença médica, meu encarregado passou a me chamar de 'encostado' na frente da linha de produção e me mandava varrer o pátio no sol forte para me humilhar e forçar meu pedido de demissão."], [3, "Falta de Reconhecimento", "Educação", "Preparo aulas adaptadas de madrugada, compro material didático com meu próprio salário e recupero alunos fora do horário. No fim do ano, a direção não faz um único elogio, corta o bônus por critérios opacos e ainda cobra por que as notas não subiram mais."], [6, "Favoritismo e Injustiça", "Corporativo", "Trabalhei dois anos liderando as entregas mais difíceis da área com promessa de promoção. Na hora de abrir a vaga, escolheram um amigo pessoal do gerente que tinha acabado de entrar e não conhecia o processo. A sensação de injustiça acabou com minha saúde emocional."], [1, "Fusão sem Transparência", "Setor Bancário", "A diretoria anunciou uma reestruturação e trocou todo o sistema em uma sexta-feira, sem treinamento e sem dizer quem continuaria empregado. Passamos meses trabalhando sob boatos de corte em massa, cometendo erros por falta de instrução e sofrendo crises de pânico."], [1, "Mudança Brusca de Turno", "Produção", "Alteraram nosso horário fixo para escala rotativa de madrugada com apenas dois dias de aviso prévio, sem consultar quem tinha filhos ou fazia faculdade. Meu sono entrou em colapso e desenvolvi hipertensão e insônia crônica."], [9, "Isolamento no Home Office", "Tecnologia", "Trabalho 100% remoto há dois anos sem nenhuma reunião de alinhamento ou contato humano com a equipe. Recebo tarefas por um sistema automatizado e passo semanas sem ouvir a voz de ninguém da empresa. A solidão profissional e a desconexão me levaram ao esgotamento."], [9, "Barreiras de Comunicação", "Construção Civil", "Na obra, as ordens mudam três vezes no mesmo dia, mas a informação nunca chega corretamente para quem está na execução. Quando o serviço sai errado por falha de comunicação da engenharia, a culpa recai toda sobre os operários."], [8, "Hiperconectividade", "Corporativo", "Meu celular corporativo não tem descanso. Recebo mensagens do gestor aos domingos à noite e durante as férias cobrando relatórios. Se demoro quinze minutos para responder, recebo cobrança no grupo. Não consigo dar atenção aos meus filhos e vivo em alerta permanente."], [7, "Exigência Emocional e Trauma", "Saúde", "Trabalho na triagem de um pronto-socorro público lidando com acidentes graves, óbitos e agressões verbais de acompanhantes desesperados. Após um paciente falecer na recepção e a família ameaçar a equipe, tivemos que continuar o plantão sem nenhum acolhimento psicológico. Hoje tenho pesadelos e tremores toda vez que ouço uma sirene."], [3, "Esforço sem Retorno", "Atendimento", "Bati todas as metas do semestre e cobri as férias de dois colegas sem receber nada a mais. Na reunião de resultados, o gerente agradeceu só a outra equipe. Meu salário está congelado há três anos e, quando perguntei sobre isso, ouvi que 'tem fila de gente querendo a sua vaga'."], [6, "Regras Desiguais", "Varejo", "Quando chego cinco minutos atrasado, levo advertência por escrito. Os colegas mais próximos da supervisora chegam tarde toda semana e nada acontece. A escala de folgas nunca é divulgada: as melhores datas vão sempre para as mesmas pessoas, sem nenhuma explicação."], [7, "Assalto Durante o Trabalho", "Transporte", "Sou motorista de ônibus e fui assaltado duas vezes no mesmo trecho em três meses, uma delas com arma. A empresa não mudou o itinerário nem ofereceu nenhum apoio, e no dia seguinte já me escalou para a mesma linha. Desde então fico em alerta o tempo todo ao volante."]];
+const FN=['Assédio de qualquer natureza no trabalho','Má gestão de mudanças organizacionais','Baixa clareza de papel/função','Baixas recompensas e reconhecimento','Falta de suporte/apoio e más relações no trabalho','Baixo controle no trabalho/falta de autonomia','Baixa justiça organizacional','Eventos violentos ou traumáticos','Demandas inadequadas no trabalho (sobrecarga ou subcarga)','Trabalho em condições de difícil comunicação, remoto ou isolado'];
+const sc=t=>t.charAt(0)+t.slice(1).toLowerCase();
+const exCard=(e,f)=>`<article class="ex"><div class="ex-top"><span class="pill">${sc(e[1])}</span><span class="ex-sec">${e[2]}</span></div><p class="ex-q">${e[3]}</p><div class="ex-ft"><span>${f?FN[e[0]]:""}</span><span class="anon">${ic('lock')}Anônimo</span></div></article>`;
+$('#exPrev').innerHTML=[EX[0],EX[10]].map(e=>exCard(e,1)).join('');
+let fsel=-1;
+function drawEx(){
+  $('#filt').innerHTML=`<button type="button" aria-pressed="${fsel<0}" data-f="-1">Todos</button>`+FN.map((f,k)=>`<button type="button" aria-pressed="${fsel===k}" data-f="${k}">${k+1}. ${f}</button>`).join('');
+  const ks=fsel<0?FN.map((_,k)=>k):[fsel];
+  $('#exs').innerHTML=ks.map(k=>`<div class="exg"><h3 class="exg-h"><span>${k+1}</span>${FN[k]}</h3><div class="exs2">${EX.filter(e=>e[0]===k).map(e=>exCard(e)).join('')}</div></div>`).join('');
+  $('#filt').querySelectorAll('button').forEach(b=>b.onclick=()=>{fsel=+b.dataset.f;drawEx();$('#exs').scrollIntoView({behavior:'smooth',block:'start'})});
+}
+drawEx();
+
+/* conversa */
+const S={company:'',rh:'',when:'',mode:'',sent:false};
+const EMP='Distribuidora Horizonte';
+const RAW='Meu gestor, o Paulo, grita com a gente na frente de todo mundo nas reuniões de segunda. Somos 6 no turno da noite e desde que voltei de licença ele me cobra metas que ninguém mais tem.';
+const RED='Na equipe, o gestor grita com as pessoas na frente dos colegas em reuniões semanais e faz cobranças de metas desiguais entre os membros do time.';
+const feed=$('#feed'),comp=$('#comp');
+const step=n=>{$('#pl').textContent=n>6?'Concluído':`Passo ${n} de 6`;$('#pb').style.width=Math.min(n-1,6)/6*100+'%'};
+const say=(h,me)=>{const d=document.createElement('div');d.className='msg'+(me?' me':'');d.innerHTML=h;feed.appendChild(d);d.scrollIntoView({block:'nearest',behavior:'smooth'})};
+const later=(f,ms=800)=>{comp.innerHTML='';const t=document.createElement('div');t.className='typing';t.innerHTML='<span></span><span></span><span></span>';feed.appendChild(t);t.scrollIntoView({block:'nearest'});setTimeout(()=>{t.remove();f()},ms)};
+const qr=(opts,fn)=>{comp.innerHTML='<div class="qr">'+opts.map((o,i)=>`<button type="button" data-i="${i}">${o}</button>`).join('')+'</div>';comp.querySelectorAll('button').forEach(b=>b.onclick=()=>{const o=opts[+b.dataset.i];say(esc(o),1);fn(o)})};
+const ask=(val,area,fn,extra='',type='text',check)=>{
+  comp.innerHTML=`<div class="tx">${area?`<textarea id="inp" rows="4" aria-label="Sua resposta">${esc(val)}</textarea>`:`<input id="inp" type="${type}" value="${esc(val)}" aria-label="Sua resposta">`}<button class="btn send" id="go" type="button" aria-label="Enviar">${ic('send')}</button></div>${extra}<p class="hint">Exemplo já preenchido para a simulação. Pode editar.</p>`;
+  const go=()=>{const v=$('#inp').value.trim();if(!v||(check&&!check(v))){$('#inp').focus();return}say(esc(v),1);fn(v)};
+  $('#go').onclick=go;$('#inp').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();go()}};
+};
+function startChat(){
+  feed.innerHTML='';$('#doneBox').hidden=true;S.sent=false;trail();step(1);
+  say('Oi. Aqui você pode contar o que está acontecendo no seu trabalho. <b>Não pedimos seu nome nem dados pessoais</b> e nada é enviado sem você aprovar.');
+  later(()=>{say('Em qual empresa você trabalha?');ask(EMP,0,v=>{S.company=v;step(2);later(qrh)})});
+}
+function qrh(){
+  say('Você sabe o e-mail do RH da empresa? É para lá que vamos enviar o relato. Se não souber, tudo bem: a Psy360 encontra o contato certo.');
+  ask('rh@horizonte.com.br',0,v=>{S.rh=v;step(3);later(q2)},'<div class="qr"><button type="button" class="plain" id="nao">Não sei o e-mail</button></div>','email',v=>/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v));
+  $('#nao').onclick=()=>{S.rh='';say('Não sei o e-mail',1);step(3);later(q2)};
+}
+function q2(){say('Obrigada. Me conta, com suas palavras, o que está acontecendo?');ask(RAW,1,()=>{step(4);later(q3)})}
+function q3(){say('Sinto muito que você esteja passando por isso. Há quanto tempo acontece?');qr(['Começou agora','Algumas semanas','Mais de 3 meses'],v=>{S.when=v;step(5);later(q4,1200)})}
+function q4(){
+  say(`Organizei seu relato. Veja como ele chegaria à empresa:<span class="x">${RED} Situação recorrente há ${S.when.toLowerCase()}.</span><span class="pill">Assédio de qualquer natureza no trabalho</span><span class="pill">Baixa justiça organizacional</span><br><br>Para proteger você, <b>retirei</b>: <del>o nome do gestor</del>, <del>o tamanho da equipe e o turno</del> e <del>a menção à sua licença</del>. Se quiser que o nome do gestor siga, só no modo confidencial.`);
+  qr(['Aprovo assim','Quero ajustar'],v=>{if(v==='Quero ajustar')later(()=>{say('Sem problema. Na versão real você editaria o texto aqui. Para a simulação, seguimos com esta versão.');step(6);later(q5)});else{step(6);later(q5)}});
+}
+function q5(){say('Por último: como você prefere seguir?');qr(['Anônimo total','Confidencial: só a Psy360 sabe quem sou'],v=>{S.mode=v;later(done)})}
+function done(){
+  S.sent=true;step(7);
+  say(`Pronto. Seu relato foi registrado ${S.mode==='Anônimo total'?'sem nenhuma identificação':'com sua identidade guardada só pela Psy360'}.<br><br>A <b>Psy360 vai enviar o relato por e-mail ao RH da ${esc(S.company)}</b>${S.rh?` (${esc(S.rh)})`:''}, de forma protegida. Você não precisa fazer mais nada.<br><br>Obrigada por confiar. Falar sobre isso ajuda a mudar o trabalho de mais gente.`);
+  comp.innerHTML=`<div class="qr"><a class="btn" href="#empresa">Ver como a empresa recebe</a><button type="button" class="plain" id="again">Recomeçar</button></div>`;
+  $('#again').onclick=startChat;$('#doneBox').hidden=false;trail();renderEmp();
+}
+
+/* empresa */
+const OTHERS=[{t:'Prazos que mudam toda semana sem explicação; equipe trabalhando depois das 21h.',f:'Demandas inadequadas no trabalho (sobrecarga ou subcarga)',a:'Comercial'},{t:'Pessoas do armazém dizem não saber a quem recorrer quando há conflito com a supervisão.',f:'Falta de suporte/apoio e más relações no trabalho',a:'Logística'}];
+function renderEmp(){
+  const items=(S.sent?[{t:RED+(S.when?` Situação recorrente há ${S.when.toLowerCase()}.`:''),f:'Assédio de qualquer natureza no trabalho',a:'Área não informada'}]:[]).concat(OTHERS);
+  const co=esc(S.company||EMP);
+  $('#emp').innerHTML=`<div class="head"><p class="eyebrow">Para empresas</p><h2 class="h2">Como a empresa recebe os relatos</h2><p class="lede">Quando há relatos sobre a sua empresa, a Psy360 envia ao RH um e-mail com os relatos organizados e protegidos. Sem login e sem custo, mesmo que a empresa não seja cliente.</p></div>
+  <div class="emp">
+    <div class="card mail"><div class="mail-h"><span><b>De:</b> Psy360 Escuta &lt;escuta@psy360.com&gt;</span><span><b>Para:</b> ${S.rh?esc(S.rh):'RH da '+co}</span><span><b>Assunto:</b> ${items.length} relatos sobre riscos psicossociais na ${co}</span></div>
+      <div class="mail-b"><p>Olá! Somos da Psy360. Trabalhadores da ${co} usaram a Psy360 Escuta, nosso canal gratuito, para relatar situações ligadas a riscos psicossociais no trabalho. Os relatos abaixo foram organizados pela nossa equipe e não identificam quem relatou.</p>
+      ${items.map((r,k)=>`<div class="mr"><div class="mr-h"><b>Relato ${k+1}</b><span class="pill">${r.f}</span></div><p>${esc(r.t)}</p><span class="hint">Área: ${r.a}</span></div>`).join('')}
+      <p>Compartilhamos estes relatos para que a empresa possa conhecer a situação e cuidar das pessoas. Se tiver dúvidas, é só responder este e-mail.</p><p>Equipe Psy360</p></div></div>
+    <div class="aside">
+      <div class="card"><h3>O que a empresa recebe</h3><ul><li>Os relatos, sem nada que identifique quem relatou</li><li>Organização pelos fatores de risco da NR-1</li><li>Nenhuma cobrança e nenhuma oferta neste e-mail</li></ul></div>
+      <div class="card"><h3>O que nunca acontece</h3><ul><li>Exposição pública da empresa</li><li>Ranking ou nota de reputação</li><li>Revelação de quem relatou</li></ul></div>
+    </div>
+  </div>
+  <div class="prod">
+    <div><p class="eyebrow">Para ir além</p><h3>Psy360 Escuta para Empresas</h3><p>O mesmo cuidado, dentro da sua empresa. Um canal próprio, divulgado aos seus funcionários, com acompanhamento da Psy360 do relato à ação.</p>
+      <p style="margin-top:22px"><a class="btn" href="https://wa.me/554892082609?text=Ol%C3%A1!%20Quero%20levar%20o%20Psy360%20Escuta%20para%20a%20minha%20empresa." target="_blank" rel="noopener">Falar com a Psy360 no WhatsApp</a></p><p class="ct">WhatsApp (48) 9208-2609</p></div>
+    <ul><li><b>Canal com a marca da empresa</b><span>Para todos os funcionários, com o mesmo agente acolhedor</span></li><li><b>Painel de riscos</b><span>Relatos e tendências por área e por fator de risco</span></li><li><b>Evidência para a NR-1</b><span>Relatos ligados ao inventário de riscos e ao plano de ação do PGR</span></li><li><b>Especialistas da Psy360</b><span>Leitura técnica e apoio nas medidas de prevenção</span></li></ul>
+  </div>
+  <p class="note">E-mail ilustrativo. Empresa, relatos e números fictícios.</p>`;
+}
+
+function trail(){$('#t1').classList.toggle('done',S.sent);$('#t2').classList.toggle('done',S.sent)}
+const VIEWS=['inicio','relatar','exemplos','nr1','empresa'];
+function route(){
+  let h=(location.hash||'#inicio').slice(1);if(!VIEWS.includes(h))h='inicio';
+  document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+h));
+  document.querySelectorAll('nav a').forEach(a=>{const on=a.dataset.v===h;a.classList.toggle('on',on);on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
+  document.body.classList.toggle('on-relatar',h==='relatar');
+  if(h==='relatar'&&!feed.children.length)startChat();
+  if(h==='empresa')renderEmp();
+  window.scrollTo(0,0);
+}
+addEventListener('hashchange',route);route();
+}
+</script>
+</body>
+</html>
